@@ -13,18 +13,36 @@ export type StillResult = { ok: true; images: { src: string; mime: string }[] } 
 
 const OPENAI_SIZE: Record<Aspect, string> = { "1:1": "1024x1024", "4:5": "1024x1536", "3:2": "1536x1024", "16:9": "1536x1024", "9:16": "1024x1536" };
 const FAL_SIZE: Record<Aspect, string> = { "1:1": "square_hd", "4:5": "portrait_4_3", "3:2": "landscape_4_3", "16:9": "landscape_16_9", "9:16": "portrait_16_9" };
+/** Ratios grok-imagine-image accepts. 4:5 is not among them. */
+const XAI_RATIOS = ["1:1", "3:4", "4:3", "9:16", "16:9", "2:3", "3:2", "9:19.5", "19.5:9", "9:20", "20:9", "1:2", "2:1", "21:9", "5:2"] as const;
 const SAFETY_STOP = /SAFETY|PROHIBITED|BLOCKLIST|RECITATION|IMAGE_SAFETY|CONTENT_FILTERED/;
+
+function ratioOf(value: string) {
+  const [w, h] = value.split(":").map(Number);
+  return w / h;
+}
+
+/** Nearest ratio xAI will accept. Other providers keep the UI value. */
+function xaiAspect(aspect: Aspect) {
+  const want = ratioOf(aspect);
+  return XAI_RATIOS.reduce((best, candidate) => (Math.abs(ratioOf(candidate) - want) < Math.abs(ratioOf(best) - want) ? candidate : best));
+}
 
 function safety(name: string): Failure {
   return { ok: false, safety: true, error: `${name} declined this for safety. Try a gentler, more reverent description.` };
 }
 
+function imageMime(given: string | undefined, fallback: string) {
+  return given && /^image\/[a-z0-9.+-]+$/i.test(given) ? given : fallback;
+}
+
 function b64(rows: unknown, mime = "image/png") {
   return (Array.isArray(rows) ? rows : [])
     .map((row) => {
-      const r = row as { b64_json?: string; url?: string; media_type?: string };
-      if (r.b64_json) return { src: `data:${r.media_type || mime};base64,${r.b64_json}`, mime: r.media_type || mime };
-      if (r.url && /^https:\/\//.test(r.url)) return { src: r.url, mime };
+      const r = row as { b64_json?: string; url?: string; media_type?: string; mime_type?: string };
+      const kind = imageMime(r.mime_type || r.media_type, mime);
+      if (r.b64_json) return { src: `data:${kind};base64,${r.b64_json}`, mime: kind };
+      if (r.url && /^https:\/\//.test(r.url)) return { src: r.url, mime: kind };
       return null;
     })
     .filter((row): row is { src: string; mime: string } => Boolean(row));
@@ -60,7 +78,7 @@ export async function makeStill(ask: StillAsk, fetcher: Fetch = fetch, signal?: 
     if (ask.id === "google") return await google({ ...ask, count }, fetcher, signal);
     let res: Response;
     if (ask.id === "openai" || ask.id === "xai") {
-      const body = ask.id === "openai" ? { model: ask.model, prompt: ask.prompt, n: count, size: OPENAI_SIZE[ask.aspect], output_format: "png" } : { model: ask.model, prompt: ask.prompt, n: count, aspect_ratio: ask.aspect, response_format: "b64_json" };
+      const body = ask.id === "openai" ? { model: ask.model, prompt: ask.prompt, n: count, size: OPENAI_SIZE[ask.aspect], output_format: "png" } : { model: ask.model, prompt: ask.prompt, n: count, aspect_ratio: xaiAspect(ask.aspect), response_format: "b64_json" };
       res = await fetcher(ask.id === "openai" ? "https://api.openai.com/v1/images/generations" : "https://api.x.ai/v1/images/generations", { method: "POST", signal, headers: { ...json, Authorization: `Bearer ${ask.key}` }, body: JSON.stringify(body) });
     } else if (ask.id === "openrouter") {
       res = await fetcher("https://openrouter.ai/api/v1/images", { method: "POST", signal, headers: { ...json, Authorization: `Bearer ${ask.key}`, "X-Title": "INjeel Studio" }, body: JSON.stringify({ model: ask.model, prompt: ask.prompt, n: count, aspect_ratio: ask.aspect }) });

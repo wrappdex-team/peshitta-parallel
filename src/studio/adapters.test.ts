@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { makeStill } from "./adapters/still.ts";
+import { ASPECTS } from "./prompt.ts";
 
 type Seen = { url: string; init: RequestInit };
 function mock(reply: (url: string) => unknown, status = 200) {
@@ -22,13 +23,28 @@ test("OpenAI stills: GPT Image endpoint, bearer key, size from aspect, base64 ba
   assert.deepEqual(JSON.parse(String(seen[0].init.body)), { model: "gpt-image-2.6-flare", prompt: base.prompt, n: 2, size: "1536x1024", output_format: "png" });
 });
 
-test("xAI stills ask for b64_json and pass the aspect ratio", async () => {
-  const { seen, fetcher } = mock(() => ({ data: [{ b64_json: "X" }] }));
-  await makeStill({ ...base, id: "xai", key: "xai-test", model: "grok-imagine-image-2.0" }, fetcher);
-  assert.equal(seen[0].url, "https://api.x.ai/v1/images/generations");
-  const body = JSON.parse(String(seen[0].init.body));
-  assert.equal(body.response_format, "b64_json");
-  assert.equal(body.aspect_ratio, "16:9");
+const XAI_ACCEPTED = new Set(["1:1", "3:4", "4:3", "9:16", "16:9", "2:3", "3:2", "9:19.5", "19.5:9", "9:20", "20:9", "1:2", "2:1", "21:9", "5:2", "auto"]);
+
+test("xAI stills ask for b64_json and map every UI aspect onto a ratio xAI accepts", async () => {
+  for (const aspect of ASPECTS) {
+    const { seen, fetcher } = mock(() => ({ data: [{ b64_json: "X", mime_type: "image/jpeg" }] }));
+    const out = await makeStill({ ...base, id: "xai", key: "xai-test", model: "grok-imagine-image-2.0", aspect, count: 1 }, fetcher);
+    assert.equal(seen[0].url, "https://api.x.ai/v1/images/generations");
+    const body = JSON.parse(String(seen[0].init.body));
+    assert.equal(body.response_format, "b64_json");
+    assert.equal(body.n, 1);
+    assert.ok(XAI_ACCEPTED.has(body.aspect_ratio), `${aspect} became ${body.aspect_ratio}`);
+    assert.equal(body.aspect_ratio, aspect === "4:5" ? "3:4" : aspect);
+    assert.equal(out.ok && out.images[0].mime, "image/jpeg");
+    assert.equal(out.ok && out.images[0].src, "data:image/jpeg;base64,X");
+  }
+});
+
+test("xAI stills still honour media_type when mime_type is absent", async () => {
+  const { fetcher } = mock(() => ({ data: [{ b64_json: "Y", media_type: "image/webp" }] }));
+  const out = await makeStill({ ...base, id: "xai", key: "xai-test", model: "grok-imagine-image-2.0", count: 1 }, fetcher);
+  assert.equal(out.ok && out.images[0].mime, "image/webp");
+  assert.equal(out.ok && out.images[0].src, "data:image/webp;base64,Y");
 });
 
 test("Gemini stills make one call per variation and read inlineData", async () => {
