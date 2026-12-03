@@ -31,9 +31,9 @@ export function Engine({ cap, keys, onConnect }: { cap: Capability; keys: PanelP
   const label = CAPABILITIES.find((row) => row.id === cap)?.label.toLowerCase();
   if (!able.length) {
     return (
-      <p className="text-sm text-muted">
+      <p className="text-sm leading-relaxed text-muted">
         None of your connections makes a {label} yet.{" "}
-        <button type="button" className="min-h-11 text-garnet underline" onClick={onConnect}>Connect one</button>
+        <button type="button" className="studio-inline" onClick={onConnect}>Connect one</button>
       </p>
     );
   }
@@ -52,6 +52,7 @@ export default function Workspace({ scope: initial, onClose, asPage }: { scope: 
   const [kept, setKept] = useState("");
   const { keys, refresh } = useConnections();
   const verses = scopeVerses(scope);
+  const connected = (Object.keys(keys) as (keyof typeof keys)[]).map((id) => provider(id).name);
   const choose = (next: Tab) => {
     setTab(next);
     patchStudioPrefs({ tab: next });
@@ -63,13 +64,10 @@ export default function Workspace({ scope: initial, onClose, asPage }: { scope: 
   const Panel = PANELS[tab];
 
   const body = (
-      <section className={asPage ? "studio flex w-full flex-col bg-paper" : "studio flex h-full w-full max-w-2xl flex-col border-line bg-paper sm:h-auto sm:max-h-sheet sm:border"} onClick={asPage ? undefined : (event) => event.stopPropagation()} data-studio-page={asPage ? "" : undefined}>
-        <header className="flex items-start justify-between gap-2 border-b border-line px-4 pb-2 pt-safe">
-          <div className="min-w-0 pt-3">
-            <p className="text-xs tracking-widest text-gold">STUDIO</p>
-            <h2 className="truncate font-serif text-2xl" data-studio-ref="">{scopeRef(scope)}</h2>
-          </div>
-          <div className="flex shrink-0 items-center pt-2">
+      <section className={asPage ? "studio flex w-full min-w-0 flex-col bg-paper" : "studio flex h-full w-full max-w-2xl flex-col border-line bg-paper sm:h-auto sm:max-h-sheet sm:border"} onClick={asPage ? undefined : (event) => event.stopPropagation()} data-studio-page={asPage ? "" : undefined}>
+        <header className={`studio-bar ${asPage ? "" : "px-4 pt-safe"}`}>
+          <p className="studio-word">STUDIO</p>
+          <div className="studio-tools">
             <button type="button" aria-label={view === "gallery" ? "Back to making" : "Gallery"} aria-pressed={view === "gallery"} className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 text-sm ${view === "gallery" ? "text-garnet" : "text-muted"}`} onClick={() => setView(view === "gallery" ? "make" : "gallery")}>
               <Images className="size-5 sm:size-4" aria-hidden="true" />
               <span className="hidden sm:inline">Gallery</span>
@@ -81,25 +79,42 @@ export default function Workspace({ scope: initial, onClose, asPage }: { scope: 
             {asPage ? null : <button type="button" className="min-h-11 px-2 text-garnet" onClick={onClose}>Close</button>}
           </div>
         </header>
-        <div className="flex-1 overflow-y-auto px-4 py-4 pb-safe">
+        <div className={`studio-body min-w-0 flex-1 overflow-y-auto ${asPage ? "" : "px-4 pb-safe"}`}>
           {view === "connections" ? (
             <ConnectionsPanel keys={keys} refresh={refresh} />
           ) : view === "gallery" ? (
             <GalleryPanel />
           ) : (
             <>
-              <blockquote className="line-clamp-4 border-l-2 border-gold pl-3 font-serif leading-relaxed text-ink" data-studio-passage="">
-                {verses.map((verse) => verse.en).join(" ")}
-              </blockquote>
-              <PassagePicker scope={scope} onChange={setScope} />
-              <div role="tablist" aria-label="Make" className="mt-4 flex border-b border-line">
+              <ol className="studio-steps">
+                <li className="min-w-0">
+                  <p className="studio-kicker">
+                    <span className="studio-index" aria-hidden="true">1</span>
+                    <span>Connect an API</span>
+                  </p>
+                  {connected.length > 0 && <p className="studio-connected">{connected.join(" · ")}</p>}
+                  <button type="button" className="studio-action" onClick={() => setView("connections")}>Connect an API</button>
+                </li>
+                <li className="min-w-0">
+                  <p className="studio-kicker">
+                    <span className="studio-index" aria-hidden="true">2</span>
+                    <span>Select a verse</span>
+                  </p>
+                  <h2 className="studio-ref" data-studio-ref="">{scopeRef(scope)}</h2>
+                  <blockquote className="studio-passage line-clamp-4" data-studio-passage="">
+                    {verses.map((verse) => verse.en).join(" ")}
+                  </blockquote>
+                  <PassagePicker scope={scope} onChange={setScope} />
+                </li>
+              </ol>
+              <div role="tablist" aria-label="Make" className="studio-modes">
                 {TABS.map((row) => (
-                  <button key={row.id} type="button" role="tab" aria-selected={tab === row.id} onClick={() => choose(row.id)} className={`-mb-px min-h-11 flex-1 border-b-2 px-0.5 font-serif text-xs min-[360px]:text-base sm:text-lg ${tab === row.id ? "border-garnet text-garnet" : "border-transparent text-muted"}`}>
+                  <button key={row.id} type="button" role="tab" aria-selected={tab === row.id} onClick={() => choose(row.id)} className="studio-mode">
                     {row.label}
                   </button>
                 ))}
               </div>
-              <div role="tabpanel" className="pt-4">
+              <div role="tabpanel" className="studio-panel">
                 {Panel ? Panel(props) : null}
               </div>
               {kept && <p role="status" className="mt-2 text-sm text-muted">{kept}</p>}

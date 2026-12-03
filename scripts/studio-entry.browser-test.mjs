@@ -107,14 +107,16 @@ for (const theme of ["day", "night"]) {
   });
 }
 
-test("Studio keeps its two explanations behind info buttons", async () => {
+test("Studio leads with Connect an API, then the verse, and keeps both notes behind info buttons", async () => {
   const { context, page, errors } = await openHome(browser, server.url);
   await page.locator("[data-studio-entry=home]").click();
   await page.waitForURL(/\/studio$/);
   await page.locator("[data-studio-page]").waitFor();
   const body = await page.locator("main").innerText();
+  assert.ok(body.indexOf("Connect an API") < body.indexOf("Select a verse"), "connect comes before the verse");
   assert.equal(body.includes("Studio is open here"), false);
   assert.equal(body.includes("not made directly from the Syriac"), false);
+  assert.equal(await page.getByRole("tab").count(), 4);
   assert.equal(await page.getByRole("button", { name: "Connections" }).count(), 1);
 
   await page.getByRole("button", { name: "About AI Studio" }).click();

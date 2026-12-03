@@ -12,7 +12,7 @@ async function loadScope(book: string, chapter: number, from?: number, to?: numb
   return scopeFromChapter(id, n, versesOf(doc.chapters[n - 1] ?? []), from, to);
 }
 
-const select = "min-h-11 w-full min-w-0 max-w-full bg-transparent text-ink";
+const select = "min-h-11 w-full min-w-0 max-w-full border border-line bg-raised px-1.5 text-base text-ink";
 
 /** Book, then chapter, then a from–to verse range. A single verse is from = to. */
 export function PassagePicker({ scope, onChange }: { scope: StudioScope; onChange: (next: StudioScope) => void }) {
@@ -36,8 +36,8 @@ export function PassagePicker({ scope, onChange }: { scope: StudioScope; onChang
   }
 
   return (
-    <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-sm text-muted sm:grid-cols-4" aria-label="Passage">
-      <label className="grid min-w-0">
+    <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-xs tracking-wide text-muted sm:grid-cols-4" aria-label="Passage">
+      <label className="grid min-w-0 max-[359px]:col-span-2">
         Book
         <select aria-label="Book" disabled={pending} className={select} value={scope.book} onChange={(event) => void move(event.target.value, 1)}>
           {BOOKS.map((book) => <option key={book.id} value={book.id}>{book.name}</option>)}
