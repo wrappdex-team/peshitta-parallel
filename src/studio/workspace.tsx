@@ -1,4 +1,5 @@
 import { Modal } from "@/components/modal";
+import { NoteButton } from "@/components/note-button";
 import { Images, Plug } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { CAPABILITIES, provider, type Capability } from "./catalog.ts";
@@ -102,7 +103,11 @@ export default function Workspace({ scope: initial, onClose, asPage }: { scope: 
                 {Panel ? Panel(props) : null}
               </div>
               {kept && <p role="status" className="mt-2 text-sm text-muted">{kept}</p>}
-              <p className="mt-6 text-xs leading-relaxed text-muted">Everything made here is labelled AI-generated, with the provider, model and verse. It is never reviewed by INjeel and is not made directly from the Syriac.</p>
+              <div className="studio-footnote">
+                <NoteButton label="How works are labelled" title="How works are labelled">
+                  <p>Everything made here is labelled AI-generated, with the provider, model and verse. It is never reviewed by INjeel and is not made directly from the Syriac.</p>
+                </NoteButton>
+              </div>
             </>
           )}
         </div>
