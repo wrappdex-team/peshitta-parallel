@@ -84,7 +84,7 @@ export function SermonPanel({ scope, keys, onConnect }: PanelProps) {
     return (
       <p className="text-sm text-muted">
         None of your connections writes a sermon yet. Connect Claude, Gemini, OpenAI, Grok or OpenRouter.{" "}
-        <button type="button" className="min-h-11 text-garnet underline" onClick={onConnect}>Connect one</button>
+        <button type="button" className="studio-inline" onClick={onConnect}>Connect one</button>
       </p>
     );
   }
