@@ -56,28 +56,36 @@ function StudioPage() {
   return (
     <div className="min-h-app bg-paper text-ink">
       <SiteHeader title="Studio" />
-      <main className="mx-auto max-w-2xl px-4 pb-page sm:px-8">
-        <div className="flex items-center justify-between gap-2 py-1">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={enabled}
-            className="flex min-h-11 min-w-0 items-center gap-2 text-left text-sm"
-            onClick={() => setStudioEnabled(!enabled)}
-          >
-            <span aria-hidden="true" className={`relative inline-block h-5 w-9 shrink-0 border border-line ${enabled ? "bg-garnet" : "bg-raised"}`}>
-              <span className={`absolute top-0.5 size-3.5 bg-paper transition-[left] ${enabled ? "left-[18px]" : "left-0.5"}`} />
-            </span>
-            <span className={enabled ? "text-ink" : "text-muted"}>AI Studio {enabled ? "on" : "off"} in the reader</span>
-          </button>
-          <NoteButton label="About AI Studio" title="About AI Studio">
-            <p>
-              Studio is open here even when the reader marks are off. Turn them on to show a quiet feather beside each verse. Connect a provider, or free services, to make a still, a song or a short film. Nothing uses INjeel’s accounts.
-            </p>
-          </NoteButton>
-        </div>
+      <main className="mx-auto max-w-3xl px-4 pb-8 sm:px-8">
         <Suspense fallback={<p className="py-6 text-sm text-muted">Opening Studio…</p>}>
-          <Workspace scope={scope} onClose={() => void navigate({ to: "/" })} asPage />
+          <Workspace
+            scope={scope}
+            onClose={() => void navigate({ to: "/" })}
+            asPage
+            leading={
+              <>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={enabled}
+                  aria-label={`AI Studio ${enabled ? "on" : "off"} in the reader`}
+                  className="studio-reader"
+                  onClick={() => setStudioEnabled(!enabled)}
+                >
+                  <span className="studio-switch" data-on={enabled ? "" : undefined} aria-hidden="true" />
+                  <span className="studio-reader-label">
+                    <span className="max-[319px]:hidden">Reader feather</span>
+                    <span className="min-[320px]:hidden">Feather</span>
+                  </span>
+                </button>
+                <NoteButton label="About AI Studio" title="About AI Studio">
+                  <p>
+                    Studio is open here even when the reader marks are off. Turn them on to show a quiet feather beside each verse. Connect a provider, or free services, to make a still, a song or a short film. Nothing uses INjeel’s accounts.
+                  </p>
+                </NoteButton>
+              </>
+            }
+          />
         </Suspense>
       </main>
     </div>

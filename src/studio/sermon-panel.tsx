@@ -9,7 +9,7 @@ import { applyCitations, findCitations, LENGTHS, SERMON_SYSTEM, shareOrCopy, ser
 
 import type { PanelProps } from "./workspace.tsx";
 
-export function SermonPanel({ scope, keys, onConnect }: PanelProps) {
+export function SermonPanel({ scope, keys }: PanelProps) {
   const prefs = readStudioPrefs();
   const able = (Object.keys(keys) as ProviderId[]).filter((id) => provider(id).caps.director?.length);
   const [engine, setEngine] = useState<ProviderId | "">(able.includes(prefs.sermonEngine as ProviderId) ? (prefs.sermonEngine as ProviderId) : (able[0] ?? ""));
@@ -82,10 +82,7 @@ export function SermonPanel({ scope, keys, onConnect }: PanelProps) {
 
   if (!able.length) {
     return (
-      <p className="text-sm text-muted">
-        None of your connections writes a sermon yet. Connect Claude, Gemini, OpenAI, Grok or OpenRouter.{" "}
-        <button type="button" className="studio-inline" onClick={onConnect}>Connect one</button>
-      </p>
+      <p className="studio-hint">None of your connections writes a sermon yet.</p>
     );
   }
 
