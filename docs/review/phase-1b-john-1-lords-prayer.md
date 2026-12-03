@@ -1,10 +1,10 @@
 # Phase 1B review packet: John 1 and the Lord's Prayer
 
-Draft word cards for a scholar to read line by line. Nothing here is labeled reviewed. `prov` is `draft-ai` on tokens added in this pass, and `draft-loop` on the John 1:1 and Matthew 6:9 seed, which was left as it stood.
+Draft word cards for a scholar to read line by line. Nothing here is labeled reviewed. `prov` is `draft-ai` on new tokens and `draft-loop` on the John 1:1 and Matthew 6:9 seed. The second pass changed the John 1:1 copula from "he (existing)" to "he exists".
 
-Card gloss `g` is literal and verse-correct. `ctx` is the smoother line for the sheet, only when it differs. Parse codes follow the phase 1 validator. `say` is the Eastern learner spelling Read speaks, including prefixes and suffixes. Sources are Payne Smith 1903, Jennings 1926, Murdock, and this project's verse analysis. No SEDRA.
+Card gloss `g` is literal and grammatical for that word. `ctx` is the smoother line, only when it differs. `say` is the Eastern learner spelling Read speaks. Sources are Payne Smith 1903, Jennings 1926, Murdock, and project analysis. No SEDRA.
 
-John 1 is stored as two part files, `src/data/words/john/1.json` (verses 1-28) and `src/data/words/john/1.2.json` (verses 29-51), because one file of these records gzips past the 8 KB cap. The cap is unchanged. The reader merges the parts.
+John 1 is two part files, `src/data/words/john/1.json` (verses 1-28) and `src/data/words/john/1.2.json` (verses 29-51), each under the 8 KB gzip cap. The reader merges them.
 
 Tokens in this packet: John 1 632; Matthew 6:9-13 44.
 
@@ -15,17 +15,17 @@ In the beginning was the Word, and the Word was with Elohim, and Elohim was the 
 | # | Syriac | g | ctx | parse | say | source | flag |
 |---|---|---|---|---|---|---|---|
 | 1 | ܒܪܫܝܬ | in the beginning |  | N.f.sg.abs | breshith |  | needs-scholar: root of ܪܫܝܬܐ (from ܪܫܐ 'head') to confirm |
-| 2 | ܐܝܬܘܗܝ | he (existing) | was | PART.3ms | ithaw |  |  |
+| 2 | ܐܝܬܘܗܝ | he exists | was | PART.3ms | ithaw |  |  |
 | 3 | ܗܘܐ | was |  | V.pe.pf.3ms | hwa |  |  |
 | 4 | ܡܠܬܐ | the Word |  | N.f.sg.emph | meltha |  |  |
 | 5 | ܘܗܘ | and he | and he (the Word) | PRON.3ms | w'hu |  |  |
 | 6 | ܡܠܬܐ | Word | the Word | N.f.sg.emph | meltha |  |  |
-| 7 | ܐܝܬܘܗܝ | he (existing) | was | PART.3ms | ithaw |  |  |
+| 7 | ܐܝܬܘܗܝ | he exists | was | PART.3ms | ithaw |  |  |
 | 8 | ܗܘܐ | was |  | V.pe.pf.3ms | hwa |  |  |
 | 9 | ܠܘܬ | toward | with | PREP | lwath |  |  |
 | 10 | ܐܠܗܐ | Elohim |  | N.m.sg.emph | Alaha |  |  |
 | 11 | ܘܐܠܗܐ | and Elohim |  | N.m.sg.emph | w'Alaha |  |  |
-| 12 | ܐܝܬܘܗܝ | he (existing) | was | PART.3ms | ithaw |  |  |
+| 12 | ܐܝܬܘܗܝ | he exists | was | PART.3ms | ithaw |  |  |
 | 13 | ܗܘܐ | was |  | V.pe.pf.3ms | hwa |  |  |
 | 14 | ܗܘ | he | he (the Word) | PRON.3ms | hu |  |  |
 | 15 | ܡܠܬܐ | Word | the Word | N.f.sg.emph | meltha |  |  |
@@ -37,7 +37,7 @@ He was in the beginning with Elohim.
 | # | Syriac | g | ctx | parse | say | source | flag |
 |---|---|---|---|---|---|---|---|
 | 1 | ܗܢܐ | this | this one | PRON.3ms | hana | project |  |
-| 2 | ܐܝܬܘܗܝ | he (existing) | was | PART.3ms | ithaw | project |  |
+| 2 | ܐܝܬܘܗܝ | he exists | was | PART.3ms | ithaw | project |  |
 | 3 | ܗܘܐ | was |  | V.pe.pf.3ms | hwa | payne-smith-1903, jennings-1926, murdock, project |  |
 | 4 | ܒܪܫܝܬ | in the beginning |  | N.f.sg.abs | breshith | payne-smith-1903, jennings-1926, murdock, project | needs-scholar: root of ܪܫܝܬܐ (from ܪܫܐ head) to confirm |
 | 5 | ܠܘܬ | toward | with | PREP | lwath | project |  |
@@ -110,10 +110,10 @@ This one came for testimony, to testify about the light, that every person might
 | 1 | ܗܢܐ | this one |  | PRON.3ms | hana | project |  |
 | 2 | ܐܬܐ | he came |  | V.pe.pf.3ms | eta | payne-smith-1903, jennings-1926, murdock, project |  |
 | 3 | ܠܣܗܕܘܬܐ | for testimony |  | N.f.sg.emph | l'sahduta | payne-smith-1903, jennings-1926, murdock, project |  |
-| 4 | ܕܢܣܗܕ | that he testify | to testify | V.pe.impf.3ms | d'neshad | payne-smith-1903, jennings-1926, murdock, project |  |
+| 4 | ܕܢܣܗܕ | that he testify | to testify | V.pe.impf.3ms | d'neshed | payne-smith-1903, jennings-1926, murdock, project |  |
 | 5 | ܥܠ | about |  | PREP | al | project |  |
 | 6 | ܢܘܗܪܐ | the light |  | N.m.sg.emph | nuhra | payne-smith-1903, jennings-1926, murdock, project |  |
-| 7 | ܕܟܠܢܫ | that every person |  | N.m.sg | d'kolnash | payne-smith-1903, jennings-1926, murdock, project |  |
+| 7 | ܕܟܠܢܫ | every person | that every person | N.m.sg | d'kolnash | payne-smith-1903, jennings-1926, murdock, project |  |
 | 8 | ܢܗܝܡܢ | might believe |  | V.aph.impf.3ms | nehaymen | payne-smith-1903, jennings-1926, murdock, project |  |
 | 9 | ܒܐܝܕܗ | by his hand | through him | N.f.sg | b'ideh | payne-smith-1903, jennings-1926, murdock, project |  |
 
@@ -128,7 +128,7 @@ He was not the light, but ‹came› to testify about the light.
 | 3 | ܗܘܐ | was |  | V.pe.pf.3ms | hwa | payne-smith-1903, jennings-1926, murdock, project |  |
 | 4 | ܢܘܗܪܐ | the light |  | N.m.sg.emph | nuhra | payne-smith-1903, jennings-1926, murdock, project |  |
 | 5 | ܐܠܐ | but |  | CONJ | ella | project |  |
-| 6 | ܕܢܣܗܕ | that he testify | to testify | V.pe.impf.3ms | d'neshad | payne-smith-1903, jennings-1926, murdock, project |  |
+| 6 | ܕܢܣܗܕ | that he testify | to testify | V.pe.impf.3ms | d'neshed | payne-smith-1903, jennings-1926, murdock, project |  |
 | 7 | ܥܠ | about |  | PREP | al | project |  |
 | 8 | ܢܘܗܪܐ | the light |  | N.m.sg.emph | nuhra | payne-smith-1903, jennings-1926, murdock, project |  |
 
@@ -138,7 +138,7 @@ For the light of truth was that which gives light to every person who comes into
 
 | # | Syriac | g | ctx | parse | say | source | flag |
 |---|---|---|---|---|---|---|---|
-| 1 | ܐܝܬܘܗܝ | he (existing) | was | PART.3ms | ithaw | project |  |
+| 1 | ܐܝܬܘܗܝ | he exists | was | PART.3ms | ithaw | project |  |
 | 2 | ܗܘܐ | was |  | V.pe.pf.3ms | hwa | payne-smith-1903, jennings-1926, murdock, project |  |
 | 3 | ܓܝܪ | for |  | CONJ | ger | project |  |
 | 4 | ܢܘܗܪܐ | the light |  | N.m.sg.emph | nuhra | payne-smith-1903, jennings-1926, murdock, project |  |
@@ -187,7 +187,7 @@ But those who received him, he gave them authority to be children of Elohim, to 
 | 4 | ܝܗܒ | he gave |  | V.pe.pf.3ms | yahb | payne-smith-1903, jennings-1926, murdock, project |  |
 | 5 | ܠܗܘܢ | to them |  | PREP | lhon | project |  |
 | 6 | ܫܘܠܛܢܐ | authority |  | N.m.sg.emph | shultana | payne-smith-1903, jennings-1926, murdock, project |  |
-| 7 | ܕܒܢܝܐ | that children | to be children | N.m.pl.emph | d'bnaya | payne-smith-1903, jennings-1926, murdock, project |  |
+| 7 | ܕܒܢܝܐ | children | to be children | N.m.pl.emph | d'bnaya | payne-smith-1903, jennings-1926, murdock, project |  |
 | 8 | ܕܐܠܗܐ | of Elohim |  | N.m.sg.emph | d'Alaha | payne-smith-1903, jennings-1926, murdock, project |  |
 | 9 | ܢܗܘܘܢ | they should be |  | V.pe.impf.3mp | nehwon | payne-smith-1903, jennings-1926, murdock, project |  |
 | 10 | ܠܐܝܠܝܢ | to those who |  | PRON | l'aylen | project |  |
@@ -201,7 +201,7 @@ who were born, not of blood, nor of the will of the flesh, nor of the will of a 
 | # | Syriac | g | ctx | parse | say | source | flag |
 |---|---|---|---|---|---|---|---|
 | 1 | ܐܝܠܝܢ | who | who were born | PRON | aylen | project |  |
-| 2 | ܕܠܘ | who not |  | PART | d'law | project |  |
+| 2 | ܕܠܘ | not | who were not | PART | d'law | project |  |
 | 3 | ܡܢ | from |  | PREP | men | project |  |
 | 4 | ܕܡܐ | of blood |  | N.m.sg.emph | d'dma | payne-smith-1903, jennings-1926, murdock, project |  |
 | 5 | ܘܠܐ | and not |  | PART | w'la | project |  |
@@ -233,7 +233,7 @@ And the Word became flesh and dwelt among us, and we saw his glory, a glory as o
 | 8 | ܫܘܒܚܐ | a glory |  | N.m.sg.emph | shubha | payne-smith-1903, jennings-1926, murdock, project |  |
 | 9 | ܐܝܟ | as |  | PREP | akh | project |  |
 | 10 | ܕܝܚܝܕܝܐ | of the Only Begotten |  | ADJ.m.sg.emph | d'ihidaya | payne-smith-1903, jennings-1926, murdock, project |  |
-| 11 | ܕܡܢ | who from | from | PREP | d'men | project |  |
+| 11 | ܕܡܢ | from | who is from | PREP | d'men | project |  |
 | 12 | ܐܒܐ | the Father |  | N.m.sg.emph | aba | payne-smith-1903, jennings-1926, murdock, project |  |
 | 13 | ܕܡܠܐ | who is full |  | V.pe.ptcp.3ms | d'mle | payne-smith-1903, jennings-1926, murdock, project |  |
 | 14 | ܛܝܒܘܬܐ | grace | of grace | N.f.sg.emph | taybutha | payne-smith-1903, jennings-1926, murdock, project |  |
@@ -246,20 +246,20 @@ Yochanan testified concerning him and cried out and said: This is he of whom I s
 | # | Syriac | g | ctx | parse | say | source | flag |
 |---|---|---|---|---|---|---|---|
 | 1 | ܝܘܚܢܢ | Yochanan |  | NAME | Yochanan | payne-smith-1903, jennings-1926, murdock, project |  |
-| 2 | ܣܗܕ | testified |  | V.pe.pf.3ms | shed | payne-smith-1903, jennings-1926, murdock, project |  |
+| 2 | ܣܗܕ | testified |  | V.pe.pf.3ms | sahed | payne-smith-1903, jennings-1926, murdock, project |  |
 | 3 | ܥܠܘܗܝ | concerning him |  | PREP | alaw | project |  |
 | 4 | ܘܩܥܐ | and cried out |  | V.pe.pf.3ms | w'q'a | payne-smith-1903, jennings-1926, murdock, project |  |
 | 5 | ܘܐܡܪ | and said |  | V.pe.pf.3ms | w'emar | payne-smith-1903, jennings-1926, murdock, project |  |
 | 6 | ܗܢܘ | this | this is | PRON | hanu | project |  |
 | 7 | ܗܘ | he | is he | PRON.3ms | hu | project |  |
-| 8 | ܕܐܡܪܬ | whom I said | of whom I said | V.pe.pf.1cs | d'emret | payne-smith-1903, jennings-1926, murdock, project |  |
-| 9 | ܕܒܬܪܝ | who after me | who comes after me | PREP | d'bathari | project |  |
+| 8 | ܕܐܡܪܬ | I said | of whom I said | V.pe.pf.1cs | d'emret | payne-smith-1903, jennings-1926, murdock, project |  |
+| 9 | ܕܒܬܪܝ | after me | who comes after me | PREP | d'bathari | project |  |
 | 10 | ܐܬܐ | comes |  | V.pe.ptc.3ms | ate | payne-smith-1903, jennings-1926, murdock, project |  |
 | 11 | ܘܗܘܐ | and was |  | V.pe.pf.3ms | w'hwa | payne-smith-1903, jennings-1926, murdock, project |  |
 | 12 | ܠܗ | to him |  | PREP | leh | project |  |
 | 13 | ܩܕܡܝ | before me |  | PREP | qadmay | project |  |
 | 14 | ܡܛܠ | because |  | CONJ | metol | project |  |
-| 15 | ܕܩܕܡܝ | because before me |  | PREP | d'qadmay | project |  |
+| 15 | ܕܩܕܡܝ | before me |  | PREP | d'qadmay | project |  |
 | 16 | ܗܘ | was | he was | PRON.3ms | hu | project |  |
 | 17 | ܡܢܝ | than me |  | PREP | menni | project |  |
 
@@ -295,7 +295,7 @@ For the law was given by the hand of Moshe; but truth and grace came by the hand
 | 9 | ܒܝܕ | by the hand | by the hand of | N.f.sg.cst | b'yad | payne-smith-1903, jennings-1926, murdock, project |  |
 | 10 | ܝܫܘܥ | Y'shua |  | NAME | Y'shua | payne-smith-1903, jennings-1926, murdock, project |  |
 | 11 | ܡܫܝܚܐ | the Mashiyach |  | NAME | Mashiyach | payne-smith-1903, jennings-1926, murdock, project |  |
-| 12 | ܗܘܐ | came |  | V.pe.pf.3ms | hwa | payne-smith-1903, jennings-1926, murdock, project |  |
+| 12 | ܗܘܐ | was | came | V.pe.pf.3ms | hwa | payne-smith-1903, jennings-1926, murdock, project |  |
 
 ## John 1:18
 
@@ -350,7 +350,7 @@ And he confessed, and did not deny, and confessed, I am not the Mashiyach.
 | 2 | ܘܠܐ | and not |  | PART | w'la | project |  |
 | 3 | ܟܦܪ | he denied |  | V.pe.pf.3ms | kfar | payne-smith-1903, jennings-1926, murdock, project |  |
 | 4 | ܘܐܘܕܝ | and confessed |  | V.aph.pf.3ms | w'awdi | payne-smith-1903, jennings-1926, murdock, project |  |
-| 5 | ܕܠܘ | that not |  | PART | d'law | project |  |
+| 5 | ܕܠܘ | not | that I am not | PART | d'law | project |  |
 | 6 | ܐܢܐ | I |  | PRON.1cs | ena | project |  |
 | 7 | ܐܢܐ | I | am | PRON.1cs | ena | project |  |
 | 8 | ܡܫܝܚܐ | the Mashiyach |  | NAME | Mashiyach | payne-smith-1903, jennings-1926, murdock, project |  |
@@ -410,7 +410,7 @@ He said, I am a voice calling in the wilderness, Make smooth the way of Master Y
 | 7 | ܐܘܪܚܗ | his way |  | N.f.sg | urheh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 8 | ܕܡܪܝܐ | of Master YHWH |  | N.m.sg.emph | d'Marya | payne-smith-1903, jennings-1926, murdock, project |  |
 | 9 | ܐܝܟܢܐ | as |  | ADV | aykanna | project |  |
-| 10 | ܕܐܡܪ | that said | said | V.pe.pf.3ms | d'emar | payne-smith-1903, jennings-1926, murdock, project |  |
+| 10 | ܕܐܡܪ | said | as was said | V.pe.pf.3ms | d'emar | payne-smith-1903, jennings-1926, murdock, project |  |
 | 11 | ܐܫܥܝܐ | Eshaya |  | NAME | Eshaya | payne-smith-1903, jennings-1926, murdock, project |  |
 | 12 | ܢܒܝܐ | the prophet |  | N.m.sg.emph | nbiya | payne-smith-1903, jennings-1926, murdock, project |  |
 
@@ -468,7 +468,7 @@ Yochanan answered and said to them, I immerse with water; but among you stands o
 | 10 | ܕܝܢ | but |  | CONJ | den | project |  |
 | 11 | ܩܐܡ | stands |  | V.pe.ptc.3ms | qaem | payne-smith-1903, jennings-1926, murdock, project |  |
 | 12 | ܗܘ | he | one | PRON.3ms | hu | project |  |
-| 13 | ܕܐܢܬܘܢ | whom you | whom you | PRON.2mp | d'anton | project |  |
+| 13 | ܕܐܢܬܘܢ | you | whom you | PRON.2mp | d'anton | project |  |
 | 14 | ܠܐ | not |  | PART | la | project |  |
 | 15 | ܝܕܥܝܢ | know |  | V.pe.ptc.3mp | yadin | payne-smith-1903, jennings-1926, murdock, project |  |
 | 16 | ܐܢܬܘܢ | you |  | PRON.2mp | anton | project |  |
@@ -482,13 +482,13 @@ This is the one who comes after me, and was before me, whose sandal strap I am n
 |---|---|---|---|---|---|---|---|
 | 1 | ܗܢܘ | this | this is | PRON | hanu | project |  |
 | 2 | ܗܘ | he | is he | PRON.3ms | hu | project |  |
-| 3 | ܕܒܬܪܝ | who after me |  | PREP | d'bathari | project |  |
+| 3 | ܕܒܬܪܝ | after me | who comes after me | PREP | d'bathari | project |  |
 | 4 | ܐܬܐ | comes |  | V.pe.ptc.3ms | ate | payne-smith-1903, jennings-1926, murdock, project |  |
 | 5 | ܘܗܘܐ | and was |  | V.pe.pf.3ms | w'hwa | payne-smith-1903, jennings-1926, murdock, project |  |
 | 6 | ܠܗ | to him |  | PREP | leh | project |  |
 | 7 | ܩܕܡܝ | before me |  | PREP | qadmay | project |  |
 | 8 | ܗܘ | he |  | PRON.3ms | hu | project |  |
-| 9 | ܕܐܢܐ | whose I |  | PRON.1cs | d'ena | project |  |
+| 9 | ܕܐܢܐ | I | whose I | PRON.1cs | d'ena | project |  |
 | 10 | ܠܐ | not |  | PART | la | project |  |
 | 11 | ܫܘܐ | worthy |  | ADJ.m.sg | shawe | payne-smith-1903, jennings-1926, murdock, project |  |
 | 12 | ܐܢܐ | I |  | PRON.1cs | ena | project |  |
@@ -528,11 +528,11 @@ And the day after, Yochanan saw Y'shua coming toward him, and said, Look, the La
 | 7 | ܠܘܬܗ | toward him |  | PREP | lwateh | project |  |
 | 8 | ܘܐܡܪ | and said |  | V.pe.pf.3ms | w'emar | payne-smith-1903, jennings-1926, murdock, project |  |
 | 9 | ܗܐ | Look |  | PART | ha | project |  |
-| 10 | ܐܡܪܗ | the Lamb of | the Lamb | N.m.sg | emreh | payne-smith-1903, jennings-1926, murdock, project |  |
+| 10 | ܐܡܪܗ | his lamb | the Lamb | N.m.sg | emreh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 11 | ܕܐܠܗܐ | of Elohim |  | N.m.sg.emph | d'Alaha | payne-smith-1903, jennings-1926, murdock, project |  |
 | 12 | ܗܘ | he |  | PRON.3ms | hu | project |  |
 | 13 | ܕܫܩܠ | who takes | who takes away | V.pe.ptc.3ms | d'shaqel | payne-smith-1903, jennings-1926, murdock, project |  |
-| 14 | ܚܛܝܬܗ | the sin of | the sin | N.f.sg | htitheh | payne-smith-1903, jennings-1926, murdock, project |  |
+| 14 | ܚܛܝܬܗ | his sin | the sin | N.f.sg | htitheh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 15 | ܕܥܠܡܐ | of the world |  | N.m.sg.emph | d'alma | payne-smith-1903, jennings-1926, murdock, project |  |
 
 ## John 1:30
@@ -542,17 +542,17 @@ This is he of whom I said, After me comes a man who was before me, because he wa
 | # | Syriac | g | ctx | parse | say | source | flag |
 |---|---|---|---|---|---|---|---|
 | 1 | ܗܢܘ | this | this is | PRON | hanu | project |  |
-| 2 | ܕܐܢܐ | whom I | of whom I | PRON.1cs | d'ena | project |  |
+| 2 | ܕܐܢܐ | I | of whom I | PRON.1cs | d'ena | project |  |
 | 3 | ܐܡܪܬ | I said |  | V.pe.pf.1cs | emret | payne-smith-1903, jennings-1926, murdock, project |  |
 | 4 | ܥܠܘܗܝ | about him |  | PREP | alaw | project |  |
-| 5 | ܕܒܬܪܝ | who after me | who comes after me | PREP | d'bathari | project |  |
+| 5 | ܕܒܬܪܝ | after me | who comes after me | PREP | d'bathari | project |  |
 | 6 | ܐܬܐ | comes |  | V.pe.ptc.3ms | ate | payne-smith-1903, jennings-1926, murdock, project |  |
 | 7 | ܓܒܪܐ | a man |  | N.m.sg.emph | gabra | payne-smith-1903, jennings-1926, murdock, project |  |
 | 8 | ܘܗܘܐ | and was |  | V.pe.pf.3ms | w'hwa | payne-smith-1903, jennings-1926, murdock, project |  |
 | 9 | ܠܗ | to him |  | PREP | leh | project |  |
 | 10 | ܩܕܡܝ | before me |  | PREP | qadmay | project |  |
 | 11 | ܡܛܠ | because |  | CONJ | metol | project |  |
-| 12 | ܕܩܕܡܝ | because before me |  | PREP | d'qadmay | project |  |
+| 12 | ܕܩܕܡܝ | before me |  | PREP | d'qadmay | project |  |
 | 13 | ܗܘ | was |  | PRON.3ms | hu | project |  |
 | 14 | ܡܢܝ | than me |  | PREP | menni | project |  |
 
@@ -574,7 +574,7 @@ And I did not know him, but that he might be known to Yisrael, for this I came i
 | 10 | ܗܢܐ | this | for this | PRON.3ms | hana | project |  |
 | 11 | ܐܬܝܬ | I came |  | V.pe.pf.1cs | etit | payne-smith-1903, jennings-1926, murdock, project |  |
 | 12 | ܐܢܐ | I |  | PRON.1cs | ena | project |  |
-| 13 | ܕܒܡܝܐ | that with water |  | N.m.pl.emph | d'b'maya | payne-smith-1903, jennings-1926, murdock, project |  |
+| 13 | ܕܒܡܝܐ | with water |  | N.m.pl.emph | d'b'maya | payne-smith-1903, jennings-1926, murdock, project |  |
 | 14 | ܐܥܡܕ | I immerse |  | V.pa.impf.1cs | a'med | payne-smith-1903, jennings-1926, murdock, project |  |
 
 ## John 1:32
@@ -583,11 +583,11 @@ And Yochanan testified and said: I saw the Ruach descending from heaven like a d
 
 | # | Syriac | g | ctx | parse | say | source | flag |
 |---|---|---|---|---|---|---|---|
-| 1 | ܘܐܣܗܕ | and testified |  | V.aph.pf.3ms | w'ashed | payne-smith-1903, jennings-1926, murdock, project |  |
+| 1 | ܘܐܣܗܕ | and testified |  | V.aph.pf.3ms | w'as'hed | payne-smith-1903, jennings-1926, murdock, project |  |
 | 2 | ܝܘܚܢܢ | Yochanan |  | NAME | Yochanan | payne-smith-1903, jennings-1926, murdock, project |  |
 | 3 | ܘܐܡܪ | and said |  | V.pe.pf.3ms | w'emar | payne-smith-1903, jennings-1926, murdock, project |  |
 | 4 | ܕܚܙܝܬ | that I saw |  | V.pe.pf.1cs | d'hzayt | payne-smith-1903, jennings-1926, murdock, project |  |
-| 5 | ܠܪܘܚܐ | the Spirit | the Ruach | N.f.sg.emph | l'rukha | payne-smith-1903, jennings-1926, murdock, project |  |
+| 5 | ܠܪܘܚܐ | the Ruach | the Spirit | N.f.sg.emph | l'rukha | payne-smith-1903, jennings-1926, murdock, project |  |
 | 6 | ܕܢܚܬܐ | descending | that was descending | V.pe.ptc.3fs | d'nahhta | payne-smith-1903, jennings-1926, murdock, project |  |
 | 7 | ܡܢ | from |  | PREP | men | project |  |
 | 8 | ܫܡܝܐ | heaven |  | N.m.pl.emph | shmayya | payne-smith-1903, jennings-1926, murdock, project |  |
@@ -616,15 +616,15 @@ And I did not know him, but he who sent me to immerse with water, he said to me:
 | 12 | ܐܡܪ | he said |  | V.pe.pf.3ms | emar | payne-smith-1903, jennings-1926, murdock, project |  |
 | 13 | ܠܝ | to me |  | PREP | li | project |  |
 | 14 | ܕܐܝܢܐ | the one | the one on whom | PRON | d'ayna | project |  |
-| 15 | ܕܚܙܐ | that you see | you see | V.pe.ptc.3ms | d'haze | payne-smith-1903, jennings-1926, murdock, project |  |
+| 15 | ܕܚܙܐ | seeing | you see | V.pe.ptc.3ms | d'haze | payne-smith-1903, jennings-1926, murdock, project |  |
 | 16 | ܐܢܬ | you |  | PRON.2ms | ant | project |  |
 | 17 | ܕܢܚܬܐ | descending |  | V.pe.ptc.3fs | d'nahhta | payne-smith-1903, jennings-1926, murdock, project |  |
-| 18 | ܪܘܚܐ | the Spirit | the Ruach | N.f.sg.emph | rukha | payne-smith-1903, jennings-1926, murdock, project |  |
+| 18 | ܪܘܚܐ | the Ruach | the Spirit | N.f.sg.emph | rukha | payne-smith-1903, jennings-1926, murdock, project |  |
 | 19 | ܘܡܩܘܝܐ | and remaining |  | V.aph.ptc.3fs | w'mqawya | payne-smith-1903, jennings-1926, murdock, project | needs-scholar: stem of feminine ܡܩܘܝܐ remaining |
 | 20 | ܥܠܘܗܝ | on him |  | PREP | alaw | project |  |
 | 21 | ܗܢܘ | this | this is | PRON | hanu | project |  |
 | 22 | ܡܥܡܕ | immerses | who immerses | V.pa.ptc.3ms | ma'med | payne-smith-1903, jennings-1926, murdock, project |  |
-| 23 | ܒܪܘܚܐ | with the Spirit | with the Ruach | N.f.sg.emph | b'rukha | payne-smith-1903, jennings-1926, murdock, project |  |
+| 23 | ܒܪܘܚܐ | with the Ruach | with the Spirit | N.f.sg.emph | b'rukha | payne-smith-1903, jennings-1926, murdock, project |  |
 | 24 | ܕܩܘܕܫܐ | of holiness | the Holy | N.m.sg.emph | d'qudsha | payne-smith-1903, jennings-1926, murdock, project |  |
 
 ## John 1:34
@@ -635,9 +635,9 @@ And I saw, and I testify that this is the Son of Elohim.
 |---|---|---|---|---|---|---|---|
 | 1 | ܘܐܢܐ | and I |  | PRON.1cs | w'ena | project |  |
 | 2 | ܚܙܝܬ | I saw |  | V.pe.pf.1cs | hzayt | payne-smith-1903, jennings-1926, murdock, project |  |
-| 3 | ܘܐܣܗܕܬ | and I testified |  | V.aph.pf.1cs | w'ashedt | payne-smith-1903, jennings-1926, murdock, project |  |
-| 4 | ܕܗܢܘ | that this | that this is | PRON | d'hanu | project |  |
-| 5 | ܒܪܗ | his Son | the Son of | N.m.sg | breh | payne-smith-1903, jennings-1926, murdock, project |  |
+| 3 | ܘܐܣܗܕܬ | and I testified |  | V.aph.pf.1cs | w'as'hedt | payne-smith-1903, jennings-1926, murdock, project |  |
+| 4 | ܕܗܢܘ | this | that this is | PRON | d'hanu | project |  |
+| 5 | ܒܪܗ | his Son | the Son | N.m.sg | breh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 6 | ܕܐܠܗܐ | of Elohim |  | N.m.sg.emph | d'Alaha | payne-smith-1903, jennings-1926, murdock, project |  |
 
 ## John 1:35
@@ -667,7 +667,7 @@ And he looked at Y'shua as he walked, and said: Look, the Lamb of Elohim!
 | 4 | ܡܗܠܟ | walking | as he walked | V.pa.ptc.3ms | mhalek | payne-smith-1903, jennings-1926, murdock, project |  |
 | 5 | ܘܐܡܪ | and said |  | V.pe.pf.3ms | w'emar | payne-smith-1903, jennings-1926, murdock, project |  |
 | 6 | ܗܐ | Look |  | PART | ha | project |  |
-| 7 | ܐܡܪܗ | the Lamb of | the Lamb | N.m.sg | emreh | payne-smith-1903, jennings-1926, murdock, project |  |
+| 7 | ܐܡܪܗ | his lamb | the Lamb | N.m.sg | emreh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 8 | ܕܐܠܗܐ | of Elohim |  | N.m.sg.emph | d'Alaha | payne-smith-1903, jennings-1926, murdock, project |  |
 
 ## John 1:37
@@ -730,7 +730,7 @@ He said to them: Come, and you will see. And they came and saw where he was stay
 | 12 | ܗܘܘ | they were |  | V.pe.pf.3mp | hwaw | payne-smith-1903, jennings-1926, murdock, project |  |
 | 13 | ܝܘܡܐ | day | that day | N.m.sg.emph | yawma | payne-smith-1903, jennings-1926, murdock, project |  |
 | 14 | ܗܘ | that |  | PRON.3ms | hu | project |  |
-| 15 | ܘܐܝܬ | and there (existing) | and it was | PART | w'ith | project |  |
+| 15 | ܘܐܝܬ | and there exists | and it was | PART | w'ith | project |  |
 | 16 | ܗܘܝ | it was |  | V.pe.pf.3fs | hway | payne-smith-1903, jennings-1926, murdock, project | needs-scholar: ܗܘܝ with feminine singular hour (usually ܗܘܬ) |
 | 17 | ܐܝܟ | about |  | PREP | akh | project |  |
 | 18 | ܫܥܐ | hour | the hour | N.f.sg.emph | sha'a | payne-smith-1903, jennings-1926, murdock, project |  |
@@ -742,7 +742,7 @@ And one of those who heard from Yochanan and went after Y'shua was Andrawos, the
 
 | # | Syriac | g | ctx | parse | say | source | flag |
 |---|---|---|---|---|---|---|---|
-| 1 | ܚܕ | one |  | NUM | had | payne-smith-1903, jennings-1926, murdock, project | needs-scholar: learner spelling of ܚܕ, since had sounds like English |
+| 1 | ܚܕ | one |  | NUM | h'ad | payne-smith-1903, jennings-1926, murdock, project | needs-scholar: ḥad; h'ad so Read does not say the English word had |
 | 2 | ܕܝܢ | now |  | CONJ | den | project |  |
 | 3 | ܡܢ | from |  | PREP | men | project |  |
 | 4 | ܗܢܘܢ | those |  | PRON.3mp | hanon | project |  |
@@ -752,7 +752,7 @@ And one of those who heard from Yochanan and went after Y'shua was Andrawos, the
 | 8 | ܘܐܙܠܘ | and went |  | V.pe.pf.3mp | w'ezalu | payne-smith-1903, jennings-1926, murdock, project |  |
 | 9 | ܒܬܪܗ | after him |  | PREP | batreh | project |  |
 | 10 | ܕܝܫܘܥ | of Y'shua |  | NAME | d'Y'shua | payne-smith-1903, jennings-1926, murdock, project |  |
-| 11 | ܐܝܬܘܗܝ | he (existing) | was | PART.3ms | ithaw | project |  |
+| 11 | ܐܝܬܘܗܝ | he exists | was | PART.3ms | ithaw | project |  |
 | 12 | ܗܘܐ | was |  | V.pe.pf.3ms | hwa | payne-smith-1903, jennings-1926, murdock, project |  |
 | 13 | ܐܢܕܪܐܘܣ | Andrawos |  | NAME | Andrawos | payne-smith-1903, jennings-1926, murdock, project |  |
 | 14 | ܐܚܘܗܝ | his brother |  | N.m.sg | ahaw | payne-smith-1903, jennings-1926, murdock, project |  |
@@ -790,7 +790,7 @@ And he brought him to Y'shua. And Y'shua looked at him and said: You are Shimon 
 | 8 | ܐܢܬ | you |  | PRON.2ms | ant | project |  |
 | 9 | ܗܘ | are |  | PRON.3ms | hu | project |  |
 | 10 | ܫܡܥܘܢ | Shimon |  | NAME | Shimon | payne-smith-1903, jennings-1926, murdock, project |  |
-| 11 | ܒܪܗ | son of | the son of | N.m.sg | breh | payne-smith-1903, jennings-1926, murdock, project |  |
+| 11 | ܒܪܗ | his son | the son | N.m.sg | breh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 12 | ܕܝܘܢܐ | of Yona |  | NAME | d'Yona | payne-smith-1903, jennings-1926, murdock, project |  |
 | 13 | ܐܢܬ | you |  | PRON.2ms | ant | project |  |
 | 14 | ܬܬܩܪܐ | you will be called |  | V.ethpe.impf.2ms | tetqre | payne-smith-1903, jennings-1926, murdock, project |  |
@@ -824,13 +824,13 @@ Now Philipos was from Beth-Tsayda, from the city of Andrawos and of Shimon.
 | 1 | ܗܘ | he |  | PRON.3ms | hu | project |  |
 | 2 | ܕܝܢ | now |  | CONJ | den | project |  |
 | 3 | ܦܝܠܝܦܘܣ | Philipos |  | NAME | Philipos | payne-smith-1903, jennings-1926, murdock, project |  |
-| 4 | ܐܝܬܘܗܝ | he (existing) | was | PART.3ms | ithaw | project |  |
+| 4 | ܐܝܬܘܗܝ | he exists | was | PART.3ms | ithaw | project |  |
 | 5 | ܗܘܐ | was |  | V.pe.pf.3ms | hwa | payne-smith-1903, jennings-1926, murdock, project |  |
 | 6 | ܡܢ | from |  | PREP | men | project |  |
 | 7 | ܒܝܬ | Beth |  | N.m.sg.cst | beth | payne-smith-1903, jennings-1926, murdock, project |  |
 | 8 | ܨܝܕܐ | Tsayda |  | NAME | Tsayda | payne-smith-1903, jennings-1926, murdock, project |  |
 | 9 | ܡܢ | from |  | PREP | men | project |  |
-| 10 | ܡܕܝܢܬܗ | the city of |  | N.f.sg | mdinteh | payne-smith-1903, jennings-1926, murdock, project |  |
+| 10 | ܡܕܝܢܬܗ | his city | the city | N.f.sg | mdinteh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 11 | ܕܐܢܕܪܐܘܣ | of Andrawos |  | NAME | d'Andrawos | payne-smith-1903, jennings-1926, murdock, project |  |
 | 12 | ܘܕܫܡܥܘܢ | and of Shimon |  | NAME | w'd'Shimon | payne-smith-1903, jennings-1926, murdock, project |  |
 
@@ -846,7 +846,7 @@ And Philipos found Nataniel and said to him, The one Moshe wrote about in the la
 | 4 | ܘܐܡܪ | and said |  | V.pe.pf.3ms | w'emar | payne-smith-1903, jennings-1926, murdock, project |  |
 | 5 | ܠܗ | to him |  | PREP | leh | project |  |
 | 6 | ܗܘ | he | the one | PRON.3ms | hu | project |  |
-| 7 | ܕܟܬܒ | who wrote |  | V.pe.pf.3ms | d'ktab | payne-smith-1903, jennings-1926, murdock, project |  |
+| 7 | ܕܟܬܒ | wrote | whom Moshe wrote | V.pe.pf.3ms | d'ktab | payne-smith-1903, jennings-1926, murdock, project |  |
 | 8 | ܥܠܘܗܝ | about him |  | PREP | alaw | project |  |
 | 9 | ܡܘܫܐ | Moshe |  | NAME | Moshe | payne-smith-1903, jennings-1926, murdock, project |  |
 | 10 | ܒܢܡܘܣܐ | in the law |  | N.m.sg.emph | b'namusa | payne-smith-1903, jennings-1926, murdock, project |  |
@@ -941,11 +941,11 @@ Nataniel answered and said to him, Rabbi, you are the Son of Elohim; you are the
 | 5 | ܪܒܝ | Rabbi |  | N.m.sg | rabbi | payne-smith-1903, jennings-1926, murdock, project |  |
 | 6 | ܐܢܬ | you |  | PRON.2ms | ant | project |  |
 | 7 | ܗܘ | are |  | PRON.3ms | hu | project |  |
-| 8 | ܒܪܗ | his Son | the Son of | N.m.sg | breh | payne-smith-1903, jennings-1926, murdock, project |  |
+| 8 | ܒܪܗ | his Son | the Son | N.m.sg | breh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 9 | ܕܐܠܗܐ | of Elohim |  | N.m.sg.emph | d'Alaha | payne-smith-1903, jennings-1926, murdock, project |  |
 | 10 | ܐܢܬ | you |  | PRON.2ms | ant | project |  |
 | 11 | ܗܘ | are |  | PRON.3ms | hu | project |  |
-| 12 | ܡܠܟܗ | king of | the King of | N.m.sg | malkheh | payne-smith-1903, jennings-1926, murdock, project |  |
+| 12 | ܡܠܟܗ | his king | the King | N.m.sg | malkheh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 13 | ܕܐܝܣܪܝܠ | of Yisrael |  | NAME | d'Yisrael | payne-smith-1903, jennings-1926, murdock, project |  |
 
 ## John 1:50
@@ -983,7 +983,7 @@ He said to him, Amen, amen, I say to you, that from now you will see heaven open
 | 5 | ܐܡܪ | say | I say | V.pe.ptc.3ms | amar | payne-smith-1903, jennings-1926, murdock, project |  |
 | 6 | ܐܢܐ | I |  | PRON.1cs | ena | project |  |
 | 7 | ܠܟܘܢ | to you |  | PREP | lkhon | project |  |
-| 8 | ܕܡܢ | that from |  | PREP | d'men | project |  |
+| 8 | ܕܡܢ | from | from now | PREP | d'men | project |  |
 | 9 | ܗܫܐ | now |  | ADV | hasha | project |  |
 | 10 | ܬܚܙܘܢ | you will see |  | V.pe.impf.2mp | tehzun | payne-smith-1903, jennings-1926, murdock, project |  |
 | 11 | ܫܡܝܐ | heaven |  | N.m.pl.emph | shmayya | payne-smith-1903, jennings-1926, murdock, project |  |
@@ -994,7 +994,7 @@ He said to him, Amen, amen, I say to you, that from now you will see heaven open
 | 16 | ܣܠܩܝܢ | ascending |  | V.pe.ptc.3mp | salqin | payne-smith-1903, jennings-1926, murdock, project |  |
 | 17 | ܘܢܚܬܝܢ | and descending |  | V.pe.ptc.3mp | w'nahtin | payne-smith-1903, jennings-1926, murdock, project |  |
 | 18 | ܠܘܬ | toward |  | PREP | lwath | project |  |
-| 19 | ܒܪܗ | the Son of | the Son of | N.m.sg | breh | payne-smith-1903, jennings-1926, murdock, project |  |
+| 19 | ܒܪܗ | his son | the Son | N.m.sg | breh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 20 | ܕܐܢܫܐ | of man |  | N.m.sg.emph | d'nasha | payne-smith-1903, jennings-1926, murdock, project |  |
 
 ## Matthew 6:9
@@ -1023,7 +1023,7 @@ Your kingdom come. Your will be done, as in heaven, so on earth.
 | 3 | ܢܗܘܐ | may it be | be done | V.pe.impf.3ms | nehwe | payne-smith-1903, jennings-1926, murdock, project |  |
 | 4 | ܨܒܝܢܟ | your will |  | N.m.sg | sebyanakh | payne-smith-1903, jennings-1926, murdock, project |  |
 | 5 | ܐܝܟܢܐ | as |  | ADV | aykanna | project |  |
-| 6 | ܕܒܫܡܝܐ | as in heaven |  | N.m.pl.emph | d'bashmayya | payne-smith-1903, jennings-1926, murdock, project | needs-scholar: is b spirantized after d- here (d'bashmayya / d'vashmayya) |
+| 6 | ܕܒܫܡܝܐ | in heaven | as in heaven | N.m.pl.emph | d'bashmayya | payne-smith-1903, jennings-1926, murdock, project | needs-scholar: is b spirantized after d- here (d'bashmayya / d'vashmayya) |
 | 7 | ܐܦ | also | so | ADV | af | project |  |
 | 8 | ܒܐܪܥܐ | on earth |  | N.f.sg.emph | b'ar'a | payne-smith-1903, jennings-1926, murdock, project |  |
 
@@ -1074,7 +1074,7 @@ And do not bring us into trial, but deliver us from the evil one, because yours 
 | 12 | ܘܚܝܠܐ | and the power |  | N.m.sg.emph | w'hayla | payne-smith-1903, jennings-1926, murdock, project |  |
 | 13 | ܘܬܫܒܘܚܬܐ | and the glory |  | N.f.sg.emph | w'teshbukhta | payne-smith-1903, jennings-1926, murdock, project |  |
 | 14 | ܠܥܠܡ | forever |  | N.m.sg | l'alam | payne-smith-1903, jennings-1926, murdock, project |  |
-| 15 | ܥܠܡܝܢ | ages |  | N.m.pl.abs | almin | payne-smith-1903, jennings-1926, murdock, project |  |
+| 15 | ܥܠܡܝܢ | ages | ever | N.m.pl.abs | almin | payne-smith-1903, jennings-1926, murdock, project |  |
 
 ## Scholar flags
 
@@ -1088,7 +1088,7 @@ And do not bring us into trial, but deliver us from the evil one, because yours 
 - John 1:33 #19 ܘܡܩܘܝܐ — needs-scholar: stem of feminine ܡܩܘܝܐ remaining
 - John 1:39 #10 ܕܗܘܐ — needs-scholar: perfect was or participle staying
 - John 1:39 #16 ܗܘܝ — needs-scholar: ܗܘܝ with feminine singular hour (usually ܗܘܬ)
-- John 1:40 #1 ܚܕ — needs-scholar: learner spelling of ܚܕ, since had sounds like English
+- John 1:40 #1 ܚܕ — needs-scholar: ḥad; h'ad so Read does not say the English word had
 - John 1:45 #11 ܘܒܢܒܝܐ — needs-scholar: unvocalized ܢܒܝܐ read as plural prophets
 - John 1:48 #16 ܬܚܝܬ — needs-scholar: learner vowels of under
 - Matthew 6:9 #5 ܐܒܘܢ — needs-scholar: East Syriac reading of ḇ here (avun / awun / abun)

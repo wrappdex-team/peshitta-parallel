@@ -13,7 +13,7 @@
 {"w":"ܢܗܘܐ","l":"ܗܘܐ#1","p":"V.pe.impf.3ms","g":"may it be","ctx":"be done","say":"nehwe","tr":"nehwē","n":"Imperfect as a wish. Subject is your will.","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai"},
 {"w":"ܨܒܝܢܟ","l":"ܨܒܝܢܐ#1","suf":"ܟ","sfn":"your (masc. sg.)","p":"N.m.sg","g":"your will","say":"sebyanakh","tr":"ṣebyānāḵ","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai"},
 {"w":"ܐܝܟܢܐ","l":"ܐܝܟܢܐ#1","p":"ADV","g":"as","say":"aykanna","tr":"aykannā","src":["project"],"prov":"draft-ai"},
-{"w":"ܕܒܫܡܝܐ","l":"ܫܡܝܐ#1","pre":"ܕܒ","prf":["as","in"],"p":"N.m.pl.emph","g":"as in heaven","say":"d'bashmayya","tr":"d-ba-šmayyā","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai","flag":"needs-scholar: is b spirantized after d- here (d'bashmayya / d'vashmayya)"},
+{"w":"ܕܒܫܡܝܐ","l":"ܫܡܝܐ#1","pre":"ܕܒ","prf":["that","in"],"p":"N.m.pl.emph","g":"in heaven","say":"d'bashmayya","tr":"d-ba-šmayyā","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai","flag":"needs-scholar: is b spirantized after d- here (d'bashmayya / d'vashmayya)","ctx":"as in heaven"},
 {"w":"ܐܦ","l":"ܐܦ#1","p":"ADV","g":"also","ctx":"so","say":"af","tr":"āp","src":["project"],"prov":"draft-ai"},
 {"w":"ܒܐܪܥܐ","l":"ܐܪܥܐ#1","pre":"ܒ","prf":["on"],"p":"N.f.sg.emph","g":"on earth","say":"b'ar'a","tr":"b-ʾarʿā","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai"}
 ],"11":[
@@ -46,5 +46,5 @@
 {"w":"ܘܚܝܠܐ","l":"ܚܝܠܐ#1","pre":"ܘ","prf":["and"],"p":"N.m.sg.emph","g":"and the power","say":"w'hayla","tr":"w-ḥaylā","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai"},
 {"w":"ܘܬܫܒܘܚܬܐ","l":"ܬܫܒܘܚܬܐ#1","pre":"ܘ","prf":["and"],"p":"N.f.sg.emph","g":"and the glory","say":"w'teshbukhta","tr":"w-tešbōḥtā","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai"},
 {"w":"ܠܥܠܡ","l":"ܥܠܡܐ#1","pre":"ܠ","prf":["to"],"p":"N.m.sg","g":"forever","say":"l'alam","tr":"l-ʿālam","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai"},
-{"w":"ܥܠܡܝܢ","l":"ܥܠܡܐ#1","p":"N.m.pl.abs","g":"ages","say":"almin","tr":"ʿālmīn","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai"}
+{"w":"ܥܠܡܝܢ","l":"ܥܠܡܐ#1","p":"N.m.pl.abs","g":"ages","say":"almin","tr":"ʿālmīn","src":["payne-smith-1903","jennings-1926","murdock","project"],"prov":"draft-ai","ctx":"ever","n":"With ܠܥܠܡ the phrase is forever and ever. This word is the plural ages."}
 ]}}
