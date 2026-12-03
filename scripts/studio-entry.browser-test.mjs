@@ -61,7 +61,8 @@ test("home footer and the menu both offer AI Studio while it is off, and both op
   await page.waitForURL(/\/studio$/);
   await page.locator("[data-studio-page]").waitFor();
   assert.equal(await page.getByRole("switch", { name: /AI Studio/ }).getAttribute("aria-checked"), "false");
-  assert.equal(await page.getByRole("button", { name: "Connections" }).count(), 1);
+  assert.equal(await page.getByRole("button", { name: "Connections", exact: true }).count(), 0);
+  assert.equal(await page.getByRole("button", { name: "Connect an API" }).count(), 1);
   assert.deepEqual(errors, []);
   await context.close();
 });
@@ -117,7 +118,8 @@ test("Studio leads with Connect an API, then the verse, and keeps both notes beh
   assert.equal(body.includes("Studio is open here"), false);
   assert.equal(body.includes("not made directly from the Syriac"), false);
   assert.equal(await page.getByRole("tab").count(), 4);
-  assert.equal(await page.getByRole("button", { name: "Connections" }).count(), 1);
+  assert.equal(await page.getByRole("button", { name: "Connections", exact: true }).count(), 0);
+  assert.equal(await page.getByRole("button", { name: "Connect an API" }).count(), 1);
 
   await page.getByRole("button", { name: "About AI Studio" }).click();
   const about = page.getByRole("dialog", { name: "About AI Studio" });

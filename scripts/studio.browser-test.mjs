@@ -215,7 +215,7 @@ test("connections: paste a key, it is recognised, tested with one read, kept onl
   await reader(page, server.url);
   await page.getByRole("button", { name: "Studio", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Studio" });
-  await dialog.getByRole("button", { name: "Connections" }).click();
+  await dialog.getByRole("button", { name: "Connect an API" }).click();
   assert.equal(await dialog.getByRole("button", { name: "Done" }).getAttribute("aria-pressed"), "true");
   await dialog.getByLabel("PASTE ANY KEY").fill(FAKE_OPENAI);
   await dialog.getByRole("button", { name: "Connect OpenAI" }).click();
@@ -271,7 +271,7 @@ for (const theme of ["day", "night"]) {
       assert.ok(await noHorizontalScroll(page), `sermon ${width} ${theme}`);
       if (SHOTS && width === 390) await shot(page, `${SHOTS}/sermon-${theme}-390.png`);
       await dialog.getByRole("tab", { name: "Still" }).click();
-      await dialog.getByRole("button", { name: "Connections" }).click();
+      await dialog.getByRole("button", { name: "Connect an API" }).click();
       assert.ok(await noHorizontalScroll(page), `connections ${width} ${theme}`);
       if (SHOTS && width === 390) await shot(page, `${SHOTS}/connections-${theme}-390.png`);
       assert.deepEqual(errors, [], `${width} ${theme}`);
@@ -464,7 +464,7 @@ test("Free services: one tap turns them on (no key); recitation works, still and
   await reader(page, server.url);
   await page.locator("#v-3").getByRole("button", { name: "Open in AI Studio" }).click();
   const dialog = page.getByRole("dialog", { name: "Studio" });
-  await dialog.getByRole("button", { name: "Connections" }).click();
+  await dialog.getByRole("button", { name: "Connect an API" }).click();
   const row = dialog.locator("[data-provider=free]");
   assert.match(await row.textContent(), /Kokoro recitation/);
   assert.doesNotMatch(await row.textContent(), /Pollinations|LTX/);
