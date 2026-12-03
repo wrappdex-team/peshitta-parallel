@@ -35,6 +35,15 @@ const SUF_SOUND = [
 const OT = /\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of Songs|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi)\s+\d+:\d+/i;
 const SKIP_POS = new Set(["PREP", "CONJ", "PART", "PRON", "ADV"]);
 
+/** `1.json` is chapter 1. `1.2.json` is another part of the same chapter, still under the file cap. */
+export function chapterOf(file) {
+  const base = String(file).replace(/\.json$/, "");
+  const whole = Number(base);
+  if (Number.isInteger(whole)) return whole;
+  const head = Number(base.split(".")[0]);
+  return Number.isInteger(head) ? head : whole;
+}
+
 export function syriacWords(sy) {
   const out = [];
   for (const part of String(sy ?? "").split(/\s+/)) {
@@ -186,7 +195,7 @@ export function loadModel(root = ROOT) {
     if (book === "lemmas" || !statSync(dir).isDirectory()) continue;
     for (const file of readdirSync(dir).filter((name) => name.endsWith(".json"))) {
       const raw = readFileSync(join(dir, file));
-      chapters.push({ book, ch: Number(file.replace(/\.json$/, "")), body: JSON.parse(raw.toString("utf8")), gzip: gzipSync(raw).length });
+      chapters.push({ book, ch: chapterOf(file), body: JSON.parse(raw.toString("utf8")), gzip: gzipSync(raw).length });
     }
   }
   const lemmas = {};

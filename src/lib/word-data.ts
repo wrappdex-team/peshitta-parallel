@@ -183,9 +183,15 @@ export function loadWordChapter(book: string, ch: number, wordsOn = true): Promi
   if (hit) return hit;
   wordImports += 1;
   const pending = import("./word-files").then(async (files) => {
-    const load = findLoader(files.wordChapterFiles, `/words/${book}/${ch}.json`);
-    if (!load || book === "lemmas") return null;
-    return (await load()) as WordChapter;
+    if (book === "lemmas") return null;
+    const exact = `/words/${book}/${ch}.json`;
+    const part = new RegExp(`/words/${book}/${ch}\\.\\d+\\.json$`);
+    const keys = Object.keys(files.wordChapterFiles).filter((item) => item.endsWith(exact) || part.test(item)).sort();
+    if (!keys.length) return null;
+    const loaded = await Promise.all(keys.map(async (item) => (await files.wordChapterFiles[item]()) as WordChapter));
+    const v: Record<string, WordToken[]> = {};
+    for (const chapter of loaded) Object.assign(v, chapter?.v ?? {});
+    return { book, ch, v };
   });
   chapters.set(key, pending);
   return pending;

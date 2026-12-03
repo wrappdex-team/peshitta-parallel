@@ -50,6 +50,11 @@ test("Words off does not import word data", async () => {
   assert.equal(wordDataImports(), before);
 });
 
+test("a chapter stored in part files is loaded together", () => {
+  const source = readFileSync(new URL("./word-data.ts", import.meta.url), "utf8");
+  assert.match(source, /part\.test\(item\)/);
+});
+
 test("the lexicon is a dynamic import, not part of the scripture module", () => {
   assert.doesNotMatch(scripture, /import lexicon from "@\/data\/lexicon.json"/);
   assert.match(scripture, /import\("@\/data\/lexicon.json"\)/);
