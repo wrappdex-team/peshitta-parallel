@@ -23,6 +23,7 @@ test("a periphrastic ܐܝܬܘܗܝ ܗܘܐ card does not read as a present he is",
   assert.equal(occurrenceGloss({ word: "ܐܝܬܘܗܝ", next: "ܗܘܐ", token: ith }), "he (existing)");
   assert.equal(occurrenceGloss({ word: "ܐܝܬܘܗܝ", next: "ܡܠܬܐ", token: ith }), "he is");
   assert.equal(occurrenceGloss({ word: "ܐܝܬܘܗܝ", next: "ܗܘܐ", token: token({ w: "ܐܝܬܘܗܝ", g: "he (existing)" }) }), "he (existing)");
+  assert.equal(occurrenceGloss({ word: "ܐܝܬܘܗܝ", next: "ܗܘܐ", token: token({ w: "ܐܝܬܘܗܝ", g: "he exists", ctx: "was" }) }), "he exists");
   assert.equal(occurrenceGloss({ word: "ܕܐܝܬܘܗܝ", next: "ܗܘܐ", fallback: "he is" }), "he (existing)");
   assert.equal(occurrenceGloss({ word: "ܐܝܬ", next: "ܗܘܐ", fallback: "there is" }), "there (existing)");
   assert.equal(occurrenceGloss({ word: "ܐܝܬܝܗ", next: "ܗܘܬ", fallback: "she is" }), "she (existing)");
@@ -48,6 +49,11 @@ test("Words off does not import word data", async () => {
   const before = wordDataImports();
   assert.equal(await loadWordChapter("john", 1, false), null);
   assert.equal(wordDataImports(), before);
+});
+
+test("a chapter stored in part files is loaded together", () => {
+  const source = readFileSync(new URL("./word-data.ts", import.meta.url), "utf8");
+  assert.match(source, /part\.test\(item\)/);
 });
 
 test("the lexicon is a dynamic import, not part of the scripture module", () => {

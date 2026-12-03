@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
-import { collectIssues, loadModel } from "./check-word-data.mjs";
+import { chapterOf, collectIssues, loadModel } from "./check-word-data.mjs";
 
 const model = loadModel();
 
 function john(copy) {
-  return copy.chapters.find((row) => row.book === "john" && row.ch === 1);
+  return copy.chapters.find((row) => row.book === "john" && row.ch === 1 && row.body?.v?.["1"]);
 }
 
 function issuesOf(edit) {
@@ -118,8 +118,12 @@ test("Marya without a scholar flag or an Old Testament quotation fails", () => {
   const kept = issuesOf((copy) => {
     const lemma = copy.lemmas.john.rows.find((row) => row.id === "ܐܠܗܐ#1");
     lemma.sy = "ܡܪܝܐ";
-    for (const token of john(copy).body.v["1"]) {
-      if (token.l === "ܐܠܗܐ#1") token.flag = "needs-scholar: which Old Testament verse?";
+    for (const chapter of copy.chapters.filter((row) => row.book === "john")) {
+      for (const tokens of Object.values(chapter.body.v)) {
+        for (const token of tokens) {
+          if (token.l === "ܐܠܗܐ#1") token.flag = "needs-scholar: which Old Testament verse?";
+        }
+      }
     }
   });
   assert.equal(kept.some((issue) => issue.startsWith("marya:")), false, kept.join("\n"));
@@ -129,6 +133,12 @@ test("a source outside the public-domain list fails", () => {
   has(issuesOf((copy) => {
     copy.lemmas.john.rows[0].src = ["sedra"];
   }), "src");
+});
+
+test("a dotted part file belongs to the same chapter", () => {
+  assert.equal(chapterOf("1.json"), 1);
+  assert.equal(chapterOf("1.2.json"), 1);
+  assert.equal(chapterOf("13.json"), 13);
 });
 
 test("the checker command passes on this tree", () => {
