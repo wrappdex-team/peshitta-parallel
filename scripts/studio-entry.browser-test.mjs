@@ -106,3 +106,31 @@ for (const theme of ["day", "night"]) {
     }
   });
 }
+
+test("Studio keeps its two explanations behind info buttons", async () => {
+  const { context, page, errors } = await openHome(browser, server.url);
+  await page.locator("[data-studio-entry=home]").click();
+  await page.waitForURL(/\/studio$/);
+  await page.locator("[data-studio-page]").waitFor();
+  const body = await page.locator("main").innerText();
+  assert.equal(body.includes("Studio is open here"), false);
+  assert.equal(body.includes("not made directly from the Syriac"), false);
+  assert.equal(await page.getByRole("button", { name: "Connections" }).count(), 1);
+
+  await page.getByRole("button", { name: "About AI Studio" }).click();
+  const about = page.getByRole("dialog", { name: "About AI Studio" });
+  await about.waitFor();
+  assert.match(await about.innerText(), /Nothing uses INjeel/);
+  await page.keyboard.press("Escape");
+  await about.waitFor({ state: "detached" });
+
+  await page.getByRole("button", { name: "How works are labelled" }).click();
+  const note = page.getByRole("dialog", { name: "How works are labelled" });
+  await note.waitFor();
+  assert.match(await note.innerText(), /not made directly from the Syriac/);
+  assert.match(await note.innerText(), /never reviewed by INjeel/);
+  await page.mouse.click(12, 80);
+  await note.waitFor({ state: "detached" });
+  assert.deepEqual(errors, []);
+  await context.close();
+});
