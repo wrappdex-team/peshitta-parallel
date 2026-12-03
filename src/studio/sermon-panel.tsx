@@ -82,9 +82,7 @@ export function SermonPanel({ scope, keys }: PanelProps) {
 
   if (!able.length) {
     return (
-      <p className="text-sm text-muted">
-        None of your connections writes a sermon yet. Connect Claude, Gemini, OpenAI, Grok or OpenRouter.
-      </p>
+      <p className="studio-hint">None of your connections writes a sermon yet.</p>
     );
   }
 

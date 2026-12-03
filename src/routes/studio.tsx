@@ -56,7 +56,7 @@ function StudioPage() {
   return (
     <div className="min-h-app bg-paper text-ink">
       <SiteHeader title="Studio" />
-      <main className="mx-auto max-w-3xl px-4 pb-page sm:px-8">
+      <main className="mx-auto max-w-3xl px-4 pb-8 sm:px-8">
         <Suspense fallback={<p className="py-6 text-sm text-muted">Opening Studio…</p>}>
           <Workspace
             scope={scope}
@@ -73,6 +73,10 @@ function StudioPage() {
                   onClick={() => setStudioEnabled(!enabled)}
                 >
                   <span className="studio-switch" data-on={enabled ? "" : undefined} aria-hidden="true" />
+                  <span className="studio-reader-label">
+                    <span className="max-[319px]:hidden">Reader feather</span>
+                    <span className="min-[320px]:hidden">Feather</span>
+                  </span>
                 </button>
                 <NoteButton label="About AI Studio" title="About AI Studio">
                   <p>

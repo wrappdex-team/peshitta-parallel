@@ -1,6 +1,6 @@
 import { Modal } from "@/components/modal";
 import { NoteButton } from "@/components/note-button";
-import { AudioLines, ChevronRight, Clapperboard, Image, Images, ScrollText } from "lucide-react";
+import { BookOpenText, Camera, ChevronRight, Film, Images, Mic } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { CAPABILITIES, provider, type Capability } from "./catalog.ts";
 import { ConnectionsPanel } from "./connections-panel.tsx";
@@ -16,11 +16,11 @@ import { saveWork } from "./gallery.ts";
 import { GalleryPanel } from "./gallery-panel.tsx";
 
 export type Tab = "still" | "song" | "film" | "sermon";
-const TABS: { id: Tab; label: string; icon: typeof Image }[] = [
-  { id: "still", label: "Still", icon: Image },
-  { id: "song", label: "Voice", icon: AudioLines },
-  { id: "film", label: "Video", icon: Clapperboard },
-  { id: "sermon", label: "Sermon", icon: ScrollText },
+const TABS: { id: Tab; label: string; icon: typeof Camera }[] = [
+  { id: "still", label: "Still", icon: Camera },
+  { id: "song", label: "Voice", icon: Mic },
+  { id: "film", label: "Video", icon: Film },
+  { id: "sermon", label: "Sermon", icon: BookOpenText },
 ];
 
 export type PanelProps = { scope: StudioScope; keys: ReturnType<typeof useConnections>["keys"]; onConnect: () => void; onMade?: (output: Output) => void };
@@ -29,7 +29,7 @@ export type PanelProps = { scope: StudioScope; keys: ReturnType<typeof useConnec
 export function Engine({ cap, keys }: { cap: Capability; keys: PanelProps["keys"]; onConnect?: () => void }) {
   const able = (Object.keys(keys) as (keyof typeof keys)[]).filter((id) => provider(id).caps[cap]?.length);
   const label = CAPABILITIES.find((row) => row.id === cap)?.label.toLowerCase();
-  if (!able.length) return <p className="text-sm leading-relaxed text-muted">None of your connections makes a {label} yet.</p>;
+  if (!able.length) return <p className="studio-hint">None of your connections makes a {label} yet.</p>;
   const first = provider(able[0]);
   return <p className="text-sm text-muted">Uses {first.name} · {first.caps[cap]?.[0]?.label}</p>;
 }
