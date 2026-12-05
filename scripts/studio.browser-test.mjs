@@ -414,7 +414,7 @@ test("Song: the verse becomes lyrics (English, Syriac or both) and ElevenLabs co
   await context.close();
 });
 
-test("Film: a passage becomes a storyboard; Gemini Omni makes each shot in turn on the reader's key; they play in order", async () => {
+test("Film: up to six verses become one prompt and one video; a seventh verse stays blocked", async () => {
   let made = 0;
   const omni = {
     match: /\/v1beta\/interactions/,
@@ -423,31 +423,47 @@ test("Film: a passage becomes a storyboard; Gemini Omni makes each shot in turn 
       return { body: { id: "x", status: "completed", steps: [{ content: [{ type: "video", data: Buffer.from("fake-mp4").toString("base64"), mime_type: "video/mp4" }] }] } };
     },
   };
+  const lines = [
+    "Blessed are the poor in spirit, for theirs is the kingdom of heaven!",
+    "Blessed are the mourners, for they will be comforted!",
+    "Blessed are the meek, for they will inherit the earth!",
+    "Blessed are those who hunger and thirst for righteousness, for they will be satisfied!",
+    "Blessed are the merciful, for mercies will be upon them.",
+    "Blessed are those who are pure in their heart, for they will see Elohim.",
+  ];
   const { context, page, calls, errors } = await setup(browser, server.url, { enabled: true, session: JSON.stringify({ v: 2, keys: { google: GOOGLE } }), replies: [omni] });
   await reader(page, server.url);
   await page.locator("#v-3").getByRole("button", { name: "Open in AI Studio" }).click();
   const dialog = page.getByRole("dialog", { name: "Studio" });
+  await dialog.getByRole("tab", { name: "Still" }).click();
+  await dialog.getByLabel("To", { exact: true }).selectOption("12");
   await dialog.getByRole("tab", { name: "Video" }).click();
-  await dialog.getByLabel("To", { exact: true }).selectOption("4");
+  const to = dialog.getByLabel("To", { exact: true });
+  assert.equal(await to.inputValue(), "12", "a longer range is kept, not trimmed");
+  assert.match(await dialog.locator("[data-studio-verse-count]").innerText(), /10\/6/);
+  assert.equal(await dialog.getByRole("button", { name: "Make Video" }).isDisabled(), true);
+  assert.equal(await to.locator("option[value='9']").evaluate((el) => el.disabled), true, "the 7th verse cannot be picked");
+  await to.selectOption("8");
+  assert.match(await dialog.locator("[data-studio-verse-count]").innerText(), /6\/6/);
   await dialog.getByLabel("Style", { exact: true }).selectOption("rublev");
   await openAdvanced(dialog);
   await dialog.getByRole("radio", { name: "9:16" }).click();
-  const shots = dialog.getByRole("list", { name: "Storyboard" }).getByRole("listitem");
-  assert.equal(await shots.count(), 2);
-  await dialog.getByLabel("Shot 2 prompt").fill("Rublev icon style: the meek, gently lit, slow push in.");
-  if (SHOTS) await shot(page, `${SHOTS}/film-storyboard-day-390.png`);
-  await dialog.getByRole("button", { name: "Make 2 shots" }).click();
-  await dialog.locator("[data-studio-player]").waitFor({ timeout: 60000 });
-  await page.waitForFunction(() => document.querySelectorAll("[data-studio-shot=done]").length === 2, null, { timeout: 60000 });
+  await page.waitForFunction(() => (document.querySelector("[aria-label='Video prompt']")?.value ?? "").includes("pure in their heart"));
+  const prompt = await dialog.getByLabel("Video prompt").inputValue();
+  for (const line of lines) assert.ok(prompt.includes(line), line);
+  assert.equal(await dialog.locator("[data-studio-frame=end] input").isDisabled(), true, "Gemini end frame needs a start frame");
+  if (SHOTS) await shot(page, `${SHOTS}/film-passage-day-390.png`);
+  await dialog.getByRole("button", { name: "Make Video" }).click();
+  await dialog.locator("[data-studio-output=film] video").waitFor({ timeout: 60000 });
   const posts = calls.filter((call) => call.method === "POST" && call.url.endsWith("/v1beta/interactions"));
-  assert.equal(posts.length, 2, "one request per shot, in turn");
-  assert.ok(posts.every((call) => call.headers["x-goog-api-key"] === GOOGLE));
-  const first = JSON.parse(posts[0].body);
-  assert.equal(first.response_format.aspect_ratio, "9:16");
-  assert.match(first.input, /Matthew 5:3/);
-  assert.equal(JSON.parse(posts[1].body).input, "Rublev icon style: the meek, gently lit, slow push in.");
-  assert.equal(await dialog.locator("[data-studio-label]").textContent(), "AI-generated · Google Gemini · Omni 1.2 Flash · Matthew 5:3–4 · not reviewed");
-  assert.match(await dialog.locator("[data-studio-output=film]").textContent(), /Shot 1 of 2/);
+  assert.equal(posts.length, 1, "one combined video request");
+  assert.equal(posts[0].headers["x-goog-api-key"], GOOGLE);
+  const body = JSON.parse(posts[0].body);
+  assert.equal(body.response_format.aspect_ratio, "9:16");
+  assert.equal(typeof body.input, "string");
+  for (const line of lines) assert.ok(body.input.includes(line), line);
+  assert.equal(await dialog.locator("[data-studio-output=film] video").count(), 1);
+  assert.equal(await dialog.locator("[data-studio-label]").textContent(), "AI-generated · Google Gemini · Omni 1.2 Flash · Matthew 5:3–8 · not reviewed");
   if (SHOTS) await shot(page, `${SHOTS}/film-result-day-390.png`);
   assert.deepEqual(errors, []);
   await context.close();

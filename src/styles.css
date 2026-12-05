@@ -1126,6 +1126,36 @@ article[data-name-target] {
   outline-offset: 2px;
 }
 .studio-panel { padding-top: 0.35rem; }
+.studio-frame {
+  display: flex;
+  min-width: 0;
+  min-height: 4.35rem;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 0.3rem 0.4rem 0.3rem 0.55rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+.studio-frame:hover { border-color: var(--gold); background: var(--gold-soft); }
+.studio-frame.is-disabled,
+.studio-frame.is-disabled:hover { border-color: var(--line); background: transparent; color: var(--muted); opacity: 0.6; }
+.studio-frame img,
+.studio-frame-plus {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.studio-frame-plus {
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 1.25rem;
+  line-height: 1;
+}
 .studio-hint {
   margin: 0.15rem 0 0;
   color: var(--muted);

@@ -6,6 +6,7 @@ import { CAPABILITIES, provider, type Capability } from "./catalog.ts";
 import { ConnectionsPanel } from "./connections-panel.tsx";
 import { PassagePicker } from "./passage.tsx";
 import { patchStudioPrefs, readStudioPrefs, scopeRef, scopeVerses, type StudioScope } from "./prefs.ts";
+import { VIDEO_VERSE_CAP } from "./prompt.ts";
 import { useConnections } from "./use-connections.ts";
 import type { Output } from "./result.tsx";
 import { StillPanel } from "./still-panel.tsx";
@@ -96,7 +97,7 @@ export default function Workspace({ scope: initial, onClose, asPage, leading }: 
                   <blockquote className="studio-passage line-clamp-4" data-studio-passage="">
                     {verses.map((verse) => verse.en).join(" ")}
                   </blockquote>
-                  <PassagePicker scope={scope} onChange={setScope} />
+                  <PassagePicker scope={scope} onChange={setScope} cap={tab === "film" ? VIDEO_VERSE_CAP : undefined} />
                 </li>
               </ol>
               <div className="studio-mode-row">

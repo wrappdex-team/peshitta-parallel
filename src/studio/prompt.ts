@@ -1,5 +1,5 @@
 /**
- * Verse-aware prompts, lyrics and storyboards. The verse is quoted, never edited.
+ * Verse-aware prompts and lyrics. The verse is quoted, never edited.
  * Every prompt carries the reverence guard; every output carries its label.
  */
 import type { CenturyStyle } from "./styles.ts";
@@ -50,23 +50,14 @@ export function songPrompt(ref: string, shape: SongShape) {
   return `A reverent ${shape.genre} piece setting ${ref} to music, ${shape.mood} mood, about ${shape.bpm} BPM, ${voice}, ${tongue}, about ${shape.seconds} seconds. Sacred and dignified.`;
 }
 
-export type Shot = { id: string; ref: string; verses: Verse[]; prompt: string };
+/** Video holds one passage. A longer selection is refused, never trimmed. */
+export const VIDEO_VERSE_CAP = 6;
 
-/** A verse or chapter becomes at most `max` shots, verses grouped evenly. */
-export function storyboard(bookName: string, chapter: number, verses: Verse[], style: StylePrompt, max = 8): Shot[] {
-  if (!verses.length) return [];
-  const count = Math.min(max, verses.length);
-  const size = Math.ceil(verses.length / count);
-  const shots: Shot[] = [];
-  for (let i = 0; i < verses.length; i += size) {
-    const group = verses.slice(i, i + size);
-    const first = group[0].v;
-    const last = group[group.length - 1].v;
-    const ref = `${bookName} ${chapter}:${first === last ? first : `${first}–${last}`}`;
-    const text = quote(group.map((verse) => verse.en).join(" "), 400);
-    shots.push({ id: `${chapter}-${first}`, ref, verses: group, prompt: `${style.prompt}, as a slow cinematic shot with gentle camera movement. Scene of ${ref}: “${text}”. ${REVERENCE.replace(" in the image", " on screen")}` });
-  }
-  return shots;
+/** One prompt for the whole passage. Every verse is quoted. Null when empty or past the cap, so a later verse is not dropped. */
+export function videoPrompt(ref: string, verses: Verse[], style: StylePrompt): string | null {
+  if (!verses.length || verses.length > VIDEO_VERSE_CAP) return null;
+  const text = verses.map((verse) => verse.en.replace(/\s+/g, " ").trim()).join(" ");
+  return `${style.prompt}, as one continuous cinematic shot with gentle camera movement. Scene of ${ref}: “${text}”. ${REVERENCE.replace(" in the image", " on screen")}`;
 }
 
 export type Made = { kind: "still" | "song" | "film" | "voice" | "sermon"; provider: string; model: string; ref: string };
