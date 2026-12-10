@@ -43,7 +43,12 @@ test("intro 1 is kept", () => {
 });
 
 test("intro 0 is not a parsed choice, and it does not count as a return visit", () => {
-  const raw = JSON.stringify({ intro: 0, face: "tr", lang: "en", last: { book: "john", chapter: 3, verse: 1 } });
+  const raw = JSON.stringify({
+    intro: 0,
+    face: "tr",
+    lang: "en",
+    last: { book: "john", chapter: 3, verse: 1 },
+  });
   const prefs = parseStoredPrefs(raw);
   assert.equal(prefs.intro, undefined);
   assert.equal(prefs.face, "tr");
@@ -51,6 +56,25 @@ test("intro 0 is not a parsed choice, and it does not count as a return visit", 
   assert.deepEqual(prefs.last, { book: "john", chapter: 3, verse: 1 });
   assert.equal(visitorStanding(raw), "pending");
   assert.equal(isIntroduced(raw), false);
+});
+
+test("shroud unlock and the on switch live in the same prefs object", () => {
+  const prefs = parseStoredPrefs(
+    JSON.stringify({ intro: 1, theme: "night", shroud: 1, shroudOn: true, face: "sy" }),
+  );
+  assert.equal(prefs.shroud, 1);
+  assert.equal(prefs.shroudOn, true);
+  assert.equal(prefs.theme, "night");
+  assert.equal(prefs.face, "sy");
+
+  const locked = parseStoredPrefs(JSON.stringify({ shroudOn: true, shroud: true, theme: "day" }));
+  assert.equal(locked.shroud, undefined);
+  assert.equal(locked.shroudOn, undefined);
+  assert.equal(locked.theme, "day");
+
+  const off = parseStoredPrefs(JSON.stringify({ shroud: 1, shroudOn: false }));
+  assert.equal(off.shroud, 1);
+  assert.equal(off.shroudOn, undefined);
 });
 
 test("a prefs object with no intro field is a returning visitor", () => {

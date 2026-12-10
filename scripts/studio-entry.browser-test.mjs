@@ -1,4 +1,4 @@
-// Entry points for AI Studio: the menu and the home footer, even when Studio is off.
+// Entry points for AI Studio: the menu and the home study grid, even when Studio is off.
 // Needs `npm run build:check` and Playwright Chromium. Run with `npm run test:browser`.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
@@ -50,10 +50,12 @@ test("home footer and the menu both offer AI Studio while it is off, and both op
   assert.equal(await page.evaluate(() => localStorage.getItem("injeel-studio")), null, "still off");
   const home = page.locator("[data-studio-entry=home]");
   assert.equal(await home.count(), 1);
-  assert.equal((await home.textContent())?.replace(/\s+/g, " ").trim(), "AI Studio");
+  const label = (await home.textContent()) ?? "";
+  assert.match(label, /AI Studio/);
+  assert.match(label, /From a verse/);
   assert.equal(await page.locator("footer").getByRole("link", { name: "AI Studio" }).count(), 0, "no second home link");
   await page.getByRole("button", { name: "Books" }).click();
-  const menu = page.getByRole("navigation").getByRole("link", { name: "AI Studio", exact: true });
+  const menu = page.getByRole("dialog", { name: "New Testament" }).getByRole("link", { name: "AI Studio", exact: true });
   await menu.waitFor();
   await menu.scrollIntoViewIfNeeded();
   if (SHOTS) await shot(page, `${SHOTS}/menu-day-390.png`);
@@ -92,7 +94,7 @@ for (const theme of ["day", "night"]) {
       await home.scrollIntoViewIfNeeded();
       if (SHOTS && width === 390) await shot(page, `${SHOTS}/home-${theme}-390.png`);
       await page.getByRole("button", { name: "Books" }).click();
-      const menu = page.getByRole("navigation").getByRole("link", { name: "AI Studio", exact: true });
+      const menu = page.getByRole("dialog", { name: "New Testament" }).getByRole("link", { name: "AI Studio", exact: true });
       await menu.waitFor();
       await menu.scrollIntoViewIfNeeded();
       assert.ok(await noHorizontalScroll(page), `menu ${width} ${theme}`);

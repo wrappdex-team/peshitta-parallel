@@ -536,33 +536,52 @@ dialog[open] > div {
 
 /* The say stays on the English line. The dot drops only when that line breaks. */
 
+.home-face {
+  position: relative;
+  z-index: 1;
+}
+.shroud-veil {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  object-fit: fill;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.05;
+}
+[data-theme="night"] .shroud-veil {
+  opacity: 0.05;
+}
 .continue-slot,
 .continue-card {
-  min-height: 13.5rem;
-}
-@media (min-width: 481px) {
-  .continue-slot,
-  .continue-card {
-    min-height: 12.5rem;
-  }
-}
-@media (min-width: 1024px) {
-  .continue-slot,
-  .continue-card {
-    min-height: 11rem;
-  }
+  min-height: 5rem;
 }
 [data-study] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+[data-study] > * {
+  flex: 0 0 calc(50% - 0.3rem);
+  max-width: calc(50% - 0.25rem);
 }
 @media (min-width: 481px) {
-  [data-study] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  [data-study] > * {
+    flex-basis: calc(33.333% - 0.4rem);
+    max-width: calc(33.333% - 0.34rem);
   }
 }
 @media (min-width: 1024px) {
-  [data-study] {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  [data-study] > * {
+    flex-basis: calc(25% - 0.45rem);
+    max-width: calc(25% - 0.375rem);
   }
 }
 

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
+import catalog from "../src/data/catalog.json" with { type: "json" };
 import { startBuiltServer } from "./serve-built.mjs";
 
 // Home script transfer after the names list left this graph (cycle 022). Cap is that measurement + 6 KB.
@@ -12,7 +13,7 @@ const SIZES = [
   { width: 206, height: 457, columns: 2 },
   { width: 834, height: 1112, columns: 3 },
   { width: 320, height: 568, columns: 2 },
-  { width: 1280, height: 800, columns: 6 },
+  { width: 1280, height: 800, columns: 4 },
 ];
 
 function seed(page, prefs) {
@@ -38,6 +39,41 @@ function seed(page, prefs) {
 
 function basePrefs(extra = {}) {
   return { theme: "day", lang: "en", face: "tr", lang2: "none", intro: 1, ...extra };
+}
+
+function finishedReadings() {
+  const counts = {};
+  for (const book of catalog) {
+    for (let chapter = 1; chapter <= book.chapters; chapter += 1) counts[`${book.id}:${chapter}`] = 1;
+  }
+  return counts;
+}
+
+async function assertShroud(page, theme) {
+  const report = await page.evaluate(() => {
+    const image = document.querySelector(".shroud-veil");
+    if (!(image instanceof HTMLImageElement)) return null;
+    const box = image.getBoundingClientRect();
+    const style = getComputedStyle(image);
+    const title = document.querySelector("main h1");
+    return {
+      src: image.getAttribute("src"),
+      naturalWidth: image.naturalWidth,
+      box: { w: box.width, h: box.height },
+      view: { w: window.innerWidth, h: window.innerHeight },
+      fit: style.objectFit,
+      opacity: Number(style.opacity),
+      titleOpacity: title ? getComputedStyle(title).opacity : "",
+    };
+  });
+  assert.ok(report, `${theme} shroud is missing`);
+  assert.equal(report.src, theme === "night" ? "/shroud-night.webp" : "/shroud.webp");
+  assert.ok(report.naturalWidth >= (theme === "night" ? 500 : 1300), `${theme} resolution ${report.naturalWidth}`);
+  assert.equal(report.fit, "fill", `${theme} fit`);
+  assert.ok(Math.abs(report.box.w - report.view.w) <= 2, `${theme} width ${report.box.w} vs ${report.view.w}`);
+  assert.ok(Math.abs(report.box.h - report.view.h) <= 2, `${theme} height ${report.box.h} vs ${report.view.h}`);
+  assert.ok(report.opacity >= 0.05 && report.opacity <= 0.06, `${theme} opacity ${report.opacity}`);
+  assert.equal(report.titleOpacity, "1", `${theme} title opacity`);
 }
 
 async function garnet(page) {
@@ -229,19 +265,38 @@ async function layout(page, size) {
   const report = await page.evaluate(() => {
     const tiles = [...document.querySelectorAll("[data-study] .ink-row")];
     const rows = [...document.querySelectorAll("main section .ink-row")];
-    const columns = getComputedStyle(document.querySelector("[data-study]")).gridTemplateColumns.split(" ").filter(Boolean).length;
+    const bands = [];
+    const widths = [];
+    for (const tile of tiles) {
+      const box = tile.getBoundingClientRect();
+      widths.push(box.width);
+      const band = bands.find((item) => Math.abs(item.top - box.top) < 8);
+      if (band) band.count += 1;
+      else bands.push({ top: box.top, count: 1 });
+    }
+    const card = document.querySelector(".continue-card")?.getBoundingClientRect();
+    const books = document.querySelector("#book-list")?.getBoundingClientRect();
+    const study = document.querySelector("[data-study]")?.getBoundingClientRect();
     return {
       scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      columns,
+      columns: bands[0]?.count ?? 0,
       tiles: tiles.map((tile) => tile.getBoundingClientRect().height),
       rows: rows.map((row) => row.getBoundingClientRect().height),
+      widths,
+      order: card && books && study ? card.bottom <= books.top + 1 && books.top < study.top : false,
+      cardHeight: card?.height ?? 0,
     };
   });
   assert.ok(report.scroll <= 1, `${size.width} horizontal scroll ${report.scroll}`);
   assert.equal(report.columns, size.columns, `${size.width} columns`);
-  assert.equal(report.tiles.length, 6, `${size.width} tiles`);
+  assert.equal(report.tiles.length, 7, `${size.width} tiles`);
   for (const height of report.tiles) assert.ok(height + 0.5 >= 48, `${size.width} tile ${height}`);
   for (const height of report.rows) assert.ok(height + 0.5 >= 44, `${size.width} row ${height}`);
+  const widest = Math.max(...report.widths);
+  const narrowest = Math.min(...report.widths);
+  assert.ok(widest - narrowest < 3, `${size.width} tile widths ${narrowest}..${widest}`);
+  assert.equal(report.order, true, `${size.width} home order`);
+  assert.ok(report.cardHeight > 40 && report.cardHeight < (size.width < 360 ? 150 : 112), `${size.width} continue card ${report.cardHeight}`);
 }
 
 async function titleLineStarts(page) {
@@ -536,6 +591,9 @@ test("the home page keeps a manuscript interaction system", { timeout: 240000 },
     assert.ok(cls < 0.05, `continue card CLS ${cls}`);
     await card.getByText("Mark", { exact: true }).waitFor();
     await card.getByText("4:12", { exact: true }).waitFor();
+    await page.getByText("Read every book to unlock the Shroud theme").waitFor();
+    assert.equal(await page.locator(".shroud-veil").count(), 0);
+    assert.equal(await page.getByRole("switch", { name: "Shroud theme" }).count(), 0);
     assert.equal(await card.getByRole("progressbar").getAttribute("aria-valuenow"), "29");
     assert.match(await card.getAttribute("aria-label"), /Continue Mark/);
     await assertTitleLines(page);
@@ -691,6 +749,52 @@ test("the home page keeps a manuscript interaction system", { timeout: 240000 },
     await copy.goto(`${server.url}/`, { waitUntil: "domcontentloaded" });
     await copy.getByText("1 book on this device").waitFor();
     await offline.close();
+
+    const cloth = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+    const day = await cloth.newPage();
+    day.setDefaultTimeout(15000);
+    await seed(day, basePrefs({ last: { book: "john", chapter: 1, verse: 1 }, shroud: 1, shroudOn: true }));
+    await day.addInitScript((counts) => {
+      localStorage.setItem("injeel-readings", JSON.stringify(counts));
+      localStorage.setItem("injeel-declaration", JSON.stringify({ kept: false, dismissed: true }));
+    }, finishedReadings());
+    await day.goto(`${server.url}/`, { waitUntil: "load" });
+    await day.locator(".shroud-veil").waitFor();
+    await day.waitForFunction(() => {
+      const image = document.querySelector(".shroud-veil");
+      return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0;
+    });
+    assert.equal(await day.locator("[data-shroud]").getAttribute("data-shroud"), "on");
+    await assertShroud(day, "day");
+    await day.setViewportSize({ width: 390, height: 844 });
+    await assertShroud(day, "day");
+    await day.getByRole("button", { name: "Night theme" }).click();
+    await day.waitForFunction(() => document.documentElement.dataset.theme === "night");
+    await day.locator(".shroud-veil").waitFor();
+    await day.waitForFunction(() => {
+      const image = document.querySelector(".shroud-veil");
+      return image instanceof HTMLImageElement && image.complete && image.getAttribute("src") === "/shroud-night.webp" && image.naturalWidth > 0;
+    });
+    await assertShroud(day, "night");
+    await day.setViewportSize({ width: 1440, height: 900 });
+    await assertShroud(day, "night");
+    await cloth.close();
+
+    const earn = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+    const reader = await earn.newPage();
+    await seed(reader, basePrefs());
+    await reader.addInitScript((counts) => {
+      localStorage.setItem("injeel-readings", JSON.stringify(counts));
+      localStorage.setItem("injeel-declaration", JSON.stringify({ kept: false, dismissed: true }));
+    }, finishedReadings());
+    await reader.goto(`${server.url}/`, { waitUntil: "load" });
+    await reader.getByRole("switch", { name: "Shroud theme" }).waitFor();
+    assert.equal(await reader.locator(".shroud-veil").count(), 0);
+    const stored = await reader.evaluate(() => JSON.parse(localStorage.getItem("peshitta-parallel") || "{}"));
+    assert.equal(stored.shroud, 1);
+    assert.equal(stored.shroudOn, undefined);
+    assert.equal(await reader.evaluate(() => localStorage.getItem("injeel-shroud")), null);
+    await earn.close();
   } finally {
     await browser.close().catch(() => {});
     await server.close();
