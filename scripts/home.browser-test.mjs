@@ -50,17 +50,23 @@ function finishedReadings() {
 }
 
 async function assertShroud(page, theme) {
+  await page.evaluate(() => window.scrollTo(0, 0));
   const report = await page.evaluate(() => {
     const image = document.querySelector(".shroud-veil");
-    if (!(image instanceof HTMLImageElement)) return null;
+    const root = document.querySelector(".home-root");
+    if (!(image instanceof HTMLImageElement) || !(root instanceof HTMLElement)) return null;
     const box = image.getBoundingClientRect();
+    const rootBox = root.getBoundingClientRect();
     const style = getComputedStyle(image);
     const title = document.querySelector("main h1");
     return {
       src: image.getAttribute("src"),
       naturalWidth: image.naturalWidth,
-      box: { w: box.width, h: box.height },
-      view: { w: window.innerWidth, h: window.innerHeight },
+      position: style.position,
+      repeat: style.backgroundRepeat,
+      box: { w: box.width, h: box.height, top: box.top },
+      root: { w: rootBox.width, h: rootBox.height, top: rootBox.top },
+      viewH: window.innerHeight,
       fit: style.objectFit,
       opacity: Number(style.opacity),
       titleOpacity: title ? getComputedStyle(title).opacity : "",
@@ -69,11 +75,32 @@ async function assertShroud(page, theme) {
   assert.ok(report, `${theme} shroud is missing`);
   assert.equal(report.src, theme === "night" ? "/shroud-night.webp" : "/shroud.webp");
   assert.ok(report.naturalWidth >= 1300, `${theme} resolution ${report.naturalWidth}`);
+  assert.equal(report.position, "absolute", `${theme} cloth is pinned`);
   assert.equal(report.fit, "fill", `${theme} fit`);
-  assert.ok(Math.abs(report.box.w - report.view.w) <= 2, `${theme} width ${report.box.w} vs ${report.view.w}`);
-  assert.ok(Math.abs(report.box.h - report.view.h) <= 2, `${theme} height ${report.box.h} vs ${report.view.h}`);
+  assert.ok(Math.abs(report.box.w - report.root.w) <= 2, `${theme} width ${report.box.w} vs ${report.root.w}`);
+  assert.ok(Math.abs(report.box.h - report.root.h) <= 2, `${theme} height ${report.box.h} vs ${report.root.h}`);
+  assert.ok(report.root.h + 1 >= report.viewH, `${theme} page shorter than the screen ${report.root.h}`);
+  assert.ok(Math.abs(report.box.top - report.root.top) <= 2, `${theme} cloth does not start at the page top`);
   assert.ok(report.opacity >= 0.05 && report.opacity <= 0.06, `${theme} opacity ${report.opacity}`);
   assert.equal(report.titleOpacity, "1", `${theme} title opacity`);
+
+  const before = report.box.top;
+  await page.evaluate(() => window.scrollTo(0, 640));
+  await page.waitForFunction(() => Math.abs(window.scrollY - 640) < 2);
+  const moved = await page.evaluate(() => {
+    const image = document.querySelector(".shroud-veil");
+    const root = document.querySelector(".home-root");
+    const title = document.querySelector("main h1");
+    return {
+      imageTop: image.getBoundingClientRect().top,
+      rootTop: root.getBoundingClientRect().top,
+      titleTop: title.getBoundingClientRect().top,
+    };
+  });
+  assert.ok(Math.abs(moved.imageTop - moved.rootTop) <= 2, `${theme} cloth separated from the page`);
+  assert.ok(moved.imageTop < before - 400, `${theme} cloth did not scroll (${before} -> ${moved.imageTop})`);
+  assert.ok(moved.titleTop < 0, `${theme} page did not scroll`);
+  await page.evaluate(() => window.scrollTo(0, 0));
 }
 
 async function garnet(page) {
