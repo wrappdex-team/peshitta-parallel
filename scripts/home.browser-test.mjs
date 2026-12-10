@@ -68,7 +68,7 @@ async function assertShroud(page, theme) {
   });
   assert.ok(report, `${theme} shroud is missing`);
   assert.equal(report.src, theme === "night" ? "/shroud-night.webp" : "/shroud.webp");
-  assert.ok(report.naturalWidth >= (theme === "night" ? 500 : 1300), `${theme} resolution ${report.naturalWidth}`);
+  assert.ok(report.naturalWidth >= 1300, `${theme} resolution ${report.naturalWidth}`);
   assert.equal(report.fit, "fill", `${theme} fit`);
   assert.ok(Math.abs(report.box.w - report.view.w) <= 2, `${theme} width ${report.box.w} vs ${report.view.w}`);
   assert.ok(Math.abs(report.box.h - report.view.h) <= 2, `${theme} height ${report.box.h} vs ${report.view.h}`);

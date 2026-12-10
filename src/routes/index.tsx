@@ -123,8 +123,8 @@ function Home() {
           className="shroud-veil"
           src={prefs.theme === "night" ? "/shroud-night.webp" : "/shroud.webp"}
           alt=""
-          width={prefs.theme === "night" ? 510 : 1389}
-          height={prefs.theme === "night" ? 2048 : 5575}
+          width={1389}
+          height={5575}
           decoding="async"
         />
       ) : null}
