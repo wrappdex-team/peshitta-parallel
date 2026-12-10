@@ -13,7 +13,8 @@ import { summarizeOffline } from "@/lib/offline";
 import { bookProgress, testamentProgress, useReadings } from "@/lib/readings";
 import { chapterCount } from "@/lib/scripture";
 import { SITE_DESCRIPTION, SITE_ORIGIN } from "@/lib/site";
-import { shroudEarned } from "@/lib/shroud";
+import { ShroudVeil } from "@/components/shroud-veil";
+import { shroudEarned, yourReadingNote } from "@/lib/shroud";
 import { requestReadingIntro, usePrefs } from "@/lib/use-prefs";
 import { useOfflineLibrary } from "@/lib/use-offline";
 import { versesIn } from "@/lib/verse-counts";
@@ -80,7 +81,7 @@ function Home() {
   const lastBook = BOOKS.find((b) => b.id === last?.book);
   const john = BOOKS.find((item) => item.id === "john");
   const returning = Boolean(last && lastBook);
-  const readingPercent = whole.times > 0 ? whole.nextPercent : whole.percent;
+  const readingNote = yourReadingNote(whole);
   const verses = returning && last ? versesIn(last.book, last.chapter) : 0;
   const chapters = returning && last ? chapterCount(last.book) : 0;
   const percent = verses && last ? Math.round((last.verse / verses) * 100) : 0;
@@ -118,16 +119,7 @@ function Home() {
       onPointerOut={pressInk}
       onClick={markRowBusy}
     >
-      {ready && shroudOn ? (
-        <img
-          className="shroud-veil"
-          src={prefs.theme === "night" ? "/shroud-night.webp" : "/shroud.webp"}
-          alt=""
-          width={1389}
-          height={5575}
-          decoding="async"
-        />
-      ) : null}
+      {ready && shroudOn ? <ShroudVeil night={prefs.theme === "night"} /> : null}
       <div className="home-face">
         <a
           href="#book-list"
@@ -182,7 +174,7 @@ function Home() {
                   (lastBook ?? john)?.say ?? "Yochanan",
                   returning && last ? `${last.chapter}:${last.verse}` : "1",
                 )}
-                className="continue-card ink-row block border border-line px-3 py-2"
+                className={`continue-card ink-row block border border-line px-3 py-2${returning && last && lastBook ? "" : " continue-begin"}`}
               >
                 {returning && last && lastBook ? (
                   <>
@@ -221,6 +213,19 @@ function Home() {
               </Link>
             ) : null}
           </div>
+
+          <nav className="home-quick mt-1" aria-label="Quick">
+            <button
+              type="button"
+              className="ink-link min-h-11 text-garnet"
+              onClick={() => requestSearch()}
+            >
+              Search
+            </button>
+            <Link to="/saved" className="ink-link inline-flex min-h-11 items-center text-garnet">
+              Saved
+            </Link>
+          </nav>
 
           {SECTIONS.map((section) => (
             <section
@@ -301,7 +306,7 @@ function Home() {
             <Link to="/seal" className={TILE}>
               <Library className="size-4 text-garnet" aria-hidden />
               <span className="font-serif text-sm leading-tight">Your reading</span>
-              <span className="text-xs leading-snug text-muted">{readingPercent}%</span>
+              <span className="text-xs leading-snug text-muted">{readingNote}</span>
             </Link>
             <Link to="/offline" className={TILE}>
               <CloudOff className="size-4 text-garnet" aria-hidden />
@@ -320,6 +325,8 @@ function Home() {
             readingsReady={readingsReady}
             unlocked={unlocked}
             on={shroudOn}
+            touched={whole.touched}
+            chapters={whole.chapters}
             onToggle={() => patch({ shroudOn: !shroudOn })}
           />
 
@@ -345,12 +352,16 @@ function ShroudTheme({
   readingsReady,
   unlocked,
   on,
+  touched,
+  chapters,
   onToggle,
 }: {
   ready: boolean;
   readingsReady: boolean;
   unlocked: boolean;
   on: boolean;
+  touched: number;
+  chapters: number;
   onToggle: () => void;
 }) {
   if (!ready) return null;
@@ -379,6 +390,9 @@ function ShroudTheme({
   return (
     <p className="mt-8 text-center text-xs text-muted" data-shroud="locked">
       Read every book to unlock the Shroud theme
+      <span className="mt-1 block">
+        {touched} of {chapters} chapters
+      </span>
     </p>
   );
 }

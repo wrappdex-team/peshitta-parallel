@@ -51,55 +51,62 @@ function finishedReadings() {
 
 async function assertShroud(page, theme) {
   await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => {
+    const image = document.querySelector(".shroud-veil");
+    return image && Number(getComputedStyle(image).opacity) >= 0.05;
+  });
   const report = await page.evaluate(() => {
     const image = document.querySelector(".shroud-veil");
     const root = document.querySelector(".home-root");
-    if (!(image instanceof HTMLImageElement) || !(root instanceof HTMLElement)) return null;
+    const title = document.querySelector("main h1");
+    if (!(image instanceof HTMLImageElement) || !(root instanceof HTMLElement) || !(title instanceof HTMLElement)) return null;
     const box = image.getBoundingClientRect();
     const rootBox = root.getBoundingClientRect();
     const style = getComputedStyle(image);
-    const title = document.querySelector("main h1");
     return {
       src: image.getAttribute("src"),
-      naturalWidth: image.naturalWidth,
+      current: image.currentSrc,
       position: style.position,
-      repeat: style.backgroundRepeat,
-      box: { w: box.width, h: box.height, top: box.top },
-      root: { w: rootBox.width, h: rootBox.height, top: rootBox.top },
-      viewH: window.innerHeight,
       fit: style.objectFit,
       opacity: Number(style.opacity),
-      titleOpacity: title ? getComputedStyle(title).opacity : "",
+      titleOpacity: getComputedStyle(title).opacity,
+      titleTop: title.getBoundingClientRect().top,
+      ratio: box.width / box.height,
+      center: Math.abs(box.left + box.width / 2 - (rootBox.left + rootBox.width / 2)),
+      imageTop: box.top,
+      imageBottom: box.bottom,
+      viewW: window.innerWidth,
+      viewH: window.innerHeight,
     };
   });
   assert.ok(report, `${theme} shroud is missing`);
   assert.equal(report.src, theme === "night" ? "/shroud-night.webp" : "/shroud.webp");
-  assert.ok(report.naturalWidth >= 1300, `${theme} resolution ${report.naturalWidth}`);
   assert.equal(report.position, "absolute", `${theme} cloth is pinned`);
-  assert.equal(report.fit, "fill", `${theme} fit`);
-  assert.ok(Math.abs(report.box.w - report.root.w) <= 2, `${theme} width ${report.box.w} vs ${report.root.w}`);
-  assert.ok(Math.abs(report.box.h - report.root.h) <= 2, `${theme} height ${report.box.h} vs ${report.root.h}`);
-  assert.ok(report.root.h + 1 >= report.viewH, `${theme} page shorter than the screen ${report.root.h}`);
-  assert.ok(Math.abs(report.box.top - report.root.top) <= 2, `${theme} cloth does not start at the page top`);
-  assert.ok(report.opacity >= 0.05 && report.opacity <= 0.06, `${theme} opacity ${report.opacity}`);
+  assert.equal(report.fit, "contain", `${theme} fit`);
+  assert.ok(Math.abs(report.ratio - 1389 / 5575) < 0.03, `${theme} aspect ${report.ratio}`);
+  assert.ok(report.center < 12, `${theme} not centered ${report.center}`);
+  assert.ok(report.imageTop <= 2 && report.imageBottom >= report.viewH - 2, `${theme} does not cover the screen`);
+  assert.ok(report.opacity >= 0.049 && report.opacity <= 0.06, `${theme} opacity ${report.opacity}`);
   assert.equal(report.titleOpacity, "1", `${theme} title opacity`);
 
-  const before = report.box.top;
   await page.evaluate(() => window.scrollTo(0, 640));
-  await page.waitForFunction(() => Math.abs(window.scrollY - 640) < 2);
+  await page.waitForFunction(() => {
+    const image = document.querySelector(".shroud-veil");
+    if (!image) return false;
+    const shift = new DOMMatrix(getComputedStyle(image).transform).m42;
+    return Math.abs(window.scrollY - 640) < 2 && Math.abs(shift) > 100;
+  });
   const moved = await page.evaluate(() => {
     const image = document.querySelector(".shroud-veil");
-    const root = document.querySelector(".home-root");
     const title = document.querySelector("main h1");
-    return {
-      imageTop: image.getBoundingClientRect().top,
-      rootTop: root.getBoundingClientRect().top,
-      titleTop: title.getBoundingClientRect().top,
-    };
+    const box = image.getBoundingClientRect();
+    return { imageTop: box.top, imageBottom: box.bottom, titleTop: title.getBoundingClientRect().top, viewH: window.innerHeight };
   });
-  assert.ok(Math.abs(moved.imageTop - moved.rootTop) <= 2, `${theme} cloth separated from the page`);
-  assert.ok(moved.imageTop < before - 400, `${theme} cloth did not scroll (${before} -> ${moved.imageTop})`);
-  assert.ok(moved.titleTop < 0, `${theme} page did not scroll`);
+  const cloth = report.imageTop - moved.imageTop;
+  const words = report.titleTop - moved.titleTop;
+  assert.ok(words > 500, `${theme} page did not scroll ${words}`);
+  assert.ok(cloth > 200 && cloth < words - 60, `${theme} parallax ${cloth} vs words ${words}`);
+  assert.ok(moved.imageTop <= 2 && moved.imageBottom >= moved.viewH - 2, `${theme} gap while scrolling`);
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
@@ -274,7 +281,7 @@ async function assertScrollLock(page, width, touch) {
   }
 
   await page.evaluate(() => window.scrollTo(0, 200));
-  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await page.locator("header").getByRole("button", { name: "Search", exact: true }).click();
   const search = page.getByRole("dialog", { name: "Search the New Testament" });
   await search.waitFor();
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains("modal-scroll-lock")), true);
@@ -400,7 +407,7 @@ async function assertKeyboard(page) {
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")), "Search words or a reference");
   await page.keyboard.press("Escape");
   await search.waitFor({ state: "hidden" });
-  assert.match(await page.getByRole("button", { name: "Search", exact: true }).getAttribute("aria-keyshortcuts") || "", /Control\+K/);
+  assert.match(await page.locator("header").getByRole("button", { name: "Search", exact: true }).getAttribute("aria-keyshortcuts") || "", /Control\+K/);
 
   await page.getByRole("button", { name: "Books" }).click();
   const books = page.getByRole("dialog", { name: "New Testament" });
@@ -636,7 +643,7 @@ test("the home page keeps a manuscript interaction system", { timeout: 240000 },
     await changesOnHover(study.getByRole("link", { name: /Saved/ }), "tile");
     await changesOnHover(page.getByRole("link", { name: /Matthew/ }).first(), "book row");
     await changesOnHover(page.getByRole("link", { name: "About this Injeel" }), "footer");
-    await changesOnHover(page.getByRole("button", { name: "Search", exact: true }), "Search icon");
+    await changesOnHover(page.locator("header").getByRole("button", { name: "Search", exact: true }), "Search icon");
 
     await press(page, card, false);
     await press(page, study.getByRole("button", { name: /Search/ }), false);
@@ -720,6 +727,8 @@ test("the home page keeps a manuscript interaction system", { timeout: 240000 },
     await freshCard.goto(`${server.url}/`, { waitUntil: "load" });
     await freshCard.getByText("Begin with John").waitFor();
     assert.match(await freshCard.locator(".continue-card").getAttribute("aria-label"), /Open John/);
+    const beginHeight = await freshCard.locator(".continue-card").evaluate((node) => node.getBoundingClientRect().height);
+    assert.ok(beginHeight < 64, `begin card is tall ${beginHeight}`);
     await plain.close();
 
     const visitor = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
@@ -793,8 +802,12 @@ test("the home page keeps a manuscript interaction system", { timeout: 240000 },
     });
     assert.equal(await day.locator("[data-shroud]").getAttribute("data-shroud"), "on");
     await assertShroud(day, "day");
+    assert.equal((await day.locator(".shroud-veil").evaluate((img) => img.currentSrc)).includes("-700.webp"), false);
     await day.setViewportSize({ width: 390, height: 844 });
+    await day.reload({ waitUntil: "load" });
+    await day.locator(".shroud-veil").waitFor();
     await assertShroud(day, "day");
+    assert.equal((await day.locator(".shroud-veil").evaluate((img) => img.currentSrc)).includes("shroud-700.webp"), true);
     await day.getByRole("button", { name: "Night theme" }).click();
     await day.waitForFunction(() => document.documentElement.dataset.theme === "night");
     await day.locator(".shroud-veil").waitFor();
@@ -803,6 +816,7 @@ test("the home page keeps a manuscript interaction system", { timeout: 240000 },
       return image instanceof HTMLImageElement && image.complete && image.getAttribute("src") === "/shroud-night.webp" && image.naturalWidth > 0;
     });
     await assertShroud(day, "night");
+    assert.equal((await day.locator(".shroud-veil").evaluate((img) => img.currentSrc)).includes("shroud-night-700.webp"), true);
     await day.setViewportSize({ width: 1440, height: 900 });
     await assertShroud(day, "night");
     await cloth.close();
