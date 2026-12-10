@@ -16,6 +16,10 @@ export type Prefs = {
   lang2: LangId | "none";
   /** Set only when the visitor has answered the first-run card. */
   intro?: 1;
+  /** 1 once the reader has read the whole Injeel. Kept after that. */
+  shroud?: 1;
+  /** The Shroud theme is on. Stored only after it is unlocked. */
+  shroudOn?: boolean;
   last?: { book: string; chapter: number; verse: number };
 };
 
@@ -45,13 +49,22 @@ export function parseStoredPrefs(raw: string | null): Prefs {
   try {
     const parsed = JSON.parse(raw) as Partial<Prefs> & { intro?: unknown };
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return { ...DEFAULTS };
-    const face = parsed.face === "sy" || parsed.face === "tr" || parsed.face === "both" ? parsed.face : DEFAULTS.face;
-    const size = [0, 1, 2, 3, 4].includes(Number(parsed.size)) ? (Number(parsed.size) as 0 | 1 | 2 | 3 | 4) : DEFAULTS.size;
-    const line = [0, 1, 2].includes(Number(parsed.line)) ? (Number(parsed.line) as 0 | 1 | 2) : DEFAULTS.line;
+    const face =
+      parsed.face === "sy" || parsed.face === "tr" || parsed.face === "both"
+        ? parsed.face
+        : DEFAULTS.face;
+    const size = [0, 1, 2, 3, 4].includes(Number(parsed.size))
+      ? (Number(parsed.size) as 0 | 1 | 2 | 3 | 4)
+      : DEFAULTS.size;
+    const line = [0, 1, 2].includes(Number(parsed.line))
+      ? (Number(parsed.line) as 0 | 1 | 2)
+      : DEFAULTS.line;
     const voice = parsed.voice === "rex" ? "rex" : "ara";
-    const deviceVoice = typeof parsed.deviceVoice === "string" ? parsed.deviceVoice.slice(0, 300) : "";
+    const deviceVoice =
+      typeof parsed.deviceVoice === "string" ? parsed.deviceVoice.slice(0, 300) : "";
     const speed = clampSpeed(parsed.speed);
-    const lang2 = parsed.lang2 && parsed.lang2 !== "none" ? languageById(String(parsed.lang2)).id : "none";
+    const lang2 =
+      parsed.lang2 && parsed.lang2 !== "none" ? languageById(String(parsed.lang2)).id : "none";
     const saved = parsed.last;
     const last =
       saved && typeof saved.book === "string"
@@ -72,6 +85,10 @@ export function parseStoredPrefs(raw: string | null): Prefs {
     };
     if (parsed.intro === 1) prefs.intro = 1;
     else delete prefs.intro;
+    if (parsed.shroud === 1) prefs.shroud = 1;
+    else delete prefs.shroud;
+    if (prefs.shroud === 1 && parsed.shroudOn === true) prefs.shroudOn = true;
+    else delete prefs.shroudOn;
     return prefs;
   } catch {
     return { ...DEFAULTS };
