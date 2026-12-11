@@ -10,7 +10,7 @@ const RANGES: Record<string, Range[]> = {
     [10, 5, 42],
     [11, 4, 30],
     [12, 3, 8], [12, 11, 13], [12, 25, 37], [12, 39, 45], [12, 48, 50],
-    [13, 3, 9], [13, 11, 52],
+    [13, 3, 9], [13, 11, 52], [13, 57, 57],
     [14, 16, 16], [14, 18, 18], [14, 27, 27], [14, 29, 29], [14, 31, 31],
     [15, 3, 11], [15, 13, 14], [15, 16, 20], [15, 24, 24], [15, 26, 26], [15, 28, 28], [15, 32, 32], [15, 34, 34],
     [16, 2, 4], [16, 6, 6], [16, 8, 11], [16, 13, 13], [16, 15, 15], [16, 17, 19], [16, 23, 28],
@@ -32,10 +32,10 @@ const RANGES: Record<string, Range[]> = {
     [2, 5, 5], [2, 8, 11], [2, 14, 14], [2, 17, 17], [2, 19, 22], [2, 25, 28],
     [3, 3, 5], [3, 23, 29], [3, 33, 35],
     [4, 3, 9], [4, 11, 32], [4, 35, 35], [4, 39, 40],
-    [5, 8, 9], [5, 19, 19], [5, 34, 34], [5, 36, 36], [5, 39, 41],
+    [5, 8, 9], [5, 19, 19], [5, 30, 30], [5, 34, 34], [5, 36, 36], [5, 39, 41],
     [6, 4, 4], [6, 10, 11], [6, 31, 31], [6, 37, 38], [6, 50, 50],
     [7, 6, 16], [7, 18, 23], [7, 27, 27], [7, 29, 29], [7, 34, 34],
-    [8, 5, 5], [8, 12, 12], [8, 15, 21], [8, 26, 26], [8, 33, 38],
+    [8, 2, 3], [8, 5, 5], [8, 12, 12], [8, 15, 21], [8, 26, 26], [8, 33, 38],
     [9, 1, 1], [9, 12, 13], [9, 16, 16], [9, 19, 19], [9, 21, 23], [9, 25, 25], [9, 29, 29], [9, 31, 31], [9, 35, 50],
     [10, 3, 3], [10, 5, 9], [10, 11, 12], [10, 14, 15], [10, 18, 21], [10, 23, 25], [10, 27, 31], [10, 33, 34], [10, 36, 40], [10, 42, 45], [10, 49, 52],
     [11, 2, 3], [11, 14, 14], [11, 17, 17], [11, 22, 26], [11, 29, 30], [11, 33, 33],
@@ -115,6 +115,14 @@ const NOT_HIS = new Set([
   "acts:22:19", "acts:22:20",
   // Another person, the whole verse. Not a line inside a parable he is telling.
   "mark:10:20", "luke:10:27", "luke:18:21",
+  // Narrative, or someone else, inside a span that is otherwise his.
+  "mark:5:40", "mark:8:16", "mark:9:21", "mark:9:22", "mark:9:36",
+  "mark:10:49", "mark:10:50", "mark:14:23",
+  "luke:9:43", "luke:9:49", "luke:9:61", "luke:22:9", "luke:24:45",
+  "john:1:49", "john:4:33", "john:4:49", "john:5:7", "john:12:33",
+  "john:18:35", "john:21:11",
+  "acts:22:9",
+  "luke:9:42", "luke:14:4",
 ]);
 
 /**
@@ -131,16 +139,37 @@ const CLAUSES: Record<string, string[]> = {
   ],
   "matthew:22:42": ["What do you say about the Mashiyach? Whose son is he?"],
   "matthew:26:25": ["You have said."],
+  "matthew:9:9": ["Come after me:"],
+  "matthew:21:19": ["Fruit will not be on you again forever."],
+  "matthew:21:25": ["The immersion of Yochanan, from where is it? From heaven, or from men?"],
+  "matthew:16:4": ["A wicked and adulterous generation seeks a sign; and no sign is given to it except the sign of Yonah the prophet."],
+  "matthew:22:19": ["Show me a denarius of the head-tax silver."],
+  "matthew:22:21": ["Give then what is Caesar's to Caesar, and what is Elohim's to Elohim."],
+  "matthew:26:56": ["But this happened so that the writings of the prophets would be fulfilled."],
   "matthew:27:11": ["You have said."],
   "mark:8:27": ["Who do men say about me that I am?"],
   "mark:8:29": ["But who do you say about me that I am?"],
   "mark:12:34": ["You are not far from the kingdom of Elohim."],
+  "mark:3:5": ["Stretch out your hand."],
+  "mark:5:9": ["What is your name?"],
+  "mark:8:19": ["When I broke these five loaves for the five thousand, how many baskets full of the fragments did you take up?"],
+  "mark:11:33": ["Neither do I say to you by what authority I do these things."],
+  "mark:12:16": ["Whose is this image and this inscription?"],
+  "mark:12:37": ["Dawid therefore calls him my Master; and how is he his son?"],
   "mark:15:2": ["You have said."],
+  "mark:15:34": ["Eil, Eil, lemana shabaqthani", "My Elohim, my Elohim, why have you left me?"],
+  "luke:7:14": ["Young man, I say to you, Arise."],
   "luke:7:40": ["Shimon, I have something to say to you."],
   "luke:7:43": ["You have judged correctly."],
   "luke:17:37": ["Where the body is, there the eagles will assemble."],
   "luke:22:35": ["When I sent you without purse and without wallet and shoes, did you lack anything?"],
   "luke:22:38": ["They are enough."],
+  "luke:8:30": ["What is your name?"],
+  "luke:8:39": ["Go back to your house and tell what Elohim has done for you."],
+  "luke:18:41": ["What do you want me to do for you?"],
+  "luke:20:16": ["He will come and destroy those cultivators, and will give the vineyard to others."],
+  "luke:20:24": ["Show me a denarius. Whose image and writing is on it?"],
+  "luke:22:67": ["If I tell you, you will not believe me."],
   "luke:23:3": ["You have said."],
   "luke:24:19": ["What?"],
   "john:1:38": ["What are you seeking?"],
@@ -156,6 +185,8 @@ const CLAUSES: Record<string, string[]> = {
   "john:12:28": ["Father, glorify your name."],
   "john:13:8": ["If I do not wash you, you have no part with me."],
   "john:13:36": ["Where I go, you are not able now to come after me; but at the last you will come."],
+  "john:6:64": ["But there are some of you who do not believe."],
+  "john:12:36": ["While you have the light, believe in the light, so that you may be sons of the light."],
   "john:18:4": ["Whom do you seek?"],
   "john:18:5": ["I am."],
   "john:18:6": ["I am"],
@@ -176,7 +207,19 @@ const CLAUSES: Record<string, string[]> = {
   "acts:22:10": ["Rise, go to Darmasuq, and there it will be told you about everything that is commanded you to do."],
   "acts:26:14": ["Shaul, Shaul, why are you persecuting me? It is hard for you to kick against the goads."],
   "acts:26:15": ["I am Y'shua the Natsraya, whom you are persecuting."],
+  "revelation:1:11": ["What you see, write in a book and send to the seven assemblies, to Ephesos and to Smyrna and to Pergamos and to Thyatira and to Sardis and to Philadelphia and to Laodicea."],
+  "revelation:1:17": ["Do not fear; I am the First and the Last,"],
   "revelation:22:20": ["Yes, I come quickly."],
+  "matthew:9:28": ["Do you believe that I am able to do this?"],
+  "matthew:17:26": ["Then the children are free."],
+  "matthew:21:16": ["Yes. Have you never read, From the mouth of children and infants"],
+  "mark:8:5": ["How many loaves do you have?"],
+  "mark:10:39": ["The cup that I drink you will drink, and the immersion that I am immersed with you will be immersed with."],
+  "luke:22:70": ["You say that I am."],
+  "luke:23:34": ["Father, forgive them, for they do not know what they are doing."],
+  "john:1:48": ["Before Philipos called you, when you were under the fig tree, I saw you."],
+  "john:4:50": ["Go, your son is alive."],
+  "john:18:37": ["You have said that I am a king. For this I was born, and for this I came into the world, that I might testify to the truth. Everyone who is of the truth hears my voice."],
   // Narrator in the middle, or another voice after his.
   "matthew:9:6": [
     "But so that you may know that the Son of man has authority on earth to forgive sins,",
@@ -194,6 +237,7 @@ const CLAUSES: Record<string, string[]> = {
   ],
   "mark:2:10": ["But that you may know that the Son of man has authority on earth to forgive sins,"],
   "mark:6:37": ["You give them to eat."],
+  "mark:6:50": ["Take heart; it is I; do not be afraid."],
   "mark:8:20": ["And when the seven to four thousand, how many baskets full of the fragments did you take up?"],
   "mark:10:51": ["What do you want me to do for you?"],
   "luke:5:24": [
@@ -203,10 +247,13 @@ const CLAUSES: Record<string, string[]> = {
   "luke:8:25": ["Where is your faith?"],
   "luke:8:45": ["Who touched me?"],
   "luke:9:13": ["You give them to eat."],
+  "luke:9:56": ["For the Son of man has not come to destroy souls, but to give life ‹them›."],
   "luke:9:20": ["But who do you say that I am?"],
   "luke:9:59": ["Come after me."],
   "luke:10:37": ["Go, you also do likewise."],
   "john:21:5": ["Lads, do you have anything to eat?"],
+  "john:21:19": ["Come after me."],
+  "john:21:23": ["If I will that this one remain until I come, what ‹is that› to you."],
 };
 
 /**
@@ -228,6 +275,7 @@ const SY_SAY: Record<string, string[]> = {
   "matthew:9:6": ["ܕܬܕܥܘܢ ܕܝܢ ܕܫܘܠܛܢܐ ܐܝܬ ܠܒܪܗ ܕܐܢܫܐ ܒܐܪܥܐ ܠܡܫܒܩ ܚܛܗܐ", "ܩܘܡ ܫܩܘܠ ܥܪܣܟ ܘܙܠ ܠܒܝܬܟ"],
   "mark:2:10": ["ܕܬܕܥܘܢ ܕܝܢ ܕܫܠܝܛ ܗܘ ܒܪܗ ܕܐܢܫܐ ܒܐܪܥܐ ܠܡܫܒܩ ܚܛܗܐ"],
   "mark:6:37": ["ܗܒܘ ܠܗܘܢ ܐܢܬܘܢ ܠܡܠܥܣ"],
+  "mark:6:50": ["ܐܬܠܒܒܘ ܐܢܐ ܐܢܐ ܠܐ ܬܕܚܠܘܢ"],
   "mark:8:20": ["ܘܟܕ ܫܒܥܐ ܠܐܪܒܥܐ ܐܠܦܝܢ ܟܡܐ ܐܣܦܪܝܕܝܢ ܕܩܨܝܐ ܟܕ ܡܠܝܢ ܫܩܠܬܘܢ"],
   "mark:8:27": ["ܡܢܘ ܐܡܪܝܢ ܥܠܝ ܐܢܫܐ ܕܐܝܬܝ"],
   "mark:8:29": ["ܐܢܬܘܢ ܕܝܢ ܡܢܘ ܐܡܪܝܢ ܐܢܬܘܢ ܥܠܝ ܕܐܝܬܝ"],
@@ -235,11 +283,15 @@ const SY_SAY: Record<string, string[]> = {
   "mark:12:34": ["ܠܐ ܗܘܝܬ ܪܚܝܩ ܡܢ ܡܠܟܘܬܐ ܕܐܠܗܐ"],
   "mark:15:2": ["ܐܢܬ ܐܡܪܬ"],
   "luke:5:24": ["ܕܬܕܥܘܢ ܕܝܢ ܕܫܠܝܛ ܗܘ ܒܪܗ ܕܐܢܫܐ ܒܐܪܥܐ ܕܢܫܒܘܩ ܚܛܗܐ", "ܠܟ ܐܡܪ ܐܢܐ ܩܘܡ ܫܩܘܠ ܥܪܣܟ ܘܙܠ ܠܒܝܬܟ"],
+  "luke:7:14": ["ܥܠܝܡܐ ܠܟ ܐܡܪ ܐܢܐ ܩܘܡ"],
   "luke:7:40": ["ܫܡܥܘܢ ܡܕܡ ܐܝܬ ܠܝ ܕܐܡܪ ܠܟ"],
   "luke:7:43": ["ܬܪܝܨܐܝܬ ܕܢܬ"],
   "luke:8:25": ["ܐܝܟܐ ܗܝ ܗܝܡܢܘܬܟܘܢ"],
   "luke:8:45": ["ܡܢܘ ܩܪܒ ܠܝ"],
   "luke:9:13": ["ܗܒܘ ܠܗܘܢ ܐܢܬܘܢ ܠܡܐܟܠ"],
+  "luke:9:56": ["ܒܪܗ ܓܝܪ ܕܐܢܫܐ ܠܐ ܐܬܐ ܠܡܘܒܕܘ ܢܦܫܬܐ ܐܠܐ ܠܡܚܝܘ"],
+  "luke:17:14": ["ܙܠܘ ܚܘܘ ܢܦܫܟܘܢ ܠܟܗܢܐ"],
+  "luke:22:51": ["ܟܕܘ ܥܕܡܐ ܠܗܕܐ"],
   "luke:9:20": ["ܐܢܬܘܢ ܕܝܢ ܡܢܘ ܐܡܪܝܢ ܐܢܬܘܢ ܕܐܝܬܝ"],
   "luke:9:59": ["ܬܐ ܒܬܪܝ"],
   "luke:10:37": ["ܙܠ ܐܦ ܐܢܬ ܗܟܢܐ ܗܘܝܬ ܥܒܕ"],
@@ -283,12 +335,69 @@ const SY_SAY: Record<string, string[]> = {
   "acts:26:14": ["ܫܐܘܠ ܫܐܘܠ ܡܢܐ ܪܕܦ ܐܢܬ ܠܝ ܩܫܐ ܗܘ ܠܟ ܠܡܒܥܛܘ ܠܥܘܩܣܐ"],
   "acts:26:15": ["ܐܢܐ ܗܘ ܝܫܘܥ ܢܨܪܝܐ ܕܐܢܬ ܪܕܦ ܐܢܬ"],
   "revelation:22:20": ["ܐܝܢ ܐܬܐ ܐܢܐ ܒܥܓܠ"],
+  "matthew:9:9": ["ܬܐ ܒܬܪܝ"],
+  "matthew:3:15": ["ܫܒܘܩ ܗܫܐ ܗܟܢܐ ܓܝܪ ܝܐܐ ܠܢ ܕܢܡܠܐ ܟܠܗ ܟܐܢܘܬܐ"],
+  "matthew:8:3": ["ܨܒܐ ܐܢܐ ܐܬܕܟܐ"],
+  "matthew:9:22": ["ܐܬܠܒܒܝ ܒܪܬܝ ܗܝܡܢܘܬܟܝ ܐܚܝܬܟܝ"],
+  "matthew:14:29": ["ܬܐ"],
+  "matthew:17:26": ["ܡܕܝܢ ܒܢܝ ܚܐܪܐ ܐܢܘܢ ܒܢܝܐ"],
+  "matthew:21:16": ["ܐܝܢ ܡܢ ܡܬܘܡ ܠܐ ܩܪܝܬܘܢ ܕܡܢ ܦܘܡܐ ܕܛܠܝܐ ܘܕܝܠܘܕܐ ܬܩܢܬ ܬܫܒܘܚܬܐ"],
+  "matthew:16:4": ["ܫܪܒܬܐ ܒܝܫܬܐ ܘܓܝܪܬܐ ܐܬܐ ܒܥܝܐ ܘܐܬܐ ܠܐ ܡܬܝܗܒܐ ܠܗ ܐܠܐ ܐܬܗ ܕܝܘܢܢ ܢܒܝܐ"],
+  "matthew:22:19": ["ܚܘܐܘܢܝ ܕܝܢܪܐ ܕܟܣܦ ܪܫܐ"],
+  "matthew:15:28": ["ܐܘ ܐܢܬܬܐ ܪܒܐ ܗܝ ܗܝܡܢܘܬܟܝ ܢܗܘܐ ܠܟܝ ܐܝܟ ܕܨܒܝܐ ܐܢܬܝ"],
+  "matthew:9:28": ["ܡܗܝܡܢܝܢ ܐܢܬܘܢ ܕܡܫܟܚ ܐܢܐ ܗܕܐ ܠܡܥܒܕ"],
+  "matthew:21:19": ["ܠܐ ܢܗܘܘܢ ܒܟܝ ܬܘܒ ܦܐܪܐ ܠܥܠܡ"],
+  "matthew:21:25": ["ܡܥܡܘܕܝܬܗ ܕܝܘܚܢܢ ܐܝܡܟܐ ܐܝܬܝܗ ܡܢ ܫܡܝܐ ܗܝ ܐܘ ܡܢ ܒܢܝܢܫܐ"],
+  "matthew:22:21": ["ܗܒܘ ܗܟܝܠ ܕܩܣܪ ܠܩܣܪ ܘܕܐܠܗܐ ܠܐܠܗܐ"],
+  "matthew:26:56": ["ܗܕܐ ܕܝܢ ܕܗܘܬ ܕܢܬܡܠܘܢ ܟܬܒܐ ܕܢܒܝܐ"],
+  "mark:3:4": ["ܫܠܝܛ ܒܫܒܬܐ ܠܡܥܒܕ ܕܛܒ ܐܘ ܕܒܝܫ ܢܦܫܐ ܠܡܚܝܘ ܐܘ ܠܡܘܒܕܘ"],
+  "mark:3:5": ["ܦܫܘܛ ܐܝܕܟ"],
+  "mark:5:9": ["ܐܝܟܢܐ ܫܡܟ"],
+  "mark:8:5": ["ܟܡܐ ܠܚܡܝܢ ܐܝܬ ܠܟܘܢ"],
+  "mark:8:19": ["ܟܕ ܗܠܝܢ ܚܡܫܐ ܠܚܡܝܢ ܩܨܝܬ ܠܚܡܫܐ ܐܠܦܝܢ ܟܡܐ ܩܘܦܝܢܝܢ ܕܩܨܝܐ ܟܕ ܡܠܝܢ ܫܩܠܬܘܢ"],
+  "mark:10:39": ["ܟܣܐ ܕܫܬܐ ܐܢܐ ܬܫܬܘܢ ܘܡܥܡܘܕܝܬܐ ܕܥܡܕ ܐܢܐ ܬܥܡܕܘܢ"],
+  "mark:10:52": ["ܚܙܝ ܗܝܡܢܘܬܟ ܐܚܝܬܟ"],
+  "mark:11:33": ["ܐܦ ܠܐ ܐܢܐ ܐܡܪ ܐܢܐ ܠܟܘܢ ܒܐܝܢܐ ܫܘܠܛܢܐ ܗܠܝܢ ܥܒܕ ܐܢܐ"],
+  "mark:12:16": ["ܕܡܢܘ ܨܠܡܐ ܗܢܐ ܘܟܬܒܐ"],
+  "mark:12:37": ["ܗܘ ܗܟܝܠ ܕܘܝܕ ܩܪܐ ܠܗ ܡܪܝ ܘܐܝܟܢܐ ܒܪܗ ܐܝܬܘܗܝ"],
+  "mark:15:34": ["ܐܝܠ ܐܝܠ ܠܡܢܐ ܫܒܩܬܢܝ", "ܐܠܗܝ ܐܠܗܝ ܠܡܢܐ ܫܒܩܬܢܝ"],
+  "luke:8:30": ["ܡܢ ܫܡܟ"],
+  "luke:8:39": ["ܗܦܘܟ ܠܒܝܬܟ ܘܐܫܬܥܐ ܡܕܡ ܕܥܒܕ ܠܟ ܐܠܗܐ"],
+  "luke:18:41": ["ܡܢܐ ܨܒܐ ܐܢܬ ܐܥܒܕ ܠܟ"],
+  "luke:20:16": ["ܢܐܬܐ ܘܢܘܒܕ ܠܦܠܚܐ ܗܢܘܢ ܘܢܬܠ ܟܪܡܐ ܠܐܚܪܢܐ"],
+  "luke:20:24": ["ܚܘܐܘܢܝ ܕܝܢܪܐ ܕܡܢ ܐܝܬ ܒܗ ܨܠܡܐ ܘܟܬܝܒܬܐ"],
+  "luke:22:67": ["ܐܢ ܐܡܪ ܠܟܘܢ ܠܐ ܬܗܝܡܢܘܢܢܝ"],
+  "luke:22:70": ["ܐܢܬܘܢ ܐܡܪܝܢ ܐܢܬܘܢ ܕܐܢܐ ܐܢܐ"],
+  "luke:23:34": ["ܐܒܐ ܫܒܘܩ ܠܗܘܢ ܠܐ ܓܝܪ ܝܕܥܝܢ ܡܢܐ ܥܒܕܝܢ"],
+  "john:1:48": ["ܥܕܠܐ ܢܩܪܝܟ ܦܝܠܝܦܘܣ ܟܕ ܬܚܝܬ ܬܬܐ ܐܢܬ ܚܙܝܬܟ"],
+  "john:4:50": ["ܙܠ ܒܪܟ ܚܝ"],
+  "john:18:37": ["ܐܢܬ ܐܡܪܬ ܕܡܠܟܐ ܐܢܐ ܐܢܐ ܠܗܕܐ ܝܠܝܕ ܐܢܐ ܘܠܗܕܐ ܐܬܝܬ ܠܥܠܡܐ ܕܐܣܗܕ ܥܠ ܫܪܪܐ ܟܠ ܡܢ ܕܐܝܬܘܗܝ ܡܢ ܫܪܪܐ ܫܡܥ ܩܠܝ"],
+  "john:6:10": ["ܥܒܕܘ ܐܢܫܐ ܟܠܗܘܢ ܕܢܣܬܡܟܘܢ"],
+  "john:6:64": ["ܐܠܐ ܐܝܬ ܐܢܫܐ ܡܢܟܘܢ ܕܠܐ ܡܗܝܡܢܝܢ"],
+  "john:11:43": ["ܠܥܙܪ ܬܐ ܠܒܪ"],
+  "john:12:36": ["ܥܕ ܐܝܬ ܠܟܘܢ ܢܘܗܪܐ ܗܝܡܢܘ ܒܢܘܗܪܐ ܕܒܢܘܗܝ ܕܢܘܗܪܐ ܬܗܘܘܢ"],
+  "john:19:27": ["ܗܐ ܐܡܟ"],
+  "john:19:30": ["ܗܐ ܡܫܠܡ"],
+  "john:21:12": ["ܬܘ ܐܫܬܪܘ"],
+  "john:21:19": ["ܬܐ ܒܬܪܝ"],
+  "john:21:23": ["ܕܐܢ ܨܒܐ ܐܢܐ ܕܢܩܘܐ ܗܢܐ ܥܕܡܐ ܕܐܬܐ ܐܢܐ ܠܟ ܡܐ ܠܟ"],
+  "revelation:1:11": ["ܐܝܠܝܢ ܕܚܙܝܬ ܟܬܘܒ ܒܟܬܒܐ ܘܫܕܪ ܠܫܒܥ ܥܕܬܐ ܠܐܦܣܘܣ ܘܠܙܡܘܪܢܐ ܘܠܦܪܓܡܘܣ ܘܠܬܐܘܛܝܪܐ ܘܠܣܪܕܝܣ ܘܠܦܝܠܕܠܦܝܐ ܘܠܠܕܝܩܝܐ"],
+  "revelation:1:17": ["ܠܐ ܬܕܚܠ ܕܐܢܐ ܐܝܬܝ ܩܕܡܝܐ ܘܐܚܪܝܐ"],
 };
 
 /** Which copy of a repeated Syriac word is his. acts 9:10 names Chananya, then calls him. */
 const SY_WHICH: Record<string, number[]> = {
   "acts:9:10": [1],
 };
+
+/** Which copy of a repeated English phrase is his. The first Chananya is the narrator's naming. */
+const EN_WHICH: Record<string, number[]> = {
+  "acts:9:10": [1],
+};
+
+export function englishWhich(book: string, chapter: number, verse: number) {
+  return EN_WHICH[placeKey(book, chapter, verse)];
+}
 
 function placeKey(book: string, chapter: number, verse: number) {
   return `${book}:${chapter}:${verse}`;
@@ -371,20 +480,38 @@ const DENY_LEAD = new Set([
   "luke:20:37", "luke:22:11",
 ]);
 
-const LEAD_RE = /^(.*?)\b((?:Y'shua|he|He)\b[^.]{0,160}?\b(?:answered(?: and)? )?(?:said|says))\b(\s+to\s+[^,:.]{1,70})?\s*[,:—]\s+/;
+const LEAD_RE = /^(.*?)\b((?:Y'shua|our Master|he|He)\b[^.;?!]{0,180}?\b(?:answered(?: and)? |was )?(?:said|says|saying|asked|cried out))\b(\s+also)?(\s+with a loud voice)?(\s+(?:to|of)\s+[^,:.]{1,70})?(\s+(?:him|her|them|it))?\s*[,:—]\s+/;
 
 function narrativeTail(sentence: string) {
-  if (/\b(I|me|my|we|our)\b/.test(sentence)) return false;
-  if (/Y'shua said/.test(sentence)) return false;
-  if (/^This he said\b/.test(sentence)) return true;
-  return /^(?:And|But|Then)\s+(?:they|she|his|the|Y'shua|all|those|when|it|immediately)\b/.test(sentence)
-    || /^(?:And|But|Then)\s+he\s+(?:said|says|came|went|rose|departed|answered|turned|began|did|was|took|left|entered|called|sent|found|stood|rebuked|stretched|touched|heard|saw|looked|knew|commanded)\b/.test(sentence);
+  const line = sentence.trim();
+  if (/^(?:And |But |Then )?(?:They|they|She|she)\s+(?:say|says|said|answered|asked)\b/.test(line)) return true;
+  if (/^(?:And |But |Then )?(?:He|he)\s+(?:say|says|said|answered)\b/.test(line) && !/\b(I|me|my)\b/.test(line)) return true;
+  if (/^(?:Pilatos|Shimon|Keefa|Nataniel|Yochanan|Martha|Maryam|Yehuda|Herodes)\b/.test(line)) return true;
+  if (/^This he said\b/.test(line)) return true;
+  if (/^These things Y'shua\b/.test(line)) return true;
+  if (/^For Y'shua knew\b/.test(line)) return true;
+  if (/^And (?:at once|from that hour|all the crowd)\b/.test(line)) return true;
+  if (/^Then all the disciples\b/.test(line)) return true;
+  if (/^Now there\b/.test(line)) return true;
+  if (/^But none of the disciples\b/.test(line)) return true;
+  if (/^And the man\b/.test(line)) return true;
+  if (/^And (?:that woman|her daughter) was healed\b/.test(line)) return true;
+  if (/^Then he allowed him\b/.test(line)) return true;
+  if (/^And in that hour his leprosy\b/.test(line)) return true;
+  if (/^And Keefa went down\b/.test(line)) return true;
+  if (/^And as they were going, they were cleansed\b/.test(line)) return true;
+  if (/^And he drew near to the ear\b/.test(line)) return true;
+  if (/\b(I|me|my|we|our)\b/.test(line)) return false;
+  if (/^Y'shua said\b/.test(line)) return false;
+  return /^(?:And|But|Then|Now)\s+(?:they|she|his|the|Y'shua|all|those|when|it|immediately|at once|none)\b/.test(line)
+    || /^(?:and|And|But|Then)\s+he\s+(?:said|says|came|went|rose|departed|answered|turned|began|did|was|took|left|entered|called|sent|found|stood|rebuked|stretched|touched|heard|saw|looked|knew|commanded|got|bowed|received)\b/.test(line);
 }
 
 function stripTrail(say: string) {
   let text = say;
-  for (let guard = 0; guard < 6; guard++) {
-    const match = text.match(/^([\s\S]+[.!?])\s+([^.!?]+[.!?]?)$/);
+  for (let guard = 0; guard < 8; guard++) {
+    const match = text.match(/^([\s\S]+[.!?][”"']?)\s+([^.!?]+[.!?]?[”"']?)$/)
+      ?? text.match(/^([\s\S]+?:)\s+((?:and|And)\s+[^.!?]+[.!?]?)$/);
     if (!match || !narrativeTail(match[2])) break;
     text = match[1];
   }
@@ -396,16 +523,25 @@ function leadSay(book: string, chapter: number, verse: number, english: string) 
   const key = placeKey(book, chapter, verse);
   if (DENY_LEAD.has(key)) return null;
   if (speechOf(book, chapter, verse)?.kind !== "whole") return null;
-  const match = english.match(LEAD_RE);
-  if (!match) return null;
-  const prefix = match[1] + match[2] + (match[3] || "");
-  if (/[.?!]/.test(prefix) || prefix.length > 200) return null;
-  if (/was said|it was said|you have heard|who says|said that/i.test(prefix)) return null;
-  if (/[:;]/.test(prefix)) return null;
-  const rest = english.slice(match[0].length);
-  if (!/^[A-Z‹“"']/.test(rest) || rest.length < 2) return null;
-  const say = stripTrail(rest);
-  return say.length > 1 ? say : null;
+  let from = 0;
+  while (from < english.length) {
+    const match = english.slice(from).match(LEAD_RE);
+    if (!match || match.index == null) return null;
+    const at = from + match.index;
+    const named = /^(?:Y'shua|our Master)\b/.test(match[2]);
+    const intro = match[0].replace(/\s*[,:—]\s+$/, "");
+    const rest = english.slice(at + match[0].length);
+    const blocked = /was said|it was said|you have heard|who says|said that/i.test(intro)
+      || intro.length > 240
+      || (!named && (/[.?!]/.test(intro) || /[:;]/.test(intro)));
+    if (!blocked && /^[A-Z‹“"']/.test(rest) && rest.length > 1) {
+      const say = stripTrail(rest);
+      return say.length > 1 ? say : null;
+    }
+    const step = match[1].length + match[2].length;
+    from = at + Math.max(step, 1);
+  }
+  return null;
 }
 
 /** English clauses to paint red. Null means the whole verse is one color. */
@@ -423,17 +559,50 @@ function bareSyriac(word: string) {
   return word.replace(/[\u0700-\u070d.,:;]/g, "");
 }
 
-/** After an English lead-in, drop the Syriac ܐܡܪ clause when it stands among the first words. */
+function isSayVerb(word: string) {
+  return word === "ܐܡܪ" || word === "ܘܐܡܪ" || word === "ܕܐܡܪ";
+}
+
+/**
+ * After an English lead-in, drop the Syriac ܐܡܪ clause.
+ * When ܝܫܘܥ stands next to a verb, that verb is his, not an earlier speaker's.
+ */
 function syriacLead(syriac: string) {
   const parts = syriac.split(/(\s+)/);
-  let words = 0;
+  const words: { i: number; bare: string }[] = [];
+  for (let i = 0; i < parts.length; i++) {
+    if (parts[i].trim()) words.push({ i, bare: bareSyriac(parts[i]) });
+  }
+  const near = new Set(["ܠܗ", "ܠܗܘܢ", "ܠܟ", "ܠܟܘܢ", "ܠܗܝ", "ܕܝܢ", "ܗܘ", "ܗܝ", "ܐܦ", "ܓܝܪ"]);
   let verb = -1;
-  for (let i = 0; i < parts.length && words < 12; i++) {
-    if (!parts[i].trim()) continue;
-    const word = bareSyriac(parts[i]);
-    if (word === "ܐܡܪ" || word === "ܘܐܡܪ" || word === "ܕܐܡܪ") verb = i;
-    words++;
+  for (let w = 0; w < words.length && verb < 0; w++) {
+    if (words[w].bare !== "ܝܫܘܥ") continue;
+    for (let k = w - 1; k >= Math.max(0, w - 4); k--) {
+      if (isSayVerb(words[k].bare)) {
+        verb = words[k].i;
+        break;
+      }
+      if (!near.has(words[k].bare)) break;
+    }
     if (verb >= 0) break;
+    for (let k = w + 1; k < Math.min(words.length, w + 5); k++) {
+      if (isSayVerb(words[k].bare)) {
+        verb = words[k].i;
+        break;
+      }
+      if (!near.has(words[k].bare)) break;
+    }
+  }
+  if (verb < 0) {
+    let seen = 0;
+    for (let i = 0; i < parts.length && seen < 48; i++) {
+      if (!parts[i].trim()) continue;
+      if (isSayVerb(bareSyriac(parts[i]))) {
+        verb = i;
+        break;
+      }
+      seen++;
+    }
   }
   if (verb < 0) return null;
   let end = verb;
