@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Feather } from "lucide-react";
 import { NOTES } from "@/data/edition";
-import { englishPhrases, foreignAt, rangeHits, speechOf, speechRanges, speechSpans, syriacPhrases } from "@/lib/jesus";
+import { englishPhrases, englishWhich, foreignAt, rangeHits, speechOf, speechRanges, speechSpans, syriacPhrases } from "@/lib/jesus";
 import { languageById, type LangId } from "@/lib/languages";
 import { SITE_ORIGIN } from "@/lib/site";
 import { NAME_CLASS, NAMES, nameOfSyriac, nameRuns, rootDisplay, type NameEntry } from "@/lib/names";
@@ -377,6 +377,7 @@ export function VerseView({
                 line={line}
                 ink={ink}
                 say={lang === "en" ? phrases : null}
+                which={lang === "en" ? englishWhich(book, chapter, verse.v) : undefined}
                 cut={lang !== "en" && speech?.kind === "whole" && phrases ? foreignAt(parallel || "", lang) : null}
                 marks={marks}
                 chapter={chapter}
@@ -396,6 +397,7 @@ export function VerseView({
                   line={line}
                   ink={ink}
                   say={lang2 === "en" ? phrases : null}
+                  which={lang2 === "en" ? englishWhich(book, chapter, verse.v) : undefined}
                   cut={lang2 !== "en" && speech?.kind === "whole" && phrases ? foreignAt(parallel2 || "", lang2) : null}
                   marks={[]}
                   chapter={chapter}
@@ -496,6 +498,7 @@ function Parallel({
   line,
   ink,
   say,
+  which,
   cut,
   marks,
   chapter,
@@ -511,6 +514,7 @@ function Parallel({
   line: 0 | 1 | 2;
   ink: string;
   say: string[] | null;
+  which?: number[];
   cut: number | null;
   marks: { kind: string; text: string }[];
   chapter: number;
@@ -521,7 +525,7 @@ function Parallel({
   if (!text && emptyEn) return <p className="text-sm text-muted">This verse is empty in the English text.</p>;
   if (!text) return <p className="text-sm text-muted">This verse is not yet in {language.label}.</p>;
   const runs = lang === "en" ? englishRuns(text) : [{ kind: "text" as const, text }];
-  const clauses = lang === "en" && say ? speechSpans(text, say) : null;
+  const clauses = lang === "en" && say ? speechSpans(text, say, which) : null;
   const lead = !clauses && cut != null && cut > 0 && cut < text.length ? cut : null;
   const face =
     language.face === "syriac"
