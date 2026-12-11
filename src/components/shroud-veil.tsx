@@ -1,31 +1,42 @@
-import { useEffect, useRef } from "react";
-import { SHROUD_LAG, shroudSize } from "@/lib/shroud";
+import { useEffect, useRef, useState } from "react";
+import { SHROUD_LAG, shroudRepeat } from "@/lib/shroud";
+import { usePrefs } from "@/lib/use-prefs";
 
-/** A centered cloth behind the home page. Scroll only moves a transform. */
+/** The cloth behind every page, once the reader has turned the theme on. */
+export function ShroudLayer() {
+  const { prefs, ready } = usePrefs();
+  if (!ready || prefs.shroudOn !== true) return null;
+  return <ShroudVeil night={prefs.theme === "night"} />;
+}
+
+/** Centered copies of the cloth. Scroll only moves a transform. */
 export function ShroudVeil({ night }: { night: boolean }) {
-  const ref = useRef<HTMLImageElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const [count, setCount] = useState(2);
 
   useEffect(() => {
-    const img = ref.current;
-    const root = img?.closest(".home-root");
-    if (!img || !(root instanceof HTMLElement)) return;
+    const frame = frameRef.current;
+    const stack = stackRef.current;
+    const root = frame?.closest(".app-root");
+    if (!frame || !stack || !(root instanceof HTMLElement)) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
+    let frameId = 0;
 
     const fit = () => {
-      const next = shroudSize(root.offsetHeight, window.innerHeight, reduce.matches);
-      img.style.width = `${next.width}px`;
-      img.style.height = `${next.height}px`;
-      img.style.transform = `translate3d(-50%, ${next.lag * window.scrollY}px, 0)`;
+      const next = shroudRepeat(root.offsetHeight, window.innerHeight, window.innerWidth, reduce.matches);
+      stack.style.width = `${next.width}px`;
+      stack.style.transform = `translate3d(-50%, ${next.lag * window.scrollY}px, 0)`;
+      setCount(next.count);
     };
     const paint = () => {
-      frame = 0;
+      frameId = 0;
       const lag = reduce.matches ? 0 : SHROUD_LAG;
-      img.style.transform = `translate3d(-50%, ${lag * window.scrollY}px, 0)`;
+      stack.style.transform = `translate3d(-50%, ${lag * window.scrollY}px, 0)`;
     };
     const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(paint);
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(paint);
     };
 
     fit();
@@ -39,25 +50,29 @@ export function ShroudVeil({ night }: { night: boolean }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", fit);
       reduce.removeEventListener("change", fit);
-      if (frame) window.cancelAnimationFrame(frame);
+      if (frameId) window.cancelAnimationFrame(frameId);
     };
   }, [night]);
 
   const full = night ? "/shroud-night.webp" : "/shroud.webp";
   const small = night ? "/shroud-night-700.webp" : "/shroud-700.webp";
   return (
-    <div className="shroud-frame" aria-hidden="true">
-      <img
-        ref={ref}
-        className="shroud-veil"
-        src={full}
-        srcSet={`${small} 700w, ${full} 1389w`}
-        sizes="(max-width: 800px) 340px, 720px"
-        alt=""
-        width={1389}
-        height={5575}
-        decoding="async"
-      />
+    <div ref={frameRef} className="shroud-frame" aria-hidden="true">
+      <div ref={stackRef} className="shroud-veil">
+        {Array.from({ length: count }, (_, index) => (
+          <img
+            key={index}
+            className="shroud-tile"
+            src={full}
+            srcSet={`${small} 700w, ${full} 1389w`}
+            sizes="(max-width: 800px) 340px, 720px"
+            alt=""
+            width={1389}
+            height={5575}
+            decoding="async"
+          />
+        ))}
+      </div>
     </div>
   );
 }

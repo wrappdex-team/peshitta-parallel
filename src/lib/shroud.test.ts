@@ -2,8 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
-  shroudEarned,
-  shroudSize,
+  shroudRepeat,
   yourReadingNote,
   yourReadingPercent,
   type ReadingWhole,
@@ -61,33 +60,40 @@ test("the home reading percent is the first pass, then the next time through", (
   );
 });
 
-test("the shroud stays locked until every chapter is read, not a rounded 100%", () => {
-  assert.equal(shroudEarned({ touched: 0, chapters: total }), false);
-  assert.equal(shroudEarned(progress(1)), false);
-  assert.equal(shroudEarned(progress(total - 2)), false);
-  const almost = progress(total - 1);
-  assert.equal(almost.times, 0);
-  assert.equal(almost.touched, total - 1);
-  assert.equal(almost.percent, 100);
-  assert.equal(shroudEarned(almost), false);
-});
-
-test("finishing every chapter unlocks the shroud", () => {
+test("a finished reading is a stat, and it does not change the cloth size", () => {
   const done = progress(total);
   assert.equal(done.touched, done.chapters);
-  assert.equal(yourReadingPercent(done), 0);
-  assert.equal(shroudEarned(done), true);
-  assert.equal(shroudEarned({ touched: total, chapters: total }), true);
+  assert.equal(done.times, 1);
+  assert.equal(yourReadingNote(done), "Read through 1×");
+  const almost = progress(total - 1);
+  assert.equal(almost.percent, 100);
+  assert.equal(almost.times, 0);
+  assert.equal(yourReadingNote(almost), `${total - 1} of ${total}`);
 });
 
-test("the cloth keeps its aspect and still covers a long page", () => {
-  const page = 3600;
+test("the cloth repeats at its own aspect down a long page", () => {
+  const page = 14000;
   const view = 844;
-  const sized = shroudSize(page, view, false);
-  assert.ok(Math.abs(sized.height / sized.width - 5575 / 1389) < 0.02);
-  assert.ok(sized.height >= page);
+  const phone = shroudRepeat(page, view, 390, false);
+  assert.equal(phone.width, 340);
+  assert.ok(Math.abs(phone.tileHeight / phone.width - 5575 / 1389) < 0.02);
+  assert.ok(phone.count > 1, `phone copies ${phone.count}`);
+  assert.equal(phone.height, phone.count * phone.tileHeight);
   const end = page - view;
-  const bottom = sized.lag * end + sized.height;
-  assert.ok(bottom >= page, `cloth ends early ${bottom} < ${page}`);
-  assert.equal(shroudSize(page, view, true).lag, 0);
+  assert.ok(phone.lag * end + phone.height >= page, "phone cloth ends early");
+  for (const scroll of [0, page / 2, end]) {
+    const top = phone.lag * scroll;
+    assert.ok(top <= scroll + 1);
+    assert.ok(top + phone.height >= scroll + view - 1, `phone gap at ${scroll}`);
+  }
+
+  const desktop = shroudRepeat(page, 900, 1440, false);
+  assert.equal(desktop.width, 720);
+  assert.ok(desktop.count > 1);
+  assert.ok(desktop.lag * (page - 900) + desktop.height >= page);
+
+  const still = shroudRepeat(page, view, 390, true);
+  assert.equal(still.lag, 0);
+  assert.ok(still.height >= page);
+  assert.equal(shroudRepeat(900, 844, 200, false).width, 200);
 });

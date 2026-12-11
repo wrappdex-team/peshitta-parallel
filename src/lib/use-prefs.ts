@@ -20,7 +20,10 @@ function emit() {
 }
 
 function paint() {
-  if (typeof document !== "undefined" && memory) document.documentElement.dataset.theme = memory.theme;
+  if (typeof document === "undefined" || !memory) return;
+  document.documentElement.dataset.theme = memory.theme;
+  if (memory.shroudOn === true) document.documentElement.dataset.shroud = "on";
+  else delete document.documentElement.dataset.shroud;
 }
 
 function load() {
@@ -125,7 +128,7 @@ function watchStorage() {
     const raw = localStorage.getItem(KEY);
     memory = parseStoredPrefs(raw);
     introduced = isIntroduced(raw);
-    document.documentElement.dataset.theme = memory.theme;
+    paint();
     emit();
   });
 }
@@ -150,7 +153,7 @@ export function usePrefs() {
 
   useEffect(() => {
     ensure();
-    document.documentElement.dataset.theme = getSnapshot().theme;
+    paint();
     watchStorage();
     clientReady = true;
     for (const listener of readyListeners) listener();

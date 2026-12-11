@@ -16,9 +16,9 @@ export type Prefs = {
   lang2: LangId | "none";
   /** Set only when the visitor has answered the first-run card. */
   intro?: 1;
-  /** 1 once the reader has read the whole Injeel. Kept after that. */
+  /** Legacy mark from when the Shroud waited on a full reading. Kept if already stored. */
   shroud?: 1;
-  /** The Shroud theme is on. Stored only after it is unlocked. */
+  /** The Shroud theme is on. Any reader can set this. */
   shroudOn?: boolean;
   last?: { book: string; chapter: number; verse: number };
 };
@@ -87,7 +87,7 @@ export function parseStoredPrefs(raw: string | null): Prefs {
     else delete prefs.intro;
     if (parsed.shroud === 1) prefs.shroud = 1;
     else delete prefs.shroud;
-    if (prefs.shroud === 1 && parsed.shroudOn === true) prefs.shroudOn = true;
+    if (parsed.shroudOn === true) prefs.shroudOn = true;
     else delete prefs.shroudOn;
     return prefs;
   } catch {
