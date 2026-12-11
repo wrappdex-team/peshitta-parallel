@@ -13,8 +13,7 @@ import { summarizeOffline } from "@/lib/offline";
 import { bookProgress, testamentProgress, useReadings } from "@/lib/readings";
 import { chapterCount } from "@/lib/scripture";
 import { SITE_DESCRIPTION, SITE_ORIGIN } from "@/lib/site";
-import { ShroudVeil } from "@/components/shroud-veil";
-import { shroudEarned, yourReadingNote } from "@/lib/shroud";
+import { yourReadingNote } from "@/lib/shroud";
 import { requestReadingIntro, usePrefs } from "@/lib/use-prefs";
 import { useOfflineLibrary } from "@/lib/use-offline";
 import { versesIn } from "@/lib/verse-counts";
@@ -71,9 +70,7 @@ function Home() {
   const savedCount = useAnnotations().list().length;
   const { rows } = useOfflineLibrary();
   const whole = testamentProgress(counts);
-  const earned = readingsReady && shroudEarned(whole);
-  const unlocked = prefs.shroud === 1 || earned;
-  const shroudOn = unlocked && prefs.shroudOn === true;
+  const shroudOn = prefs.shroudOn === true;
   const pending = useRouterState({ select: (state) => state.status === "pending" });
   const [open, setOpen] = useState(false);
   const [showPending, setShowPending] = useState(false);
@@ -105,11 +102,6 @@ function Home() {
     return () => window.clearTimeout(timer);
   }, [pending]);
 
-  useEffect(() => {
-    if (!ready || !earned || prefs.shroud === 1) return;
-    patch({ shroud: 1 });
-  }, [ready, earned, prefs.shroud, patch]);
-
   return (
     <div
       className="home-root min-h-app bg-paper text-ink"
@@ -119,7 +111,6 @@ function Home() {
       onPointerOut={pressInk}
       onClick={markRowBusy}
     >
-      {ready && shroudOn ? <ShroudVeil night={prefs.theme === "night"} /> : null}
       <div className="home-face">
         <a
           href="#book-list"
@@ -320,15 +311,7 @@ function Home() {
             </Link>
           </nav>
 
-          <ShroudTheme
-            ready={ready}
-            readingsReady={readingsReady}
-            unlocked={unlocked}
-            on={shroudOn}
-            touched={whole.touched}
-            chapters={whole.chapters}
-            onToggle={() => patch({ shroudOn: !shroudOn })}
-          />
+          <ShroudTheme ready={ready} on={shroudOn} onToggle={() => patch({ shroudOn: !shroudOn })} />
 
           <footer className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <Link to="/study" className="ink-link inline-flex min-h-11 items-center text-muted">
@@ -347,53 +330,26 @@ function Home() {
   );
 }
 
-function ShroudTheme({
-  ready,
-  readingsReady,
-  unlocked,
-  on,
-  touched,
-  chapters,
-  onToggle,
-}: {
-  ready: boolean;
-  readingsReady: boolean;
-  unlocked: boolean;
-  on: boolean;
-  touched: number;
-  chapters: number;
-  onToggle: () => void;
-}) {
+function ShroudTheme({ ready, on, onToggle }: { ready: boolean; on: boolean; onToggle: () => void }) {
   if (!ready) return null;
-  if (unlocked) {
-    return (
-      <div
-        className="mt-8 flex min-h-11 items-center justify-between gap-3 border-t border-line pt-3"
-        data-shroud={on ? "on" : "off"}
-      >
-        <p className="font-serif text-sm">Shroud theme</p>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={on}
-          aria-label="Shroud theme"
-          className="inline-flex min-h-11 items-center gap-2"
-          onClick={onToggle}
-        >
-          <span className="studio-switch" data-on={on ? "" : undefined} aria-hidden="true" />
-          <span className="text-sm text-garnet">{on ? "On" : "Off"}</span>
-        </button>
-      </div>
-    );
-  }
-  if (!readingsReady) return null;
   return (
-    <p className="mt-8 text-center text-xs text-muted" data-shroud="locked">
-      Read every book to unlock the Shroud theme
-      <span className="mt-1 block">
-        {touched} of {chapters} chapters
-      </span>
-    </p>
+    <div
+      className="mt-8 flex min-h-11 items-center justify-between gap-3 border-t border-line pt-3"
+      data-shroud={on ? "on" : "off"}
+    >
+      <p className="font-serif text-sm">Shroud theme</p>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        aria-label="Shroud theme"
+        className="inline-flex min-h-11 items-center gap-2"
+        onClick={onToggle}
+      >
+        <span className="studio-switch" data-on={on ? "" : undefined} aria-hidden="true" />
+        <span className="text-sm text-garnet">{on ? "On" : "Off"}</span>
+      </button>
+    </div>
   );
 }
 

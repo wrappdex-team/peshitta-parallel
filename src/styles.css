@@ -540,10 +540,23 @@ dialog[open] > div {
   position: relative;
   min-height: 100dvh;
 }
+.app-root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background: var(--paper);
+}
+/* The cloth sits under the pages. Shells stop painting paper so it can show;
+   sticky bars, sheets, and cards keep their own backgrounds. */
+html[data-shroud="on"] .min-h-app.bg-paper,
+html[data-shroud="on"] .min-h-dvh.bg-paper,
+html[data-shroud="on"] .studio[data-studio-page] {
+  background-color: transparent;
+}
 .shroud-frame {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
 }
@@ -556,20 +569,34 @@ dialog[open] > div {
   top: 0;
   left: 50%;
   z-index: 0;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: min(100%, 26rem);
-  height: auto;
-  aspect-ratio: 1389 / 5575;
-  max-width: none;
+  margin: 0;
+  padding: 0;
   transform: translate3d(-50%, 0, 0);
-  object-fit: contain;
-  object-position: center top;
   pointer-events: none;
   user-select: none;
+  line-height: 0;
   opacity: 0.05;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   animation: shroud-in 0.7s ease;
+}
+.shroud-tile {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  flex: none;
+  aspect-ratio: 1389 / 5575;
+  object-fit: contain;
+  object-position: center top;
+  pointer-events: none;
+  user-select: none;
+}
+.shroud-tile + .shroud-tile {
+  margin-top: -1px;
 }
 @keyframes shroud-in {
   from { opacity: 0; }

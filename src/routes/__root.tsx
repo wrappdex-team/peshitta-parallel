@@ -5,6 +5,7 @@ import { NativeShell, ThemeColor } from "@/components/device-shell";
 import { FirstRunIntro } from "@/components/first-run";
 import { GospelOffer } from "@/components/gospel-declaration";
 import { ReaderCache } from "@/components/reader-cache";
+import { ShroudLayer } from "@/components/shroud-veil";
 import { SiteReader } from "@/components/site-reader";
 import appCss from "../styles.css?url";
 
@@ -37,7 +38,7 @@ export const Route = createRootRoute({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var p=JSON.parse(localStorage.getItem('peshitta-parallel')||'{}');if(p.theme==='night')document.documentElement.dataset.theme='night'}catch(e){}try{var h=JSON.parse(localStorage.getItem('injeel-help')||'{}');document.documentElement.dataset.help=h.mode==='off'?'off':'on'}catch(e){document.documentElement.dataset.help='on'}",
+              "try{var p=JSON.parse(localStorage.getItem('peshitta-parallel')||'{}');if(p.theme==='night')document.documentElement.dataset.theme='night';if(p.shroudOn===true)document.documentElement.dataset.shroud='on'}catch(e){}try{var h=JSON.parse(localStorage.getItem('injeel-help')||'{}');document.documentElement.dataset.help=h.mode==='off'?'off':'on'}catch(e){document.documentElement.dataset.help='on'}",
           }}
         />
         <PreviewHostBridge />
@@ -80,10 +81,13 @@ export const Route = createRootRoute({
         <NativeShell />
         <ReaderCache />
         <AuthProvider>
-          <Outlet />
-          <SiteReader />
-          <GospelOffer />
-          <FirstRunIntro />
+          <div className="app-root">
+            <ShroudLayer />
+            <Outlet />
+            <SiteReader />
+            <GospelOffer />
+            <FirstRunIntro />
+          </div>
         </AuthProvider>
         <Scripts />
       </body>
