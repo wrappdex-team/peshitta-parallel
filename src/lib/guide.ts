@@ -227,7 +227,7 @@ export const GUIDE: GuideSection[] = [
       { term: "Stored here", text: "Last verse, languages, type size, day or night, highlights, bookmarks, your notes, chapters kept, whether Help is on, and a declaration if you kept one." },
       { term: "A copy", text: "A chapter, a book, or the whole New Testament, in one language, stored in this browser. Language, then Offline. Open the chapter to read it. The Syriac is not included. This is separate from chapters kept.", to: "/offline" },
       { term: "Not stored by Injeel", text: "A name on the declaration is not uploaded. Corner and the device voice stay on the phone. Studio is the exception, and only when you submit a passage with a key." },
-      { term: "Install", text: "When the browser offers it, Home shows Install. The installed reader is the same site. It does not collect anything more." },
+      { term: "Install", text: "The first visit asks whether to install INjeel. Yes opens the browser prompt when there is one, and otherwise lists the few taps. Home still shows Install when the browser offers it. The installed reader is the same site and collects nothing more." },
       { term: "About", text: "“About this Injeel” is an essay on the book. It is not this guide.", to: "/study" },
       { term: "Privacy", text: "The full statement of what stays here and what Studio does.", to: "/privacy" },
     ],
