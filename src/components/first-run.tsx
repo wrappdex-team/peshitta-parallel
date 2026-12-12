@@ -15,7 +15,7 @@ const COPY =
 const INSTALL_ASK = "Would you like to install INjeel as an app?";
 const READING_ASK = "How would you like to read?";
 
-type Phase = "ask" | "hint" | "installed" | "setup";
+type Phase = "ask" | "hint" | "setup";
 
 function htmlLang(id: LangId) {
   return id === "aii" ? "syr" : id;
@@ -64,13 +64,12 @@ function Choice({
 function phaseTitle(phase: Phase, guide: InstallGuide) {
   if (phase === "ask") return INSTALL_ASK;
   if (phase === "hint") return guide.title;
-  if (phase === "installed") return "INjeel is already installed";
   return READING_ASK;
 }
 
-function phaseCopy(phase: Phase) {
+function phaseCopy(phase: Phase, guide: InstallGuide) {
   if (phase === "ask") return "The same reader, on your home screen. Nothing more is collected.";
-  if (phase === "installed") return "This device is already opening INjeel as an app.";
+  if (phase === "hint") return guide.line;
   if (phase === "setup") return COPY;
   return "";
 }
@@ -123,12 +122,12 @@ export function FirstRunIntro() {
 
   if (!open) return null;
 
-  const phase: Phase = readingAgain
-    ? "setup"
-    : (phaseOverride ?? (isRunningStandalone() ? "installed" : "ask"));
+  // Already installed: skip the install question. A saved reading reopens on setup.
+  const phase: Phase =
+    readingAgain || isRunningStandalone() ? "setup" : (phaseOverride ?? "ask");
   const guide = currentInstallGuide();
   const title = phaseTitle(phase, guide);
-  const copy = phaseCopy(phase);
+  const copy = phaseCopy(phase, guide);
 
   function start() {
     patch({ face, lang, intro: 1 });
@@ -152,7 +151,7 @@ export function FirstRunIntro() {
   async function onYes() {
     if (busy) return;
     if (isRunningStandalone()) {
-      setPhaseOverride("installed");
+      setPhaseOverride("setup");
       return;
     }
     setBusy(true);
@@ -178,7 +177,7 @@ export function FirstRunIntro() {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="first-run-top shrink-0 px-4 pt-5">
-          {readingAgain ? null : (
+          {readingAgain || phase === "hint" ? null : (
             <p className="first-run-kicker text-xs tracking-widest text-gold">
               {phase === "setup" ? "STEP 2 OF 2" : "STEP 1 OF 2"}
             </p>
@@ -207,21 +206,6 @@ export function FirstRunIntro() {
             </fieldset>
           ) : null}
         </div>
-
-        {phase === "hint" ? (
-          <div className="first-run-langs-wrap min-h-0 px-4 pb-2">
-            <ol className="first-run-steps" aria-label={guide.title}>
-              {guide.steps.map((step, index) => (
-                <li key={step}>
-                  <span className="first-run-num" aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <span className="min-w-0 break-words">{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ) : null}
 
         {phase === "setup" ? (
           <div className="first-run-langs-wrap min-h-0 px-4 pb-2">
@@ -267,7 +251,7 @@ export function FirstRunIntro() {
             </div>
           ) : null}
 
-          {phase === "hint" || phase === "installed" ? (
+          {phase === "hint" ? (
             <button
               type="button"
               className="min-h-11 w-full bg-garnet px-3 text-paper"
@@ -275,16 +259,6 @@ export function FirstRunIntro() {
               onClick={() => setPhaseOverride("setup")}
             >
               Continue to setup
-            </button>
-          ) : null}
-
-          {phase === "hint" ? (
-            <button
-              type="button"
-              className="min-h-11 w-full border border-line bg-paper px-3 text-ink"
-              onClick={() => setPhaseOverride("ask")}
-            >
-              Back
             </button>
           ) : null}
 

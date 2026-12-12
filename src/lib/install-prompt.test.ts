@@ -20,19 +20,25 @@ test("an iPhone, and an iPad pretending to be a Mac, get the home-screen steps",
   assert.equal(installSurface(IPHONE), "ios");
   assert.equal(installSurface(SAFARI, "MacIntel", 5), "ios");
   const guide = installGuide("ios");
-  assert.equal(guide.title, "Add INjeel from Safari");
-  assert.deepEqual(guide.steps, ["Tap Share", "Tap Add to Home Screen", "Tap Add"]);
+  assert.equal(guide.title, "Add it from Safari");
+  assert.equal(guide.line, "Tap Share, then Add to Home Screen.");
+  assert.doesNotMatch(guide.title, /Would you like/i);
 });
 
-test("Android, desktop Safari, and other browsers each get a short hint", () => {
+test("Android, desktop Safari, and other browsers each get one line, not a second question", () => {
   assert.equal(installSurface(ANDROID), "android");
-  assert.match(installGuide("android").steps.join(" "), /Install app/);
-  assert.match(installGuide("android").steps.join(" "), /Add to Home screen/);
+  assert.match(installGuide("android").line, /Install app/);
+  assert.match(installGuide("android").line, /Add to Home screen/);
   assert.equal(installSurface(SAFARI, "MacIntel", 0), "safari");
-  assert.match(installGuide("safari").steps.join(" "), /Add to Dock/);
+  assert.match(installGuide("safari").line, /Add to Dock/);
   assert.equal(installSurface(CHROME), "menu");
-  assert.match(installGuide("menu").steps.join(" "), /Install app/);
-  assert.match(installGuide("menu").steps.join(" "), /Add to Home Screen/);
+  assert.match(installGuide("menu").line, /Install app/);
+  assert.match(installGuide("menu").line, /Add to Home Screen/);
+  for (const surface of ["ios", "android", "safari", "menu"] as const) {
+    const guide = installGuide(surface);
+    assert.equal(guide.line.includes("\n"), false, surface);
+    assert.doesNotMatch(guide.title, /Would you like/i);
+  }
 });
 
 test("with no browser prompt, install reports unavailable and stores nothing", async () => {

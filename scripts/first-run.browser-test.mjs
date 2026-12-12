@@ -300,15 +300,15 @@ test("the buttons stay on screen and the card is centred", { timeout: 180000 }, 
         `${label} install title is off screen (${installTitle.top}, ${installTitle.bottom})`,
       );
 
-      await install.getByRole("button", { name: "Yes", exact: true }).click();
-      const hint = page.getByRole("dialog");
-      await hint.getByRole("button", { name: "Continue to setup" }).waitFor();
-      await assertHit(hint, "Continue to setup", label, viewport);
-      await assertHit(hint, "Back", label, viewport);
-      await hint.getByRole("button", { name: "Back", exact: true }).click();
       await install.getByRole("button", { name: "No", exact: true }).click();
       const card = dialog(page, READING);
       await card.waitFor();
+      assert.equal(
+        await page.locator("[data-first-run-step]").getAttribute("data-first-run-step"),
+        "setup",
+        `${label} No did not open setup`,
+      );
+      assert.equal(await page.getByText("Add to Home Screen").count(), 0, `${label} No showed the hint`);
 
       for (const name of ["Start reading", "Quick start (English)", "Back"]) {
         await assertHit(card, name, label, viewport);
@@ -558,10 +558,11 @@ test(
       await dialog(iosPage, INSTALL).waitFor();
       const before = await iosPage.evaluate(() => Object.keys(localStorage).sort());
       await iosPage.getByRole("button", { name: "Yes", exact: true }).click();
-      await iosPage.getByRole("heading", { name: "Add INjeel from Safari" }).waitFor();
-      await iosPage.getByText("Tap Share").waitFor();
-      await iosPage.getByText("Tap Add to Home Screen").waitFor();
-      await iosPage.getByText("Tap Add", { exact: true }).waitFor();
+      await iosPage.getByRole("heading", { name: "Add it from Safari" }).waitFor();
+      await iosPage.getByText("Tap Share, then Add to Home Screen.").waitFor();
+      assert.equal(await iosPage.getByRole("dialog", { name: INSTALL }).count(), 0);
+      assert.equal(await iosPage.getByRole("button", { name: "Yes", exact: true }).count(), 0);
+      assert.equal(await iosPage.getByRole("button", { name: "No", exact: true }).count(), 0);
       await iosPage.getByRole("button", { name: "Continue to setup" }).click();
       await dialog(iosPage, READING).waitFor();
       const mid = await iosPage.evaluate(() => Object.keys(localStorage).sort());
@@ -569,6 +570,39 @@ test(
       await iosPage.getByRole("button", { name: "Back", exact: true }).click();
       await dialog(iosPage, INSTALL).waitFor();
       await ios.close();
+
+      const early = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await early.addInitScript(() => {
+        const original = EventTarget.prototype.addEventListener;
+        EventTarget.prototype.addEventListener = function (type, listener, options) {
+          const result = original.call(this, type, listener, options);
+          if (type === "beforeinstallprompt" && !window.__injeelEarlyFired) {
+            window.__injeelEarlyFired = true;
+            const event = new Event("beforeinstallprompt", { cancelable: true });
+            event.prompt = () => {
+              window.__injeelPrompted = (window.__injeelPrompted || 0) + 1;
+              return Promise.resolve();
+            };
+            event.userChoice = Promise.resolve({ outcome: "accepted", platform: "web" });
+            this.dispatchEvent(event);
+          }
+          return result;
+        };
+      });
+      const earlyPage = await early.newPage();
+      earlyPage.setDefaultTimeout(15000);
+      await earlyPage.goto(`${server.url}/`, { waitUntil: "load" });
+      await dialog(earlyPage, INSTALL).waitFor();
+      const caughtEarly = await earlyPage.evaluate(
+        () => window.__injeelInstallBound === 1 && window.__injeelEarlyFired === true && !!window.__injeelInstallPrompt,
+      );
+      assert.equal(caughtEarly, true, "the shell missed beforeinstallprompt before hydration");
+      await earlyPage.getByRole("button", { name: "Yes", exact: true }).click();
+      await dialog(earlyPage, READING).waitFor();
+      assert.equal(await earlyPage.evaluate(() => window.__injeelPrompted || 0), 1);
+      assert.equal(await earlyPage.getByRole("button", { name: "Continue to setup" }).count(), 0);
+      assert.equal(await earlyPage.getByText("Tap Share, then Add to Home Screen.").count(), 0);
+      await early.close();
 
       const prompted = await browser.newContext({ viewport: { width: 390, height: 844 } });
       const promptPage = await prompted.newPage();
@@ -581,13 +615,14 @@ test(
           window.__injeelPrompted = (window.__injeelPrompted || 0) + 1;
           return Promise.resolve();
         };
-        event.userChoice = Promise.resolve({ outcome: "accepted", platform: "web" });
+        event.userChoice = Promise.resolve({ outcome: "dismissed", platform: "web" });
         window.dispatchEvent(event);
       });
       await promptPage.getByRole("button", { name: "Yes", exact: true }).click();
       await dialog(promptPage, READING).waitFor();
       assert.equal(await promptPage.evaluate(() => window.__injeelPrompted || 0), 1);
       assert.equal(await promptPage.getByText("Add to Home Screen").count(), 0);
+      assert.equal(await promptPage.getByRole("button", { name: "Continue to setup" }).count(), 0);
       await prompted.close();
 
       const blocked = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -603,9 +638,9 @@ test(
       });
       await blockedPage.getByRole("button", { name: "Yes", exact: true }).click();
       await blockedPage
-        .getByRole("heading", { name: "Install INjeel from the browser menu" })
+        .getByRole("heading", { name: "Install it from the browser menu" })
         .waitFor();
-      await blockedPage.getByText("Choose Install app").waitFor();
+      await blockedPage.getByText("Choose Install app, or Add to Home Screen.").waitFor();
       await blockedPage.getByRole("button", { name: "Continue to setup" }).click();
       await dialog(blockedPage, READING).waitFor();
       await blocked.close();
@@ -634,10 +669,9 @@ test(
       const installed = await standalone.newPage();
       installed.setDefaultTimeout(15000);
       await installed.goto(`${server.url}/`, { waitUntil: "load" });
-      await installed.getByRole("heading", { name: "INjeel is already installed" }).waitFor();
-      assert.equal(await installed.getByRole("button", { name: "Yes", exact: true }).count(), 0);
-      await installed.getByRole("button", { name: "Continue to setup" }).click();
       await dialog(installed, READING).waitFor();
+      assert.equal(await installed.getByRole("button", { name: "Yes", exact: true }).count(), 0);
+      assert.equal(await installed.getByText("Would you like to install").count(), 0);
       await standalone.close();
     } finally {
       await browser.close().catch(() => {});

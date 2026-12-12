@@ -6,26 +6,28 @@
 export type InstallSurface = "ios" | "android" | "safari" | "menu";
 
 export type InstallGuide = {
+  /** A direction, not a second question. */
   title: string;
-  steps: readonly string[];
+  /** One line. Browsers that cannot prompt still need the taps named. */
+  line: string;
 };
 
 const GUIDES: Record<InstallSurface, InstallGuide> = {
   ios: {
-    title: "Add INjeel from Safari",
-    steps: ["Tap Share", "Tap Add to Home Screen", "Tap Add"],
+    title: "Add it from Safari",
+    line: "Tap Share, then Add to Home Screen.",
   },
   android: {
-    title: "Add INjeel from the browser menu",
-    steps: ["Open the menu", "Tap Install app", "Or Add to Home screen"],
+    title: "Add it from the browser menu",
+    line: "Tap Install app, or Add to Home screen.",
   },
   safari: {
-    title: "Add INjeel from Safari",
-    steps: ["Open the Share menu", "Choose Add to Dock"],
+    title: "Add it from Safari",
+    line: "Open Share, then Add to Dock.",
   },
   menu: {
-    title: "Install INjeel from the browser menu",
-    steps: ["Open the browser menu", "Choose Install app", "Or Add to Home Screen"],
+    title: "Install it from the browser menu",
+    line: "Choose Install app, or Add to Home Screen.",
   },
 };
 
@@ -53,6 +55,10 @@ export function currentInstallGuide(): InstallGuide {
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
   userChoice?: Promise<{ outcome?: string }>;
+};
+
+type InstallWindow = Window & {
+  __injeelInstallPrompt?: InstallPromptEvent | null;
 };
 
 let deferred: InstallPromptEvent | null = null;
@@ -116,15 +122,24 @@ export async function runInstallPrompt(): Promise<"accepted" | "dismissed" | "un
   }
 }
 
+function hold(event: InstallPromptEvent) {
+  event.preventDefault();
+  deferred = event;
+  (window as InstallWindow).__injeelInstallPrompt = event;
+  emit();
+}
+
 if (typeof window !== "undefined") {
+  // The shell script may already have caught the event, before this module loaded.
+  const stashed = (window as InstallWindow).__injeelInstallPrompt;
+  if (stashed && isPromptEvent(stashed)) deferred = stashed;
   window.addEventListener("beforeinstallprompt", (event) => {
     if (!isPromptEvent(event)) return;
-    event.preventDefault();
-    deferred = event;
-    emit();
+    hold(event);
   });
   window.addEventListener("appinstalled", () => {
     deferred = null;
+    (window as InstallWindow).__injeelInstallPrompt = null;
     emit();
   });
 }
