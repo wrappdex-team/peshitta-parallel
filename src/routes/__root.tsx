@@ -38,6 +38,12 @@ export const Route = createRootRoute({
         <script
           dangerouslySetInnerHTML={{
             __html:
+              "window.__injeelInstallPrompt=window.__injeelInstallPrompt||null;if(!window.__injeelInstallBound){window.__injeelInstallBound=1;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__injeelInstallPrompt=e;});}",
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
               "try{var p=JSON.parse(localStorage.getItem('peshitta-parallel')||'{}');if(p.theme==='night')document.documentElement.dataset.theme='night';if(p.shroudOn===true)document.documentElement.dataset.shroud='on'}catch(e){}try{var h=JSON.parse(localStorage.getItem('injeel-help')||'{}');document.documentElement.dataset.help=h.mode==='off'?'off':'on'}catch(e){document.documentElement.dataset.help='on'}",
           }}
         />

@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
 import { Modal } from "@/components/modal";
 import { LANGS, languageFromPhone, type LangId } from "@/lib/languages";
+import {
+  currentInstallGuide,
+  isRunningStandalone,
+  runInstallPrompt,
+  type InstallGuide,
+} from "@/lib/install-prompt";
 import { subscribeReadingIntro, usePrefs, type Face } from "@/lib/use-prefs";
 
 const COPY =
   "INjeel sets the Syriac Aramaic of the Peshitta beside a reading in your language. Choose how you would like to read. You can change this any time under Reading.";
+
+const INSTALL_ASK = "Would you like to install INjeel as an app?";
+const READING_ASK = "How would you like to read?";
+
+type Phase = "ask" | "hint" | "setup";
 
 function htmlLang(id: LangId) {
   return id === "aii" ? "syr" : id;
@@ -50,18 +61,38 @@ function Choice({
   );
 }
 
+function phaseTitle(phase: Phase, guide: InstallGuide) {
+  if (phase === "ask") return INSTALL_ASK;
+  if (phase === "hint") return guide.title;
+  return READING_ASK;
+}
+
+function phaseCopy(phase: Phase, guide: InstallGuide) {
+  if (phase === "ask") return "The same reader, on your home screen. Nothing more is collected.";
+  if (phase === "hint") return guide.line;
+  if (phase === "setup") return COPY;
+  return "";
+}
+
 /** First visit, and again from Books or Reading. The card stays until the visitor answers. */
 export function FirstRunIntro() {
   const { prefs, patch, ready, introduced } = usePrefs();
   const [manual, setManual] = useState(false);
   const [face, setFace] = useState<Face>("tr");
   const [lang, setLang] = useState<LangId>("en");
+  const [phaseOverride, setPhaseOverride] = useState<Phase | null>(null);
+  const [busy, setBusy] = useState(false);
   const open = ready && (manual || !introduced);
+  const readingAgain = manual && introduced;
 
   useEffect(() => subscribeReadingIntro(() => setManual(true)), []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setPhaseOverride(null);
+      setBusy(false);
+      return;
+    }
     if (manual && introduced) {
       setFace(prefs.face === "both" ? "both" : "tr");
       setLang(prefs.lang);
@@ -71,6 +102,12 @@ export function FirstRunIntro() {
     const tags = navigator.languages?.length ? navigator.languages : [navigator.language];
     setLang(languageFromPhone(tags));
   }, [open, manual, introduced, prefs.face, prefs.lang]);
+
+  useEffect(() => {
+    if (!open) return;
+    const root = document.querySelector("[data-first-run-card]");
+    root?.querySelector<HTMLElement>("[data-modal-initial]")?.focus({ preventScroll: true });
+  }, [open, phaseOverride]);
 
   useEffect(() => {
     if (!open) return;
@@ -84,6 +121,13 @@ export function FirstRunIntro() {
   }, [open]);
 
   if (!open) return null;
+
+  // Already installed: skip the install question. A saved reading reopens on setup.
+  const phase: Phase =
+    readingAgain || isRunningStandalone() ? "setup" : (phaseOverride ?? "ask");
+  const guide = currentInstallGuide();
+  const title = phaseTitle(phase, guide);
+  const copy = phaseCopy(phase, guide);
 
   function start() {
     patch({ face, lang, intro: 1 });
@@ -104,75 +148,157 @@ export function FirstRunIntro() {
     quick();
   }
 
-  const reopened = manual && introduced;
+  async function onYes() {
+    if (busy) return;
+    if (isRunningStandalone()) {
+      setPhaseOverride("setup");
+      return;
+    }
+    setBusy(true);
+    try {
+      const outcome = await runInstallPrompt();
+      setPhaseOverride(outcome === "unavailable" ? "hint" : "setup");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <Modal
-      label="How would you like to read?"
+      label={title}
       announce
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-scrim p-2"
+      className="first-run-scrim fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-scrim"
       onClose={dismiss}
     >
       <div
         data-first-run-card
+        data-first-run-step={phase}
         className="first-run-card flex w-full min-w-0 max-w-[28rem] flex-col overflow-hidden border border-line bg-paper font-serif text-ink"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="first-run-top shrink-0 px-4 pt-4">
-          <h2 className="text-xl leading-tight">How would you like to read?</h2>
-          <p className="mt-2 text-base leading-snug">{COPY}</p>
-          <fieldset className="mt-3 min-w-0">
-            <legend className="text-xs tracking-widest text-gold">PAGE</legend>
-            <div className="mt-1" role="radiogroup" aria-label="Page">
-              <Choice
-                name="read-face"
-                checked={face === "both"}
-                onChange={() => setFace("both")}
-                label="Syriac side by side"
-                initial={face === "both"}
-              />
-              <Choice
-                name="read-face"
-                checked={face === "tr"}
-                onChange={() => setFace("tr")}
-                label="One language only"
-                initial={face === "tr"}
-              />
-            </div>
-          </fieldset>
-        </div>
-        <div className="first-run-langs-wrap min-h-0 px-4 pb-2">
-          <fieldset className="min-w-0">
-            <legend className="text-xs tracking-widest text-gold">LANGUAGE</legend>
-            <div className="first-run-langs mt-1" role="radiogroup" aria-label="Language">
-              {LANGS.map((item) => (
+        <div className="first-run-top shrink-0 px-4 pt-5">
+          {readingAgain || phase === "hint" ? null : (
+            <p className="first-run-kicker text-xs tracking-widest text-gold">
+              {phase === "setup" ? "STEP 2 OF 2" : "STEP 1 OF 2"}
+            </p>
+          )}
+          <h2 className="text-balance text-xl leading-tight">{title}</h2>
+          {copy ? <p className="first-run-lead mt-2 text-base leading-snug">{copy}</p> : null}
+          {phase === "setup" ? (
+            <fieldset className="mt-3 min-w-0">
+              <legend className="text-xs tracking-widest text-gold">PAGE</legend>
+              <div className="mt-1" role="radiogroup" aria-label="Page">
                 <Choice
-                  key={item.id}
-                  name="read-lang"
-                  checked={lang === item.id}
-                  onChange={() => setLang(item.id)}
-                  label={item.label}
-                  lang={htmlLang(item.id)}
-                  dir={item.dir}
+                  name="read-face"
+                  checked={face === "both"}
+                  onChange={() => setFace("both")}
+                  label="Syriac side by side"
+                  initial={face === "both"}
                 />
-              ))}
-            </div>
-          </fieldset>
+                <Choice
+                  name="read-face"
+                  checked={face === "tr"}
+                  onChange={() => setFace("tr")}
+                  label="One language only"
+                  initial={face === "tr"}
+                />
+              </div>
+            </fieldset>
+          ) : null}
         </div>
-        <div className="first-run-footer flex min-w-0 flex-col gap-2 border-t border-line bg-paper px-4 py-2">
-          <div className="flex min-w-0 items-stretch gap-2">
-            {reopened ? (
-              <button type="button" className="min-h-11 shrink-0 border border-line bg-paper px-3 text-ink" onClick={dismiss}>
-                Cancel
-              </button>
-            ) : null}
-            <button type="button" className="min-h-11 min-w-0 flex-1 whitespace-normal bg-garnet px-3 text-paper" onClick={start}>
-              Start reading
-            </button>
+
+        {phase === "setup" ? (
+          <div className="first-run-langs-wrap min-h-0 px-4 pb-2">
+            <fieldset className="min-w-0">
+              <legend className="text-xs tracking-widest text-gold">LANGUAGE</legend>
+              <div className="first-run-langs mt-1" role="radiogroup" aria-label="Language">
+                {LANGS.map((item) => (
+                  <Choice
+                    key={item.id}
+                    name="read-lang"
+                    checked={lang === item.id}
+                    onChange={() => setLang(item.id)}
+                    label={item.label}
+                    lang={htmlLang(item.id)}
+                    dir={item.dir}
+                  />
+                ))}
+              </div>
+            </fieldset>
           </div>
-          <button type="button" className="min-h-11 w-full whitespace-normal border border-line px-3 text-ink" onClick={quick}>
-            Quick start (English)
-          </button>
+        ) : null}
+
+        <div className="first-run-footer flex min-w-0 flex-col gap-2 border-t border-line bg-paper px-4 py-3">
+          {phase === "ask" ? (
+            <div className="flex min-w-0 items-stretch gap-2" role="group" aria-label={INSTALL_ASK}>
+              <button
+                type="button"
+                className="min-h-11 min-w-0 flex-1 bg-garnet px-3 text-paper disabled:opacity-40"
+                data-modal-initial
+                disabled={busy}
+                onClick={() => void onYes()}
+              >
+                Yes
+              </button>
+              <button
+                type="button"
+                className="min-h-11 min-w-0 flex-1 border border-line bg-paper px-3 text-ink disabled:opacity-40"
+                disabled={busy}
+                onClick={() => setPhaseOverride("setup")}
+              >
+                No
+              </button>
+            </div>
+          ) : null}
+
+          {phase === "hint" ? (
+            <button
+              type="button"
+              className="min-h-11 w-full bg-garnet px-3 text-paper"
+              data-modal-initial
+              onClick={() => setPhaseOverride("setup")}
+            >
+              Continue to setup
+            </button>
+          ) : null}
+
+          {phase === "setup" ? (
+            <>
+              <div className="flex min-w-0 items-stretch gap-2">
+                {readingAgain ? (
+                  <button
+                    type="button"
+                    className="min-h-11 min-w-11 shrink-0 border border-line bg-paper px-3 text-ink"
+                    onClick={dismiss}
+                  >
+                    Cancel
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="min-h-11 min-w-11 shrink-0 border border-line bg-paper px-3 text-ink"
+                    onClick={() => setPhaseOverride("ask")}
+                  >
+                    Back
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="min-h-11 min-w-0 flex-1 bg-garnet px-3 text-paper"
+                  onClick={start}
+                >
+                  Start reading
+                </button>
+              </div>
+              <button
+                type="button"
+                className="min-h-11 w-full border border-line bg-paper px-3 text-ink"
+                onClick={quick}
+              >
+                Quick start (English)
+              </button>
+            </>
+          ) : null}
         </div>
       </div>
     </Modal>

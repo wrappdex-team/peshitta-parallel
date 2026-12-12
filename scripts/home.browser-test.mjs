@@ -790,12 +790,13 @@ test("the home page keeps a manuscript interaction system", { timeout: 240000 },
     const visitor = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
     const first = await visitor.newPage();
     await first.goto(`${server.url}/`, { waitUntil: "load" });
-    const intro = first.getByRole("dialog", { name: "How would you like to read?" });
+    const intro = first.getByRole("dialog", { name: "Would you like to install INjeel as an app?" });
     await intro.waitFor();
-    const quick = intro.getByRole("button", { name: "Quick start (English)" });
-    const box = await quick.boundingBox();
     const view = first.viewportSize();
-    assert.ok(box && view && box.y >= -1 && box.y + box.height <= view.height + 1, "Quick start is off screen");
+    for (const name of ["Yes", "No"]) {
+      const box = await intro.getByRole("button", { name, exact: true }).boundingBox();
+      assert.ok(box && view && box.y >= -1 && box.y + box.height <= view.height + 1, `${name} is off screen`);
+    }
     const behind = await first.evaluate(() => {
       const tile = document.querySelector("[data-study] button, [data-study] a");
       if (tile instanceof HTMLElement) tile.focus();

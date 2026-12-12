@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { Bookmark, BookOpen, CloudOff, Feather, Library, Quote, Search } from "lucide-react";
-import { useEffect, useRef, useState, type PointerEvent, type MouseEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type PointerEvent, type MouseEvent } from "react";
+import { hasInstallPrompt, runInstallPrompt, subscribeInstallPrompt } from "@/lib/install-prompt";
 import { BOOKS, SECTIONS } from "@/data/edition";
 import { BookTitle, bookLabel } from "@/components/book-name";
 import { BookLinks } from "@/components/book-links";
@@ -353,8 +354,6 @@ function ShroudTheme({ ready, on, onToggle }: { ready: boolean; on: boolean; onT
   );
 }
 
-type InstallPrompt = Event & { prompt: () => Promise<void> };
-
 function bookCaption(id: string, counts: Parameters<typeof bookProgress>[0]) {
   const progress = bookProgress(counts, id);
   if (progress.times > 0 && progress.ahead === 0) {
@@ -369,30 +368,10 @@ function bookCaption(id: string, counts: Parameters<typeof bookProgress>[0]) {
 }
 
 function InstallButton() {
-  const prompt = useRef<InstallPrompt | null>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(display-mode: standalone)").matches) return;
-    function onPrompt(event: Event) {
-      event.preventDefault();
-      prompt.current = event as InstallPrompt;
-      setReady(true);
-    }
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
-  }, []);
-
-  if (!ready) return null;
+  const offered = useSyncExternalStore(subscribeInstallPrompt, hasInstallPrompt, () => false);
+  if (!offered) return null;
   return (
-    <button
-      type="button"
-      className="ink-link min-h-11 text-garnet"
-      onClick={() => {
-        void prompt.current?.prompt();
-        setReady(false);
-      }}
-    >
+    <button type="button" className="ink-link min-h-11 text-garnet" onClick={() => void runInstallPrompt()}>
       Install
     </button>
   );
