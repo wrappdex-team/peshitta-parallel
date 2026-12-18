@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { NAMES, filterNames, foldApostrophes, foldName, kindLabel, matchRank, nameKindCounts } from "./names.ts";
+import { NAMES, cardHeading, filterNames, foldApostrophes, foldName, kindLabel, matchRank, nameKindCounts } from "./names.ts";
 import { nameVerses, studyPeople, studySee, studySnapshot } from "./name-verses.ts";
 import { readFileSync } from "node:fs";
 
 test("kind counts add up to every card", () => {
   const counts = nameKindCounts();
-  assert.equal(counts.all, 505);
-  assert.equal(counts.person, 332);
-  assert.equal(counts.place, 151);
+  assert.equal(counts.all, 507);
+  assert.equal(counts.person, 327);
+  assert.equal(counts.place, 153);
   assert.equal(counts.people, 17);
   assert.equal(counts.person + counts.place + counts.people + counts.other, counts.all);
 });
@@ -67,28 +67,19 @@ test("places are the place rows", () => {
   assert.equal(filterNames("", "place", false).length, NAMES.filter((row) => row.kind === "place").length);
 });
 
-test("Mary ranks written names ahead of a say-prefix", () => {
+test("Mary ranks Maryam ahead of the Marya form on YHWH", () => {
   const hits = filterNames("Mary", "all", false);
   assert.equal(hits[0]?.id, "maryam");
   const yhwhAt = hits.findIndex((row) => row.id === "yhwh");
   assert.ok(yhwhAt > 0);
-  const query = foldName("Mary");
-  for (const row of hits) {
-    const fields = [row.en, row.known, ...(row.forms ?? []), ...(row.spellings ?? []), ...row.known.split(",")];
-    const written = fields.some((field) => {
-      const folded = foldName(field);
-      return folded === query || folded.startsWith(query) || folded.includes(query);
-    });
-    if (written) assert.ok(hits.indexOf(row) < yhwhAt, row.id);
-  }
   const maryamRank = matchRank(NAMES.find((row) => row.id === "maryam")!, "Mary");
   const yhwhRank = matchRank(NAMES.find((row) => row.id === "yhwh")!, "Mary");
   assert.equal(maryamRank, 0);
-  assert.ok(yhwhRank !== null && yhwhRank >= 3, `yhwh rank ${yhwhRank}`);
+  assert.equal(yhwhRank, 1);
 });
 
-test("Other is the five titles and letters", () => {
-  assert.equal(nameKindCounts().other, 5);
+test("Other is the titles and letters", () => {
+  assert.equal(nameKindCounts().other, 10);
   assert.equal(kindLabel("title"), "Title");
   assert.equal(kindLabel("letter"), "Letter");
   assert.equal(kindLabel("person"), "Person");
@@ -154,6 +145,38 @@ test("a shared-name fixture renders two people and a see link", () => {
   assert.match(page, /data-name-person/);
   assert.match(page, /data-name-see=\{item\.id\}/);
   assert.match(page, /hashScrollIntoView=\{false\}/);
-  assert.equal(studySnapshot(NAMES.find((item) => item.id === "yaakov")!).people, 0);
+  assert.equal(studySnapshot(NAMES.find((item) => item.id === "yaakov")!).people, 6);
   assert.deepEqual(studySee(NAMES.find((item) => item.id === "yaakov")!), []);
+});
+
+test("the heading is English · root when the spellings differ", () => {
+  assert.equal(cardHeading(NAMES.find((row) => row.id === "yaakov")!).text, "Jacob, James · Ya'akov");
+  assert.equal(cardHeading(NAMES.find((row) => row.id === "keefa")!).text, "Peter, Petros · Keefa");
+  assert.equal(cardHeading(NAMES.find((row) => row.id === "abaddon")!).text, "Abaddon");
+  assert.equal(cardHeading(NAMES.find((row) => row.id === "qasarya")!).text, "Caesarea Philippi · Qasarya");
+  assert.equal(cardHeading(NAMES.find((row) => row.id === "judea")!).text, "Judea · Yehud");
+});
+
+test("Marya finds the divine name ahead of Maryam", () => {
+  assert.equal(filterNames("Marya", "all", false)[0]?.id, "yhwh");
+});
+
+test("a shared name keeps one card and names the men", () => {
+  const yaakov = NAMES.find((row) => row.id === "yaakov");
+  const lazar = NAMES.find((row) => row.id === "lazar");
+  const agrippa = NAMES.find((row) => row.id === "agrippa-agrappos");
+  assert.equal(yaakov?.people?.length, 6);
+  assert.match(lazar?.note ?? "", /Two men/);
+  assert.equal(lazar?.people?.[0]?.refs[0], "luke 16:20");
+  assert.equal(lazar?.people?.[1]?.refs[0], "john 11:1");
+  assert.match(agrippa?.people?.[0]?.label ?? "", /killed Ya'akov/);
+  assert.match(agrippa?.people?.[1]?.label ?? "", /Bernice/);
+  assert.equal(NAMES.find((row) => row.id === "qesarya")?.forms?.includes("Qasarya"), false);
+  assert.equal(NAMES.find((row) => row.id === "qasarya")?.kind, "place");
+  assert.equal(NAMES.find((row) => row.id === "judea")?.kind, "place");
+  assert.equal(NAMES.find((row) => row.id === "yehuda")?.forms?.includes("Judea"), false);
+  for (const id of ["abba", "eil", "caesar", "qananya", "regshi"]) {
+    assert.equal(NAMES.find((row) => row.id === id)?.kind, "title", id);
+  }
+  assert.equal(filterNames("the tanner at yopa", "all", false)[0]?.id, "shimon");
 });

@@ -907,9 +907,16 @@ main li[id] {
 .name-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
+  align-items: baseline;
+  width: 100%;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+}
+.name-head h2 {
+  min-width: 0;
+}
+.name-kind {
+  margin: 0;
 }
 .name-syriac {
   margin-left: auto;

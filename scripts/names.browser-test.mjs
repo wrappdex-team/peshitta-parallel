@@ -11,6 +11,24 @@ import { startBuiltServer } from "./serve-built.mjs";
 const NAMES_JS_GZIP_CAP = 442_710 + 4 * 1024;
 const registry = JSON.parse(readFileSync(new URL("../src/data/names.json", import.meta.url), "utf8"));
 const NAMES = registry.names;
+const ALL_COUNT = NAMES.length;
+const PLACE_COUNT = NAMES.filter((row) => row.kind === "place").length;
+const OTHER_COUNT = NAMES.filter((row) => row.kind !== "person" && row.kind !== "place" && row.kind !== "people").length;
+
+function headingText(row) {
+  const root = row.root?.text || row.en;
+  const english = row.known;
+  const fold = (value) => value.normalize("NFC").replace(/[’ʼ]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+  return fold(root) === fold(english) ? english : `${english} · ${root}`;
+}
+
+function nameByEn(en) {
+  return NAMES.find((row) => row.en === en);
+}
+
+function nameById(id) {
+  return NAMES.find((row) => row.id === id);
+}
 const SIZES = [
   { width: 206, height: 457 },
   { width: 390, height: 844 },
@@ -182,7 +200,7 @@ test("names study guide: English line, Read, and finding", { timeout: 420000 }, 
         await page.setViewportSize(size);
         await page.waitForTimeout(50);
         assertEnglish(await englishMap(page));
-        assert.equal(await page.locator("main h2").count(), 505, `${theme} ${size.width}`);
+        assert.equal(await page.locator("main h2").count(), ALL_COUNT, `${theme} ${size.width}`);
         const links = await shortLinks(page);
         assert.ok(links.count > 400, `verse links ${links.count}`);
         assert.equal(links.short, 0, `${links.short} verse links under 24px at ${size.width} ${theme}`);
@@ -200,44 +218,48 @@ test("names study guide: English line, Read, and finding", { timeout: 420000 }, 
     const day = page.getByRole("button", { name: "Day theme" });
     if ((await day.count()) > 0) await day.click();
     await open(page,`${server.url}/names#corinth`, true);
-    await page.waitForFunction(() => (document.querySelector("#corinth h2")?.textContent ?? "").trim() === "Qorinthos");
-    assert.equal(await textOf(page, "#corinth h2"), "Qorinthos");
-    assert.equal(await textOf(page, "#corinth [data-name-english-line]"), "ENGLISH Corinth");
-    await page.waitForFunction(() => (document.querySelector("#keefa h2")?.textContent ?? "").trim() === "Keefa");
-    assert.equal(await textOf(page, "#keefa h2"), "Keefa");
-    assert.equal(await textOf(page, "#keefa [data-name-english-line]"), "ENGLISH Peter, Petros");
+    const corinthHeading = headingText(nameById("corinth"));
+    const keefaHeading = headingText(nameByEn("Keefa"));
+    await page.waitForFunction((name) => (document.querySelector("#corinth h2")?.textContent ?? "").trim() === name, corinthHeading);
+    assert.equal(await textOf(page, "#corinth h2"), corinthHeading);
+    assert.equal(await textOf(page, "#corinth [data-name-english-line]"), "Corinth");
+    await page.waitForFunction((name) => (document.querySelector("#keefa h2")?.textContent ?? "").trim() === name, keefaHeading);
+    assert.equal(await textOf(page, "#keefa h2"), keefaHeading);
+    assert.equal(await textOf(page, "#keefa [data-name-english-line]"), "Peter, Petros");
 
     await open(page,`${server.url}/names#keefa`);
     await assertPlaced(page, "keefa");
     await waitForNamesReady(page);
 
-    const places = page.getByRole("radio", { name: /^Places\s+151$/ });
+    const places = page.getByRole("radio", { name: new RegExp(`^Places\\s+${PLACE_COUNT}$`) });
     assert.equal(await places.count(), 1);
     const persons = Number((await page.getByRole("radio", { name: /^Persons\s+/ }).innerText()).replace(/\D/g, ""));
     const peoples = Number((await page.getByRole("radio", { name: /^Peoples\s+/ }).innerText()).replace(/\D/g, ""));
     const other = Number((await page.getByRole("radio", { name: /^Other\s+/ }).innerText()).replace(/\D/g, ""));
     const all = Number((await page.getByRole("radio", { name: /^All\s+/ }).innerText()).replace(/\D/g, ""));
-    assert.equal(persons + 151 + peoples + other, all);
-    assert.equal(all, 505);
-    const otherChip = page.getByRole("radio", { name: /^Other\s+5$/ });
+    assert.equal(persons + PLACE_COUNT + peoples + other, all);
+    assert.equal(all, ALL_COUNT);
+    assert.equal(other, OTHER_COUNT);
+    const otherChip = page.getByRole("radio", { name: new RegExp(`^Other\\s+${OTHER_COUNT}$`) });
     assert.equal(await otherChip.count(), 1);
     assert.match(await otherChip.getAttribute("title") || "", /Title/);
     await places.click();
-    await page.waitForFunction(() => document.querySelectorAll("main h2").length === 151);
+    await page.waitForFunction((count) => document.querySelectorAll("main h2").length === count, PLACE_COUNT);
 
     await page.getByRole("radio", { name: /^All\s+/ }).click();
-    await page.waitForFunction(() => document.querySelectorAll("main h2").length === 505);
+    await page.waitForFunction((count) => document.querySelectorAll("main h2").length === count, ALL_COUNT);
     assert.equal(await page.getByRole("button", { name: "V", exact: true }).isDisabled(), true);
     await open(page,`${server.url}/names`);
     await page.getByRole("button", { name: "Q", exact: true }).click();
     await assertPlaced(page, "qananya");
 
     const find = page.getByRole("textbox", { name: "FIND A NAME" });
+    const yshuaHeading = headingText(nameByEn("Y'shua"));
     await find.fill("yeshua");
-    await page.waitForFunction(() => (document.querySelector("main h2")?.textContent ?? "").trim() === "Y'shua");
-    assert.equal(((await page.locator("main h2").first().textContent()) ?? "").trim(), "Y'shua");
+    await page.waitForFunction((name) => (document.querySelector("main h2")?.textContent ?? "").trim() === name, yshuaHeading);
+    assert.equal(((await page.locator("main h2").first().textContent()) ?? "").trim(), yshuaHeading);
     await page.waitForFunction(() => new URL(location.href).searchParams.get("q") === "yeshua");
-    for (const [typed, root] of [
+    for (const [typed, en] of [
       ["yaakov", "Ya'akov"],
       ["Ya'akov", "Ya'akov"],
       ["yitzchak", "Yitz'chak"],
@@ -246,9 +268,10 @@ test("names study guide: English line, Read, and finding", { timeout: 420000 }, 
       ["rechavam", "Rechav'am"],
       ["Y'shua", "Y'shua"],
     ]) {
+      const expectHeading = headingText(nameByEn(en));
       await find.fill(typed);
-      await page.waitForFunction((name) => (document.querySelector("main h2")?.textContent ?? "").trim() === name, root);
-      assert.equal(((await page.locator("main h2").first().textContent()) ?? "").trim(), root, typed);
+      await page.waitForFunction((name) => (document.querySelector("main h2")?.textContent ?? "").trim() === name, expectHeading);
+      assert.equal(((await page.locator("main h2").first().textContent()) ?? "").trim(), expectHeading, typed);
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -281,27 +304,29 @@ test("names study guide: English line, Read, and finding", { timeout: 420000 }, 
 
     await waitForNamesReady(page);
     await find.fill("Corinth");
-    await page.waitForFunction(() => (document.querySelector("main h2")?.textContent ?? "").trim() === "Qorinthos");
+    await page.waitForFunction((name) => (document.querySelector("main h2")?.textContent ?? "").trim() === name, corinthHeading);
     assert.equal(await page.locator("main h2").count(), 1);
     assert.equal(await page.getByRole("checkbox", { name: "Search descriptions too" }).isChecked(), false);
 
     await find.fill("Peter");
-    await page.waitForFunction(() => (document.querySelector("main h2")?.textContent ?? "").trim() === "Keefa");
+    await page.waitForFunction((name) => (document.querySelector("main h2")?.textContent ?? "").trim() === name, keefaHeading);
     assert.equal(await page.locator("#keefa").count(), 1);
 
+    const maryamHeading = headingText(nameByEn("Maryam"));
+    const yhwhHeading = headingText(NAMES.find((row) => row.id === "yhwh"));
     await find.fill("Mary");
-    await page.waitForFunction(() => (document.querySelector("main h2")?.textContent ?? "").trim() === "Maryam");
+    await page.waitForFunction((name) => (document.querySelector("main h2")?.textContent ?? "").trim() === name, maryamHeading);
     const maryOrder = await page.locator("main h2").allTextContents();
-    const yhwhAt = maryOrder.findIndex((text) => text.trim() === "YHWH");
-    assert.equal(maryOrder[0].trim(), "Maryam");
+    const yhwhAt = maryOrder.findIndex((text) => text.trim() === yhwhHeading);
+    assert.equal(maryOrder[0].trim(), maryamHeading);
     if (yhwhAt >= 0) assert.ok(yhwhAt > 0, `YHWH at ${yhwhAt}`);
 
     const keefa = NAMES.find((row) => row.id === "keefa");
     await open(page,`${server.url}/names#keefa`);
     await assertPlaced(page, "keefa");
     assert.equal(await textOf(page, "#keefa [data-name-kind]"), "Person");
-    assert.equal(await page.locator("#keefa [data-name-verse]").count(), 6);
-    assert.equal(await textOf(page, "#keefa [data-name-more]"), `+ ${keefa.count - 6} more`);
+    assert.equal(await page.locator("#keefa [data-name-verse]").count(), 1);
+    assert.equal(await textOf(page, "#keefa [data-name-more]"), `+ ${keefa.count - 1} more`);
     const more = page.locator("#keefa [data-name-more]");
     assert.equal(await more.getAttribute("aria-expanded"), "false");
     await waitForNamesReady(page);
@@ -347,7 +372,8 @@ test("names study guide: English line, Read, and finding", { timeout: 420000 }, 
     await page.locator("#keefa").waitFor();
     assert.equal(await page.getByRole("textbox", { name: "FIND A NAME" }).inputValue(), "keefa");
     assert.equal(await page.getByRole("radio", { name: /^Persons\s+/ }).getAttribute("aria-checked"), "true");
-    assert.equal(await page.locator("main h2").count(), 1);
+    assert.equal(await page.locator("#keefa").count(), 1);
+    assert.equal(await page.locator("#shimon").count(), 1);
 
     await open(page,`${server.url}/names#keefa`);
     await waitForNamesReady(page);
@@ -390,7 +416,7 @@ test("names study guide: English line, Read, and finding", { timeout: 420000 }, 
     await page.waitForFunction(() => typeof window.__setReadingLive === "function");
     await page.evaluate(() => window.__setReadingLive(true));
     await page.waitForFunction(() => document.querySelectorAll("[data-name-read]:not(:disabled)").length === 0);
-    assert.equal(await page.locator("[data-name-read]").count(), 505);
+    assert.equal(await page.locator("[data-name-read]").count(), ALL_COUNT);
     await page.evaluate(() => window.__setReadingLive(false));
 
     await open(page, `${server.url}/names`);
@@ -433,6 +459,9 @@ test("names study guide: English line, Read, and finding", { timeout: 420000 }, 
         assert.ok(broken.scroll <= 1, `horizontal scroll ${broken.scroll} at ${width} ${theme}`);
         assert.ok(broken.readH + 0.5 >= 44 && broken.readW + 0.5 >= 44, `Read ${broken.readW}x${broken.readH} at ${width}`);
       }
+      const source = page.locator("#aleksandros [data-name-source]");
+      if ((await source.getAttribute("aria-expanded")) !== "true") await source.click();
+      await page.locator("#aleksandros [data-source-say]").waitFor();
       const say = await page.evaluate(() => {
         const card = document.querySelector("#aleksandros");
         if (card) card.style.contentVisibility = "visible";

@@ -3,10 +3,10 @@ import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/re
 import { nameUtterances, readLabel } from "@/lib/name-speech";
 import {
   NAME_KIND_FILTERS,
+  cardHeading,
   filterNames,
   kindLabel,
   nameKindCounts,
-  rootDisplay,
   rootLanguage,
   type NameEntry,
   type NameKindFilter,
@@ -372,20 +372,22 @@ function LanguageNote({ row, lang }: { row: NameEntry; lang: { text: string; pen
   const [open, setOpen] = useState(false);
   const [text, setText] = useState<string | null>(null);
   const sourced = SOURCE_IDS.has(row.id);
+  const extra = row.sources ?? [];
   async function toggle() {
     if (open) {
       setOpen(false);
       return;
     }
-    const pack = await loadNameSources();
-    const stored = pack[row.id];
-    if (typeof stored !== "string" || !stored) return;
-    setText(stored);
+    if (sourced) {
+      const pack = await loadNameSources();
+      const stored = pack[row.id];
+      if (typeof stored === "string" && stored) setText(stored);
+    }
     setOpen(true);
   }
   return (
     <>
-      {sourced ? (
+      {sourced || extra.length > 0 ? (
         <button
           type="button"
           data-name-source=""
@@ -407,6 +409,20 @@ function LanguageNote({ row, lang }: { row: NameEntry; lang: { text: string; pen
           {sourceText(text)}
         </p>
       ) : null}
+      {open && extra.length > 0 ? (
+        <div className="name-body-sources basis-full">
+          {extra.map((source) => (
+            <p key={`${source.script}-${source.text}`} className="mt-2 text-sm leading-relaxed">
+              <span className="text-gold">{source.script}</span>{" "}
+              <span className={`font-semibold ${source.script === "Greek" ? "font-greek" : source.script === "Hebrew" || source.script === "Aramaic" ? "font-hebrew text-lg" : ""}`}>
+                {source.text}
+              </span>
+              {source.say ? <span className="text-muted" data-source-say="">{` · ${source.say}`}</span> : null}
+              {source.note ? <> {noteWithSyriac(source.note)}</> : null}
+            </p>
+          ))}
+        </div>
+      ) : null}
     </>
   );
 }
@@ -427,7 +443,8 @@ const NameCard = memo(function NameCard({
   onNotice: (text: string) => void;
 }) {
   const spoken = nameUtterances(row);
-  const root = rootDisplay(row);
+  const heading = cardHeading(row);
+  const root = heading.root;
   const lang = rootLanguage(row);
   const ipa = row.pron?.root?.ipa && row.pron.root.source ? row.pron.root.ipa : "";
   const [part, setPart] = useState<"" | "root" | "en">("");
@@ -499,12 +516,24 @@ const NameCard = memo(function NameCard({
   const spellings = row.spellings?.filter((spelling) => spelling !== row.sy) ?? [];
   return (
     <li id={row.id} className={`name-card flex flex-wrap items-baseline gap-x-3 border-b border-line py-4 ${active ? "-mx-3 bg-gold-soft px-3" : ""}`}>
-      <h2 tabIndex={-1} className="font-serif text-2xl font-semibold leading-tight outline-none">{root}</h2>
-      <LanguageNote row={row} lang={lang} />
-      <p className="name-syriac text-end font-syriac text-syriac" lang="syr" dir="rtl">{row.sy}</p>
-      <p className="name-spoken basis-full text-sm" data-name-english-line aria-current={part === "en" ? "true" : undefined}>
-        ENGLISH <span data-name-english>{row.known}</span>
-      </p>
+      <div className="name-head">
+        <h2 tabIndex={-1} className="font-serif text-2xl font-semibold leading-tight outline-none">
+          <span className="name-spoken" data-name-english-line="" data-name-english="" aria-current={part === "en" ? "true" : undefined}>
+            {heading.english}
+          </span>
+          {heading.same ? null : (
+            <>
+              <span aria-hidden="true"> · </span>
+              <span data-name-root="">{heading.root}</span>
+            </>
+          )}
+        </h2>
+        <p className="name-kind text-xs tracking-widest text-gold" data-name-kind="">
+          {kindLabel(row.kind)}
+        </p>
+        <p className="name-syriac text-end font-syriac text-syriac" lang="syr" dir="rtl">{row.sy}</p>
+        <LanguageNote row={row} lang={lang} />
+      </div>
       {spellings.length > 0 ? (
         <p className="name-spellings basis-full font-syriac text-syriac" lang="syr" dir="rtl">
           {spellings.map((spelling) => (
@@ -579,16 +608,6 @@ const NameCard = memo(function NameCard({
           ))}
         </p>
       ) : null}
-      {row.sources?.map((source) => (
-        <p key={`${source.script}-${source.text}`} className="mt-2 basis-full text-sm leading-relaxed">
-          <span className="text-gold">{source.script}</span>{" "}
-          <span className={`font-semibold ${source.script === "Greek" ? "font-greek" : source.script === "Hebrew" || source.script === "Aramaic" ? "font-hebrew text-lg" : ""}`}>
-            {source.text}
-          </span>
-          {source.say ? <span className="text-muted" data-source-say="">{` · ${source.say}`}</span> : null}
-          {source.note ? <> {noteWithSyriac(source.note)}</> : null}
-        </p>
-      ))}
       <VerseList row={row} pack={pack} />
     </li>
   );
@@ -607,12 +626,11 @@ function VerseList({ row, pack }: { row: NameEntry; pack: string }) {
     }
     return seen;
   }, [open, verses]);
-  const shown = (open ? verses : verses.slice(0, 6)).filter((verse) => !book || verse.book === book);
+  const shown = (open ? verses : verses.slice(0, 1)).filter((verse) => !book || verse.book === book);
   return (
     <>
       <p className="name-verses mt-2 basis-full text-sm">
-        <span data-name-kind>{kindLabel(row.kind)}</span>
-        {` · ${verses.length} ${verses.length === 1 ? "verse" : "verses"}`}
+        {`${verses.length} ${verses.length === 1 ? "verse" : "verses"}`}
         {shown.map((verse) => (
           <Link
             key={`${verse.book}-${verse.chapter}-${verse.verse}`}
@@ -639,7 +657,7 @@ function VerseList({ row, pack }: { row: NameEntry; pack: string }) {
           ))}
         </span>
       ) : null}
-      {verses.length > 6 ? (
+      {verses.length > 1 ? (
         <button
           type="button"
           data-name-more=""
@@ -650,7 +668,7 @@ function VerseList({ row, pack }: { row: NameEntry; pack: string }) {
             setBook("");
           }}
         >
-          {open ? "Show fewer" : `+ ${verses.length - 6} more`}
+          {open ? "Show fewer" : `+ ${verses.length - 1} more`}
         </button>
       ) : null}
     </>

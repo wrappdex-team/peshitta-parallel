@@ -40,10 +40,10 @@
           "respell": "ab-ba"
         }
       },
-      "kind": "person",
+      "kind": "title",
       "count": 3,
       "ref": "mark 14:36",
-      "note": "The cry Abba, Father, in Mark 14:36, Romans 8:15, and Galatians 4:6. The same letters are the ordinary word for father. This is not Bar-Abba. Where the book writes Bar Abba or Bar-Abba, that is the other man.",
+      "note": "The cry Abba, Father. The same letters are the word for father, and they are not the man Bar-Abba.",
       "sources": [
         {
           "script": "Aramaic",
@@ -349,11 +349,25 @@
       "kind": "person",
       "count": 14,
       "ref": "acts 12:1",
-      "note": "The king who came down to Qesarya with Bernice to greet Festus (Acts 25:13) and let Paulos speak in his own defense (Acts 26:1). He told Paulos, \"In a little you persuade me to become a Christian\" (Acts 26:28). He told Festus that the man could have been released if he had not called on Caesar (Acts 26:32).",
+      "note": "Two kings. Acts 12 also calls the first one Herodes.",
       "id": "agrippa-agrappos",
       "spellings": [
         "ܐܓܪܦܘܣ",
         "ܐܓܪܦܐ"
+      ],
+      "people": [
+        {
+          "label": "Herodes surnamed Agrippa, who killed Ya'akov",
+          "refs": [
+            "acts 12:1"
+          ]
+        },
+        {
+          "label": "The king who heard Paulos with Bernice",
+          "refs": [
+            "acts 25:13"
+          ]
+        }
       ]
     },
     {
@@ -435,7 +449,7 @@
       "kind": "person",
       "count": 5,
       "ref": "mark 15:21",
-      "note": "The Peshitta writes this person ܐܠܟܣܢܕܪܘܣ. This book prints Aleksandros. The familiar English is Alexander. Read from the Syriac letters: aleksandros. The Peshitta also spells this name ܐܠܟܣܢܕܪܣ.",
+      "note": "Four men. This book does not say they are one.",
       "id": "aleksandros",
       "spellings": [
         "ܐܠܟܣܢܕܪܘܣ",
@@ -455,6 +469,32 @@
         "acts 19:33",
         "1timothy 1:20",
         "2timothy 4:14"
+      ],
+      "people": [
+        {
+          "label": "Son of Shimon of Qurinya",
+          "refs": [
+            "mark 15:21"
+          ]
+        },
+        {
+          "label": "Of the high priest's family",
+          "refs": [
+            "acts 4:6"
+          ]
+        },
+        {
+          "label": "A Yehudaya man at Ephesos",
+          "refs": [
+            "acts 19:33"
+          ]
+        },
+        {
+          "label": "The coppersmith",
+          "refs": [
+            "2timothy 4:14"
+          ]
+        }
       ]
     },
     {
@@ -796,7 +836,7 @@
       "kind": "place",
       "count": 18,
       "ref": "acts 11:19",
-      "note": "The city where “the disciples were first called Christians” (Acts 11:26) and where the assembly sent out Shaul and Bar-Naba (Acts 13:1–3). The Peshitta writes it ܐܢܛܝܟܝܐ and also ܐܢܛܝܘܟܝ; this book prints Antiokia, Antiokiya, Antiyokya and Antioki. Acts 13:14, 14:19–21 and 2 Timothy 3:11 refer to Antiokia of Pisidia, a different city.",
+      "note": "Two cities share this name. One is in Syria, and one is in Pisidia.",
       "sources": [
         {
           "script": "Greek",
@@ -823,6 +863,20 @@
       "spellings": [
         "ܐܢܛܝܟܝܐ",
         "ܐܢܛܝܘܟܝ"
+      ],
+      "people": [
+        {
+          "label": "In Syria, where the disciples were first called Christians",
+          "refs": [
+            "acts 11:26"
+          ]
+        },
+        {
+          "label": "Of Pisidia",
+          "refs": [
+            "acts 13:14"
+          ]
+        }
       ]
     },
     {
@@ -1867,7 +1921,7 @@
       "kind": "person",
       "count": 2,
       "ref": "acts 1:23",
-      "note": "Two men, and the familiar English of both is Barsabbas. Yosip called Barshaba, who was also named Yustus, Acts 1:23, written ܒܪܫܒܐ. Yehuda called Bar-Shaba, sent to Antiokia with Shila, Acts 15:22, written ܒܪ ܫܒܐ. This is not Bar-Shuma the sorcerer.",
+      "note": "Two men. This book does not say they are one, and neither is Bar-Shuma.",
       "id": "barshaba",
       "spellings": [
         "ܒܪܫܒܐ",
@@ -1876,6 +1930,20 @@
       "refs": [
         "acts 1:23",
         "acts 15:22"
+      ],
+      "people": [
+        {
+          "label": "Yosip called Barshaba, also named Yustus",
+          "refs": [
+            "acts 1:23"
+          ]
+        },
+        {
+          "label": "Yehuda called Bar-Shaba, sent with Shila",
+          "refs": [
+            "acts 15:22"
+          ]
+        }
       ]
     },
     {
@@ -2053,8 +2121,22 @@
       "kind": "place",
       "count": 13,
       "ref": "matthew 21:17",
-      "note": "The Peshitta writes this place ܥܢܝܐ. This book prints Beth-Anya. The familiar English is Bethany. Read from the Syriac letters: anya.",
-      "id": "bethanya"
+      "note": "Two places share this name.",
+      "id": "bethanya",
+      "people": [
+        {
+          "label": "The village near Urishlim, beside the mount of olives",
+          "refs": [
+            "john 11:18"
+          ]
+        },
+        {
+          "label": "Across the Yordanan, where Yochanan was immersing",
+          "refs": [
+            "john 1:28"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܒܝܬ ܠܚܡ",
@@ -2262,10 +2344,10 @@
           "respell": "keh-sar"
         }
       },
-      "kind": "person",
+      "kind": "title",
       "count": 28,
       "ref": "matthew 22:17",
-      "note": "The title of the Roman ruler: Luke names Augustus Caesar (Luke 2:1) and Tiberius Caesar (Luke 3:1), and Acts 11:28 dates a famine to the days of Claudius Caesar. Y'shua said, \"Give then what is Caesar's to Caesar, and what is Elohim's to Elohim\" (Matthew 22:21). Before Festus, Paulos said, \"I call on Caesar\" (Acts 25:9–11).",
+      "note": "The title of the Roman ruler, used for Augustus, Tiberius, and Claudius.",
       "sources": [
         {
           "script": "Latin",
@@ -2330,7 +2412,7 @@
       "kind": "person",
       "count": 5,
       "ref": "matthew 10:3",
-      "note": "The Peshitta writes this person ܚܠܦܝ. This book prints Chalpai. The familiar English is Alphaeus. Read from the Syriac letters: Chalpai.",
+      "note": "Named as a father twice. This book does not say it is one man.",
       "id": "chalpai",
       "refs": [
         "matthew 10:3",
@@ -2338,6 +2420,20 @@
         "mark 3:18",
         "luke 6:15",
         "acts 1:13"
+      ],
+      "people": [
+        {
+          "label": "Father of Ya'akov, one of the twelve",
+          "refs": [
+            "matthew 10:3"
+          ]
+        },
+        {
+          "label": "Father of Levi",
+          "refs": [
+            "mark 2:14"
+          ]
+        }
       ]
     },
     {
@@ -2922,7 +3018,7 @@
       "kind": "person",
       "count": 3,
       "ref": "acts 19:24",
-      "note": "The Peshitta writes this person ܕܡܛܪܝܘܣ. This book prints Demetrius. The familiar English is Demetrius. Read from the Syriac letters: demetriyos. The Peshitta also spells this name ܕܡܝܛܪܝܘܣ.",
+      "note": "Two men. This book does not say they are one.",
       "id": "demetrios",
       "spellings": [
         "ܕܡܛܪܝܘܣ",
@@ -2940,6 +3036,20 @@
         "acts 19:24",
         "acts 19:38",
         "3john 1:12"
+      ],
+      "people": [
+        {
+          "label": "Silversmith at Ephesos",
+          "refs": [
+            "acts 19:24"
+          ]
+        },
+        {
+          "label": "Attested in the later letter",
+          "refs": [
+            "3john 1:12"
+          ]
+        }
       ]
     },
     {
@@ -3081,10 +3191,10 @@
       ],
       "known": "Eli",
       "say": "Eli",
-      "kind": "person",
+      "kind": "title",
       "count": 2,
       "ref": "matthew 27:46",
-      "note": "The cry of Y'shua. Matthew 27:46 prints Eli, Eli. Mark 15:34 prints Eil, Eil, lemana shabaqthani, and gives the sense: My Elohim, my Elohim. The letters are ܐܝܠ. This is not a man in the genealogy.",
+      "note": "The cry at the cross, My Elohim. It is not a man in the genealogy.",
       "id": "eil",
       "refs": [
         "matthew 27:46",
@@ -3113,11 +3223,25 @@
       "kind": "person",
       "count": 2,
       "ref": "matthew 1:15",
-      "note": "Matthew 1:15 prints Eleazar in the genealogy. Luke 3:29 prints Eliezer. This edition writes both ܐܠܝܥܙܪ. The familiar English uses both Eleazar and Eliezer. The book does not say they are one man.",
+      "note": "Two men in the genealogies. This book does not say they are one.",
       "id": "eleazar",
       "refs": [
         "matthew 1:15",
         "luke 3:29"
+      ],
+      "people": [
+        {
+          "label": "Eleazar in Matthew's line",
+          "refs": [
+            "matthew 1:15"
+          ]
+        },
+        {
+          "label": "Eliezer in Luke's line",
+          "refs": [
+            "luke 3:29"
+          ]
+        }
       ]
     },
     {
@@ -3454,12 +3578,32 @@
       "kind": "person",
       "count": 3,
       "ref": "acts 19:22",
-      "note": "Erastos was sent with Timotheos to Macedonia, Acts 19:22, and had stayed in Qorinthos, 2 Timothy 4:20. Romans 16:23 prints Aristus, the steward of the city, with the same Syriac ܐܪܣܛܘܣ. The familiar English is Erastus. The book does not say these are one man.",
+      "note": "This book does not say these are one man.",
       "id": "erastos",
       "refs": [
         "acts 19:22",
         "romans 16:23",
         "2timothy 4:20"
+      ],
+      "people": [
+        {
+          "label": "Sent with Timotheos to Macedonia",
+          "refs": [
+            "acts 19:22"
+          ]
+        },
+        {
+          "label": "Stayed in Qorinthos",
+          "refs": [
+            "2timothy 4:20"
+          ]
+        },
+        {
+          "label": "Aristus, steward of the city",
+          "refs": [
+            "romans 16:23"
+          ]
+        }
       ]
     },
     {
@@ -3932,7 +4076,7 @@
       "kind": "person",
       "count": 5,
       "ref": "acts 19:29",
-      "note": "More than one man. Gaius of Macedonia, seized at Ephesos, Acts 19:29. Gaius of Derbe, Acts 20:4. Gaius whom Paulos immersed at Corinth, 1 Corinthians 1:14. Gayos the host of Paulos and of the whole assembly, Romans 16:23. And Gaius the beloved, in the later letter 3 John. The familiar English is Gaius.",
+      "note": "Five men use this name. This book does not say they are one.",
       "id": "gaius",
       "refs": [
         "acts 19:29",
@@ -3940,6 +4084,38 @@
         "romans 16:23",
         "1corinthians 1:14",
         "3john 1:1"
+      ],
+      "people": [
+        {
+          "label": "Of Macedonia, seized at Ephesos",
+          "refs": [
+            "acts 19:29"
+          ]
+        },
+        {
+          "label": "Of Derbe",
+          "refs": [
+            "acts 20:4"
+          ]
+        },
+        {
+          "label": "Immersed by Paulos",
+          "refs": [
+            "1corinthians 1:14"
+          ]
+        },
+        {
+          "label": "Host of Paulos, printed Gayos",
+          "refs": [
+            "romans 16:23"
+          ]
+        },
+        {
+          "label": "The beloved, in the later letter",
+          "refs": [
+            "3john 1:1"
+          ]
+        }
       ]
     },
     {
@@ -4435,7 +4611,7 @@
       "kind": "person",
       "count": 43,
       "ref": "matthew 2:1",
-      "note": "This book uses one name for more than one ruler. Herodes the king of Yehuda at the birth of Y'shua. Herodes the tetrarch of Galila, brother of Philipos, who said he had cut off the head of Yochanan. And Herodes the king who was surnamed Agrippa, Acts 12. Acts 23:35 speaks of his praetorium. The familiar English is Herod.",
+      "note": "Three rulers: the king at the birth, the tetrarch of Galila, and the king surnamed Agrippa.",
       "sources": [
         {
           "script": "Greek",
@@ -4444,7 +4620,27 @@
           "note": "A Greek name. The men called Herodes in this book are not one person."
         }
       ],
-      "id": "herodes"
+      "id": "herodes",
+      "people": [
+        {
+          "label": "King of Yehuda at the birth of Y'shua",
+          "refs": [
+            "matthew 2:1"
+          ]
+        },
+        {
+          "label": "Tetrarch of Galila, brother of Philipos",
+          "refs": [
+            "luke 3:1"
+          ]
+        },
+        {
+          "label": "King surnamed Agrippa",
+          "refs": [
+            "acts 12:1"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܗܪܘܕܝܐ",
@@ -4453,7 +4649,7 @@
         "Herodia",
         "Herodias"
       ],
-      "known": "Herodiya",
+      "known": "Herodias",
       "say": "Herodiya",
       "root": {
         "text": "Herodias",
@@ -5118,7 +5314,7 @@
       "kind": "person",
       "count": 15,
       "ref": "luke 16:20",
-      "note": "The Peshitta writes this person ܠܥܙܪ. This book prints Lazar. The familiar English is Lazarus. Read from the Syriac letters: El'azar.",
+      "note": "Two men share this name.",
       "sources": [
         {
           "script": "Hebrew",
@@ -5127,7 +5323,21 @@
           "note": "The Hebrew name behind Lazar. The Greek short form is Λάζαρος."
         }
       ],
-      "id": "lazar"
+      "id": "lazar",
+      "people": [
+        {
+          "label": "The poor man at the rich man's gate",
+          "refs": [
+            "luke 16:20"
+          ]
+        },
+        {
+          "label": "Brother of Maryam and Martha, of Beth-Anya",
+          "refs": [
+            "john 11:1"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܠܓܝܘܢ",
@@ -5909,7 +6119,7 @@
       "kind": "person",
       "count": 48,
       "ref": "matthew 1:16",
-      "note": "Several women share ܡܪܝܡ. This book names Maryam the mother of Y'shua, Maryam of Beth-Anya the sister of Martha and Lazar, Maryam the mother of Ya'akov the little and of Yosa, Maryam the wife of Qliyopa, and Maryam the mother of Yochanan who is called Marqos. Maryam Magdalitha is a separate card. Romans 16:6 prints Maryam, but the Syriac of that verse is ܡܪܝܐ, not ܡܪܝܡ.",
+      "note": "Several women share this name. Maryam Magdalitha is a separate card. Romans 16:6 prints Maryam where the Syriac is Marya.",
       "sources": [
         {
           "script": "Hebrew",
@@ -5918,7 +6128,39 @@
           "note": "The Hebrew writing of Miriam. The Greek scriptures use Μαρία and Μαριάμ."
         }
       ],
-      "id": "maryam"
+      "id": "maryam",
+      "people": [
+        {
+          "label": "Mother of Y'shua",
+          "refs": [
+            "matthew 1:16"
+          ]
+        },
+        {
+          "label": "Of Beth-Anya, sister of Martha and Lazar",
+          "refs": [
+            "john 11:1"
+          ]
+        },
+        {
+          "label": "Mother of Ya'akov the little and of Yosa",
+          "refs": [
+            "mark 15:40"
+          ]
+        },
+        {
+          "label": "Wife of Qliyopa",
+          "refs": [
+            "john 19:25"
+          ]
+        },
+        {
+          "label": "Mother of Yochanan called Marqos",
+          "refs": [
+            "acts 12:12"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܡܬܝ",
@@ -7194,7 +7436,7 @@
       "kind": "person",
       "count": 35,
       "ref": "matthew 10:3",
-      "note": "Three men use this name. One of the twelve. One of the seven, who proclaimed in Shamrin, immersed the official on the road to Gaza, and came to Qesarya. And Philipos the brother of Herodes the tetrarch, the husband of Herodia. The book also spells the name ܦܝܠܝܦܐ. The city Philippi is a separate card: Acts 20:6 and Philippians 1:1 print Philipos for the city.",
+      "note": "Three men, and in a few verses the city Philippi.",
       "sources": [
         {
           "script": "Greek",
@@ -7207,6 +7449,32 @@
       "spellings": [
         "ܦܝܠܝܦܘܣ",
         "ܦܝܠܝܦܐ"
+      ],
+      "people": [
+        {
+          "label": "One of the twelve, from Beth-Tsayda",
+          "refs": [
+            "john 1:44"
+          ]
+        },
+        {
+          "label": "One of the seven, who proclaimed in Shamrin",
+          "refs": [
+            "acts 8:5"
+          ]
+        },
+        {
+          "label": "Brother of Herodes the tetrarch",
+          "refs": [
+            "luke 3:1"
+          ]
+        },
+        {
+          "label": "The city, when this book prints Philipos",
+          "refs": [
+            "acts 20:6"
+          ]
+        }
       ]
     },
     {
@@ -7589,10 +7857,10 @@
         "lang": "Aramaic",
         "source": "Strong’s G2581 Κανανίτης: “of Chaldee origin (compare H7067)” (Strong’s Greek Dictionary, 1890, public domain)."
       },
-      "kind": "person",
+      "kind": "title",
       "count": 2,
       "ref": "matthew 10:4",
-      "note": "The Peshitta writes this person ܩܢܢܝܐ. This book prints Qananya. The familiar English is Canaanite. Read from the Syriac letters: qnanaya. The same letters are also the ordinary word “the Canaanite.”",
+      "note": "The name of Shimon in the list of the twelve, the one called the Zealot.",
       "id": "qananya",
       "refs": [
         "matthew 10:4",
@@ -7779,7 +8047,6 @@
       "forms": [
         "Qesarya",
         "Qesariya",
-        "Qasarya",
         "Caesarea"
       ],
       "known": "Caesarea",
@@ -7795,9 +8062,9 @@
         }
       },
       "kind": "place",
-      "count": 17,
-      "ref": "matthew 16:13",
-      "note": "The Peshitta writes this place ܩܣܪܝܐ. This book prints Qesarya. The familiar English is Caesarea. Read from the Syriac letters: qesaryā.",
+      "count": 15,
+      "ref": "acts 8:40",
+      "note": "The coastal city in Yehuda, where Qorneliyos lived and where Paulos was kept.",
       "sources": [
         {
           "script": "Greek",
@@ -7916,11 +8183,25 @@
       "kind": "person",
       "count": 2,
       "ref": "luke 24:18",
-      "note": "The Peshitta writes this person ܩܠܝܘܦܐ. This book prints Qliyopa. The familiar English is Cleopas. Read from the Syriac letters: qelyōpā.",
+      "note": "Two occurrences. This book does not say they are one man.",
       "id": "qliyopa",
       "refs": [
         "luke 24:18",
         "john 19:25"
+      ],
+      "people": [
+        {
+          "label": "The disciple on the road to Emmaus",
+          "refs": [
+            "luke 24:18"
+          ]
+        },
+        {
+          "label": "Husband of Maryam at the cross",
+          "refs": [
+            "john 19:25"
+          ]
+        }
       ]
     },
     {
@@ -8263,10 +8544,10 @@
           "respell": "reg-shy"
         }
       },
-      "kind": "person",
+      "kind": "title",
       "count": 1,
       "ref": "mark 3:17",
-      "note": "The Peshitta writes this person ܪܓܫܝ. This book prints Regshi. Read from the Syriac letters: regšay. The same letters are also the ordinary word “of thunder.”",
+      "note": "The surname Y'shua gave Ya'akov and Yochanan: Bnai Regshi, Sons of Thunder.",
       "id": "regshi"
     },
     {
@@ -8935,7 +9216,7 @@
       "kind": "person",
       "count": 21,
       "ref": "acts 7:58",
-      "note": "The Peshitta writes this person ܫܐܘܠ. This book prints Shaul. The familiar English is Saul. Read from the Syriac letters: Shaul.",
+      "note": "Two men. The second is Paulos.",
       "sources": [
         {
           "script": "Hebrew",
@@ -8944,7 +9225,21 @@
           "note": "The Hebrew writing. The Greek form of this man’s Hebrew name is Σαῦλος. Paulos is the other name."
         }
       ],
-      "id": "shaul"
+      "id": "shaul",
+      "people": [
+        {
+          "label": "Son of Qish, king for forty years",
+          "refs": [
+            "acts 13:21"
+          ]
+        },
+        {
+          "label": "Of Tarsus, also called Paulos",
+          "refs": [
+            "acts 13:9"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܫܟܝܡ",
@@ -9126,7 +9421,7 @@
       "kind": "person",
       "count": 161,
       "ref": "matthew 4:18",
-      "note": "One spelling, and this book itself separates the men. Shimon who is called Keefa. Shimon the Zealot, called the Qananya in the lists of the twelve. Shimon the tanner at Yoppa. Shimon the Qurinya, who carried the cross. Shimon the leper at Beth-Anya. Shimon who is called Niger, at Antiokia. And the Shimon in Shamrin who believed Philipos and then asked to buy the gift. The book also spells this name ܣܝܡܘܢ.",
+      "note": "One spelling. This book itself separates these men.",
       "sources": [
         {
           "script": "Hebrew",
@@ -9139,6 +9434,68 @@
       "spellings": [
         "ܫܡܥܘܢ",
         "ܣܝܡܘܢ"
+      ],
+      "people": [
+        {
+          "label": "Called Keefa",
+          "refs": [
+            "matthew 4:18"
+          ]
+        },
+        {
+          "label": "The Qananya, one of the twelve",
+          "refs": [
+            "matthew 10:4"
+          ]
+        },
+        {
+          "label": "The tanner at Yopa",
+          "refs": [
+            "acts 9:43"
+          ]
+        },
+        {
+          "label": "Of Qurinya, who carried the cross",
+          "refs": [
+            "matthew 27:32"
+          ]
+        },
+        {
+          "label": "The leper at Beth-Anya",
+          "refs": [
+            "matthew 26:6"
+          ]
+        },
+        {
+          "label": "Called Niger, at Antiokia",
+          "refs": [
+            "acts 13:1"
+          ]
+        },
+        {
+          "label": "In Shamrin, who asked to buy the gift",
+          "refs": [
+            "acts 8:9"
+          ]
+        },
+        {
+          "label": "The Pharisee",
+          "refs": [
+            "luke 7:40"
+          ]
+        },
+        {
+          "label": "Brother of Y'shua",
+          "refs": [
+            "matthew 13:55"
+          ]
+        },
+        {
+          "label": "Father of Yehuda Skaryota",
+          "refs": [
+            "john 6:71"
+          ]
+        }
       ]
     },
     {
@@ -10155,7 +10512,7 @@
       "kind": "person",
       "count": 13,
       "ref": "acts 18:7",
-      "note": "Paulos's companion, an Aramean who was not compelled to be circumcised when Paulos took him up to Urishlim with Bar-Naba (Galatians 2:1, 2:3). Paulos calls him \"a true son in the shared faith\" and left him in Crete to appoint elders in every city (Titus 1:4–5). At Corinth, Acts 18:7 names a Titus whose house adjoined the synagogue (Acts 18:1, 18:7); the book does not say they are the same man.",
+      "note": "Two men. This book does not say they are one.",
       "sources": [
         {
           "script": "Greek",
@@ -10164,7 +10521,21 @@
           "note": "A Greek name from the Latin Titus."
         }
       ],
-      "id": "titus"
+      "id": "titus",
+      "people": [
+        {
+          "label": "Paulos's companion",
+          "refs": [
+            "galatians 2:1"
+          ]
+        },
+        {
+          "label": "A man whose house adjoined the synagogue",
+          "refs": [
+            "acts 18:7"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܬܐܘܡܐ",
@@ -10620,7 +10991,7 @@
       "kind": "person",
       "count": 63,
       "ref": "matthew 1:2",
-      "note": "The Peshitta writes this person ܝܥܩܘܒ. This book prints Ya'akov. The familiar English is Jacob, James. Read from the Syriac letters: Ya'akov.",
+      "note": "One Hebrew name for the patriarch and for every Ya'akov after him.",
       "sources": [
         {
           "script": "Hebrew",
@@ -10629,7 +11000,45 @@
           "note": "One Hebrew name. This Peshitta uses it for the patriarch and for James. The Greek is Ἰάκωβος."
         }
       ],
-      "id": "yaakov"
+      "id": "yaakov",
+      "people": [
+        {
+          "label": "The patriarch, father of Yehuda",
+          "refs": [
+            "matthew 1:2"
+          ]
+        },
+        {
+          "label": "Son of Zabdai and brother of Yochanan, one of the twelve",
+          "refs": [
+            "matthew 4:21"
+          ]
+        },
+        {
+          "label": "Son of Chalpai, one of the twelve",
+          "refs": [
+            "matthew 10:3"
+          ]
+        },
+        {
+          "label": "Ya'akov the little, son of Maryam",
+          "refs": [
+            "mark 15:40"
+          ]
+        },
+        {
+          "label": "Brother of our Master",
+          "refs": [
+            "galatians 1:19"
+          ]
+        },
+        {
+          "label": "Father of Yehuda, one of the twelve",
+          "refs": [
+            "luke 6:16"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܝܐܢܝ",
@@ -10784,9 +11193,7 @@
       "sy": "ܝܗܘܕܐ",
       "en": "Yehuda",
       "forms": [
-        "Yehuda",
-        "Yehud",
-        "Judea"
+        "Yehuda"
       ],
       "known": "Judah, Judas, Jude",
       "say": "Yehuda",
@@ -10796,9 +11203,9 @@
         "source": "Strong’s G2448 Ἰουδά: “of Hebrew origin (H3063 or perhaps H3194)” (Strong’s Greek Dictionary, 1890, public domain)."
       },
       "kind": "person",
-      "count": 91,
+      "count": 89,
       "ref": "matthew 1:2",
-      "note": "Judah, or Judas. The Peshitta also spells this name ܝܗܘܕ. The land is this same name. This book prints Yehuda, and also Judea, and once Yehud.",
+      "note": "The men who share this name, and the land when this book prints Yehuda. Judea and Yehud are on the place card.",
       "sources": [
         {
           "script": "Hebrew",
@@ -10811,6 +11218,56 @@
       "spellings": [
         "ܝܗܘܕܐ",
         "ܝܗܘܕ"
+      ],
+      "people": [
+        {
+          "label": "The patriarch, son of Ya'akov",
+          "refs": [
+            "matthew 1:2"
+          ]
+        },
+        {
+          "label": "Skaryota, who handed Y'shua over",
+          "refs": [
+            "matthew 10:4"
+          ]
+        },
+        {
+          "label": "Son of Ya'akov, one of the twelve",
+          "refs": [
+            "luke 6:16"
+          ]
+        },
+        {
+          "label": "Not Sakaryuta, one of the disciples",
+          "refs": [
+            "john 14:22"
+          ]
+        },
+        {
+          "label": "Called Bar-Shaba, sent to Antiokia",
+          "refs": [
+            "acts 15:22"
+          ]
+        },
+        {
+          "label": "Brother of Y'shua",
+          "refs": [
+            "matthew 13:55"
+          ]
+        },
+        {
+          "label": "Brother of Ya'akov, in the later letter",
+          "refs": [
+            "jude 1:1"
+          ]
+        },
+        {
+          "label": "The land, when this book prints Yehuda",
+          "refs": [
+            "matthew 2:1"
+          ]
+        }
       ]
     },
     {
@@ -10854,7 +11311,8 @@
       "en": "YHWH",
       "forms": [
         "YHWH",
-        "YHWH's"
+        "YHWH's",
+        "Marya"
       ],
       "known": "LORD",
       "say": "Marya",
@@ -10885,7 +11343,7 @@
       "kind": "people",
       "count": 75,
       "ref": "matthew 2:6",
-      "note": "Y'shua sent the twelve to the lost sheep of the house of Yisrael and said he was sent only to the sheep that had strayed from it (Matthew 10:6; 15:24). The same name is used for the land in Matthew 2:20, \"go to the land of Yisrael.\" Paulos writes that not all who are from Yisrael are Yisrael, and that all Yisrael will live (Romans 9:6; 11:26).",
+      "note": "The people, and in Matthew 2:20 the land.",
       "sources": [
         {
           "script": "Hebrew",
@@ -10899,6 +11357,20 @@
         "ܐܝܣܪܝܠ",
         "ܐܝܣܪܐܝܠ",
         "ܝܣܪܝܠ"
+      ],
+      "people": [
+        {
+          "label": "The people, the house of Yisrael",
+          "refs": [
+            "matthew 10:6"
+          ]
+        },
+        {
+          "label": "The land",
+          "refs": [
+            "matthew 2:20"
+          ]
+        }
       ]
     },
     {
@@ -10949,7 +11421,7 @@
       "kind": "person",
       "count": 133,
       "ref": "matthew 3:1",
-      "note": "The immerser, and also Yochanan the son of Zabdai, brother of Ya'akov. The wife of Kuza is not this name. This book prints her Yochan, and the Syriac there is ܝܘܚܢ, not ܝܘܚܢܢ. The familiar English of Yochanan is John.",
+      "note": "Three men use this name. Yochan the wife of Kuza is a different card.",
       "sources": [
         {
           "script": "Hebrew",
@@ -10958,7 +11430,27 @@
           "note": "The Hebrew writing, “YHWH is gracious.” The Greek is Ἰωάννης."
         }
       ],
-      "id": "yochanan"
+      "id": "yochanan",
+      "people": [
+        {
+          "label": "The immerser",
+          "refs": [
+            "matthew 3:1"
+          ]
+        },
+        {
+          "label": "Son of Zabdai and brother of Ya'akov",
+          "refs": [
+            "matthew 4:21"
+          ]
+        },
+        {
+          "label": "Of the high priest's family",
+          "refs": [
+            "acts 4:6"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܝܘܐܝܠ",
@@ -11020,7 +11512,7 @@
       "kind": "person",
       "count": 12,
       "ref": "matthew 12:39",
-      "note": "The Peshitta writes this person ܝܘܢܐ. This book prints Yonah. The familiar English is Jonah. Read from the Syriac letters: yona. The same letters are also the ordinary word “dove.” The Peshitta also spells this name ܝܘܢܢ.",
+      "note": "The prophet and the father of Keefa. This book does not say they are one man.",
       "sources": [
         {
           "script": "Hebrew",
@@ -11047,6 +11539,20 @@
         "john 21:15",
         "john 21:16",
         "john 21:17"
+      ],
+      "people": [
+        {
+          "label": "Yonan the prophet",
+          "refs": [
+            "matthew 12:39"
+          ]
+        },
+        {
+          "label": "Father of Shimon Keefa",
+          "refs": [
+            "matthew 16:17"
+          ]
+        }
       ]
     },
     {
@@ -11220,7 +11726,7 @@
       "kind": "person",
       "count": 38,
       "ref": "matthew 1:16",
-      "note": "The Peshitta writes this person ܝܘܣܦ. This book prints Yosip. The familiar English is Joseph. Read from the Syriac letters: Yosip.",
+      "note": "Several men share this name, including the husband of Maryam and the patriarch.",
       "sources": [
         {
           "script": "Hebrew",
@@ -11229,7 +11735,39 @@
           "note": "The Hebrew writing. The Greek is Ἰωσήφ."
         }
       ],
-      "id": "yosip"
+      "id": "yosip",
+      "people": [
+        {
+          "label": "Husband of Maryam",
+          "refs": [
+            "matthew 1:16"
+          ]
+        },
+        {
+          "label": "Of Ramtha, who buried Y'shua",
+          "refs": [
+            "matthew 27:57"
+          ]
+        },
+        {
+          "label": "Surnamed Bar-Naba, a Levite from Cyprus",
+          "refs": [
+            "acts 4:36"
+          ]
+        },
+        {
+          "label": "Called Barshaba, also named Yustus",
+          "refs": [
+            "acts 1:23"
+          ]
+        },
+        {
+          "label": "The patriarch sold into Mitsrayin",
+          "refs": [
+            "acts 7:9"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܝܘܬܡ",
@@ -11349,8 +11887,22 @@
       "kind": "person",
       "count": 13,
       "ref": "matthew 23:35",
-      "note": "The Peshitta writes this person ܙܟܪܝܐ. This book prints Zakharya. The familiar English is Zechariah. Read from the Syriac letters: Zakarya.",
-      "id": "zakharya"
+      "note": "Two men. This book does not say they are one.",
+      "id": "zakharya",
+      "people": [
+        {
+          "label": "Priest, father of Yochanan",
+          "refs": [
+            "luke 1:5"
+          ]
+        },
+        {
+          "label": "Son of Barakhya, killed between the temple and the altar",
+          "refs": [
+            "matthew 23:35"
+          ]
+        }
+      ]
     },
     {
       "sy": "ܙܟܝ",
@@ -13651,6 +14203,51 @@
         }
       ],
       "id": "threetaverns"
+    },
+    {
+      "sy": "ܩܣܪܝܐ",
+      "en": "Qasarya",
+      "forms": [
+        "Qasarya"
+      ],
+      "known": "Caesarea Philippi",
+      "say": "qasarya",
+      "root": {
+        "text": "Qasarya",
+        "lang": "Latin"
+      },
+      "kind": "place",
+      "count": 2,
+      "ref": "matthew 16:13",
+      "note": "The district of Philippos, north of Galila, where Y'shua asked the disciples who he was.",
+      "id": "qasarya",
+      "refs": [
+        "matthew 16:13",
+        "mark 8:27"
+      ]
+    },
+    {
+      "sy": "ܝܗܘܕ",
+      "en": "Judea",
+      "forms": [
+        "Judea",
+        "Yehud"
+      ],
+      "known": "Judea",
+      "say": "yehud",
+      "root": {
+        "text": "Yehud",
+        "lang": "Hebrew"
+      },
+      "kind": "place",
+      "count": 2,
+      "ref": "luke 23:5",
+      "note": "The region. Luke 23:5 prints Judea, and John 4:47 prints Yehud. Verses that print Yehuda for this land stay on the Yehuda card.",
+      "id": "judea",
+      "refs": [
+        "luke 23:5",
+        "john 4:47"
+      ]
     }
   ]
 }
