@@ -131,7 +131,8 @@ function placeNameCard(id: string, focus: boolean) {
     const space = window.innerHeight - cover;
     const card = node.getBoundingClientRect();
     const head = (heading ?? node).getBoundingClientRect();
-    const delta = card.height <= space ? card.top + card.height / 2 - (cover + space / 2) : head.top - (cover + 16);
+    let delta = card.height <= space ? card.top + card.height / 2 - (cover + space / 2) : head.top - (cover + 16);
+    if (head.top - delta < cover + 8) delta = head.top - (cover + 8);
     if (!Number.isFinite(delta) || Math.abs(delta) <= 1) break;
     window.scrollBy(0, delta);
   }
