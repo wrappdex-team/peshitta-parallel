@@ -11251,6 +11251,18 @@
           ]
         },
         {
+          "label": "The Galilayan",
+          "refs": [
+            "acts 5:37"
+          ]
+        },
+        {
+          "label": "Of Darmasuq",
+          "refs": [
+            "acts 9:11"
+          ]
+        },
+        {
           "label": "Brother of Y'shua",
           "refs": [
             "matthew 13:55"
@@ -11421,7 +11433,7 @@
       "kind": "person",
       "count": 133,
       "ref": "matthew 3:1",
-      "note": "Three men use this name. Yochan the wife of Kuza is a different card.",
+      "note": "Four men use this name. Yochan the wife of Kuza is a different card.",
       "sources": [
         {
           "script": "Hebrew",
@@ -11448,6 +11460,12 @@
           "label": "Of the high priest's family",
           "refs": [
             "acts 4:6"
+          ]
+        },
+        {
+          "label": "Called Marqos",
+          "refs": [
+            "acts 12:12"
           ]
         }
       ]
@@ -11512,7 +11530,7 @@
       "kind": "person",
       "count": 12,
       "ref": "matthew 12:39",
-      "note": "The prophet and the father of Keefa. This book does not say they are one man.",
+      "note": "Two men: the prophet and the father of Keefa.",
       "sources": [
         {
           "script": "Hebrew",

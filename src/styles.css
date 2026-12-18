@@ -944,6 +944,18 @@ main li[id] {
     flex-basis: 100%;
     margin-left: 0;
   }
+  /* The Source control stays a 44px target. Its label starts where a plain language word starts. */
+  .name-head .name-source {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0.75rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
 }
 .name-link::before,
 .name-read::before {
