@@ -556,6 +556,7 @@ test(
       iosPage.setDefaultTimeout(15000);
       await iosPage.goto(`${server.url}/`, { waitUntil: "load" });
       await dialog(iosPage, INSTALL).waitFor();
+      await iosPage.waitForFunction(() => localStorage.getItem("injeel-annotations") !== null);
       const before = await iosPage.evaluate(() => Object.keys(localStorage).sort());
       await iosPage.getByRole("button", { name: "Yes", exact: true }).click();
       await iosPage.getByRole("heading", { name: "Add it from Safari" }).waitFor();

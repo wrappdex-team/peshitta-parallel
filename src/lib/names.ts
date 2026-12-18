@@ -105,6 +105,18 @@ export function rootDisplay(row: NameEntry) {
   return row.root?.text ?? row.en;
 }
 
+function foldHeading(value: string) {
+  return value.normalize("NFC").replace(/[’ʼ]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+/** Familiar English, then the book root, when the two spellings differ. */
+export function cardHeading(row: NameEntry) {
+  const root = rootDisplay(row);
+  const english = row.known;
+  const same = foldHeading(root) === foldHeading(english);
+  return { english, root, same, text: same ? english : `${english} · ${root}` };
+}
+
 export function rootLanguage(row: NameEntry) {
   const raw = row.root?.lang ?? row.sources?.[0]?.script ?? "Syriac reading";
   if (raw === "needs owner decision") return { text: "root language: owner to confirm", pending: true };
@@ -135,6 +147,7 @@ function foldedRank(fields: string[], query: string) {
 function rankOf(row: NameEntry, query: string, notes: boolean) {
   const primary = [row.en, row.known, row.root?.text ?? "", ...(row.forms ?? []), ...(row.spellings ?? [])];
   for (const part of row.known.split(",")) primary.push(part);
+  for (const person of row.people ?? []) if (person.label) primary.push(person.label);
   if (notes) {
     if (row.note) primary.push(row.note);
     for (const source of row.sources ?? []) {

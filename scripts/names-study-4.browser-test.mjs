@@ -251,7 +251,7 @@ test("W-132 and W-141: verse lists in canon order, Read label without a repeat",
     await seed(page, "day");
     await page.goto(`${server.url}/names`, { waitUntil: "domcontentloaded" });
     await namesReady(page);
-    assert.equal(await page.locator("main h2").count(), 505);
+    assert.equal(await page.locator("main h2").count(), NAMES.length);
 
     assert.equal((await page.locator("#bethzayta [data-name-verse]").first().textContent()).trim(), "Matthew 21:1");
     const visible = await page.evaluate(() =>
@@ -260,7 +260,7 @@ test("W-132 and W-141: verse lists in canon order, Read label without a repeat",
         hrefs: [...card.querySelectorAll("[data-name-verse]")].map((link) => link.getAttribute("href")),
       })),
     );
-    assert.equal(visible.length, 505);
+    assert.equal(visible.length, NAMES.length);
     for (const card of visible) {
       assertCanon(card.hrefs, card.id);
       for (const href of card.hrefs) assert.ok(href.includes(`?name=${card.id}#`), `${card.id} link ${href} has no name`);
@@ -285,7 +285,7 @@ test("W-132 and W-141: verse lists in canon order, Read label without a repeat",
     }
 
     const labels = await page.locator("[data-name-read]").evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-label") || ""));
-    assert.equal(labels.length, 505);
+    assert.equal(labels.length, NAMES.length);
     for (const text of labels) assert.doesNotMatch(text, /^Read (.+) then \1$/i, text);
     const alexandria = await page.locator("#alexandria [data-name-read]").getAttribute("aria-label");
     const words = alexandria.toLowerCase().match(/[\p{L}']+/gu);
@@ -301,7 +301,7 @@ test("W-132 and W-141: verse lists in canon order, Read label without a repeat",
       for (const card of document.querySelectorAll(".name-card")) card.style.contentVisibility = "";
       return out;
     });
-    assert.equal(sizes.length, 505);
+    assert.equal(sizes.length, NAMES.length);
     for (const side of sizes) assert.ok(side + 0.5 >= 44, `Read button ${side}px`);
 
     await page.locator("#keefa").getByRole("button", { name: "Read Keefa then Peter" }).click();

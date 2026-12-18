@@ -926,6 +926,10 @@ test("the home page keeps a manuscript interaction system", { timeout: 240000 },
     await day.goto(`${server.url}/studio`, { waitUntil: "load" });
     await day.locator("[data-studio-page]").waitFor();
     await day.locator(".shroud-veil").waitFor();
+    await day.waitForFunction(() => {
+      const node = document.querySelector("[data-studio-page]");
+      return !!node && getComputedStyle(node).backgroundColor === "rgba(0, 0, 0, 0)";
+    });
     const studioBg = await day.locator("[data-studio-page]").evaluate((node) => getComputedStyle(node).backgroundColor);
     assert.equal(studioBg, "rgba(0, 0, 0, 0)");
     await day.goto(`${server.url}/read/luke/1`, { waitUntil: "load" });
