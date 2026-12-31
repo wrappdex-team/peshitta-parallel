@@ -65,6 +65,19 @@ test("Mark 9:49 sacrifice is the whole word, not a split into sister", () => {
   assert.match(scripture, /if \(direct\) return \{ word, gloss: direct.g/);
 });
 
+test("lexicon glosses are modern English and every entry names its source", () => {
+  const archaic = /\b(ye|thou|thee|thy|thine|art|hath|doth|hast|shalt|wilt)\b/i;
+  const bad = Object.entries(lex).filter(([, entry]) => archaic.test(entry.g));
+  assert.equal(bad.length, 0, bad.slice(0, 5).map(([word, entry]) => `${word} ${entry.g}`).join("; "));
+  assert.equal(lex["ܕܒܚܬܐ"]?.src, "Jennings 1926");
+  assert.equal(Object.values(lex).every((entry) => entry.src === "project gloss" || entry.src === "Jennings 1926"), true);
+});
+
+test("an unreviewed word sheet always shows the draft line", () => {
+  assert.match(sheet, /Draft, not reviewed by a scholar/);
+  assert.match(sheet, /Source: \{study\.source\}/);
+});
+
 test("a carded sheet uses the card prefixes, lemma root, and card pronunciation", () => {
   assert.match(sheet, /token\.pre/);
   assert.match(sheet, /token\.prf/);

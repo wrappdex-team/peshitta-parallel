@@ -298,6 +298,7 @@ export function WordStudySheet({
       <StudyMethod study={study} />
       {study.via && <p className="mt-2 text-sm leading-relaxed text-muted">{study.via}</p>}
       {study.note && <p className="mt-2 text-sm leading-relaxed">{study.note}</p>}
+      {!token && study.source ? <p className="mt-2 text-sm">Source: {study.source}</p> : null}
 
       {token ? <InThisVerse token={token} /> : null}
       {token ? <Dictionary lemma={lemma} /> : null}
@@ -412,7 +413,7 @@ export function WordStudySheet({
       <p className="mt-3 text-xs leading-relaxed text-muted">
         Syriac is spoken from its romanization. Hebrew is spoken from the pronunciation written under the word, slowly, one syllable at a time, so the vowels are the ones settled here and not a guess by the phone. A cognate is the same root in Hebrew or Arabic, not a second translation of the verse.
       </p>
-      {token ? <p className="mt-4 text-sm">{provenanceLine(token)}</p> : null}
+      <p className="mt-4 text-sm">{token ? provenanceLine(token) : "Draft, not reviewed by a scholar"}</p>
     </div>
   );
 }
