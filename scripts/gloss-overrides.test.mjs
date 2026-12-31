@@ -12,7 +12,10 @@ const verseView = readFileSync(join(root, "src/components/verse-view.tsx"), "utf
 
 function glossAt(word, place) {
   const key = `${place.book}:${place.chapter}:${place.verse}:${word}`;
-  if (Object.prototype.hasOwnProperty.call(overrides, key)) return overrides[key];
+  if (Object.prototype.hasOwnProperty.call(overrides, key)) {
+    const pin = overrides[key];
+    return typeof pin === "string" ? pin : pin.g;
+  }
   return lex[word]?.g ?? null;
 }
 

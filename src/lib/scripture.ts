@@ -14,7 +14,12 @@ export type BookFile = {
   chapters: Verse[][];
 };
 
-export type LexEntry = { g: string; r: string; n: string };
+export type LexEntry = { g: string; r: string; n: string; root?: string };
+
+/** Shown when a prefix or ending guess is not sure enough to print. */
+export const GLOSS_UNSETTLED = "gloss unsettled";
+
+export type GlossOverride = string | { g: string; r?: string; n?: string; root?: string };
 
 let lex: Record<string, LexEntry> = {};
 let lexiconTask: Promise<void> | null = null;
@@ -271,6 +276,7 @@ type Parse = {
   note: string;
   via: string;
   score: number;
+  base: string;
 };
 
 function bestParse(word: string): Parse | null {
@@ -293,6 +299,7 @@ function bestParse(word: string): Parse | null {
         note: hit.n,
         via: `Prefixed “${PREFIX_GLOSS[pre]}.” The stem is ${hit.g}.`,
         score: stem.length + 20,
+        base: hit.g,
       });
     }
     for (const [suf, who] of SUFFIXES) {
@@ -309,6 +316,7 @@ function bestParse(word: string): Parse | null {
         note: base.n,
         via: `Prefix “${PREFIX_GLOSS[pre]},” ending “${who}.” The stem is ${base.g}.`,
         score: core.length,
+        base: base.g,
       });
     }
   }
@@ -326,6 +334,7 @@ function bestParse(word: string): Parse | null {
       note: base.n,
       via: `The ending is “${who}.” The stem is ${base.g}.`,
       score: core.length,
+      base: base.g,
     });
   }
   return best;
@@ -335,9 +344,25 @@ function normGloss(text: string) {
   return text.toLowerCase().replace(/[“”"',.;:]/g, " ").replace(/\s+/g, " ").trim();
 }
 
+const VERBAL_BASE =
+  /^(he|she|they|I|you|we|let)\b|^(took|bore|came|went|said|saw|was|were|filled|died|sat|drank|drinking|believe|endures|rose|fell)\b/i;
+const NOT_A_NOUN = /^(or|with|from|and|not|of|to|in|but|for|if|when|who|that|upon)$/i;
+const BROKEN_PEEL =
+  /\b(of|in|and) (he|she|I|they|you|was|were|died|took|came|went|fell|drank|drinking|filled)\b|\b(his|my|your|their|our) (in|to|that|bore|took|came|with)\b|head highest/i;
+
+/** A peel is kept only when the stem is a noun-like gloss and the wording is not a known false split. */
+function confidentParse(word: string): Parse | null {
+  const parsed = bestParse(word);
+  if (!parsed) return null;
+  if (parsed.suffixes.length && (VERBAL_BASE.test(parsed.base) || NOT_A_NOUN.test(parsed.base) || parsed.stem.length < 2)) return null;
+  if (parsed.prefixes.some((part) => part.sy === "ܕ") && /^(?:and )?of /i.test(parsed.gloss) && VERBAL_BASE.test(parsed.base)) return null;
+  if (BROKEN_PEEL.test(parsed.gloss)) return null;
+  return parsed;
+}
+
 /** A peeled analysis is used only when it says the same thing as the lexicon, or when the lexicon has no whole form. */
 function trustedParse(word: string, direct: LexEntry | undefined) {
-  const parsed = bestParse(word);
+  const parsed = confidentParse(word);
   if (!parsed || (!parsed.prefixes.length && !parsed.suffixes.length)) return null;
   if (direct && normGloss(direct.g) !== normGloss(parsed.gloss)) return null;
   return parsed;
@@ -381,7 +406,7 @@ export type WordPlace = { book: string; chapter: number; verse: number };
  */
 /** Per-verse gloss overrides registered from src/data/gloss-overrides.json (reader only). */
 const EXTRA_SENSE: Record<string, LexEntry> = {};
-let overrideSource: Record<string, string> | null = null;
+let overrideSource: Record<string, GlossOverride> | null = null;
 
 function applyOverrides() {
   for (const key of Object.keys(EXTRA_SENSE)) delete EXTRA_SENSE[key];
@@ -389,11 +414,17 @@ function applyOverrides() {
   for (const [key, gloss] of Object.entries(overrideSource)) {
     const word = key.slice(key.lastIndexOf(":") + 1);
     const base = lex[word];
-    EXTRA_SENSE[key] = { g: gloss, r: base?.r ?? "", n: base?.n ?? "" };
+    const pin = typeof gloss === "string" ? { g: gloss } : gloss;
+    EXTRA_SENSE[key] = {
+      g: pin.g,
+      r: pin.r ?? base?.r ?? "",
+      n: pin.n ?? base?.n ?? "",
+      root: pin.root,
+    };
   }
 }
 
-export function registerGlossOverrides(map: Record<string, string>) {
+export function registerGlossOverrides(map: Record<string, GlossOverride>) {
   overrideSource = map;
   applyOverrides();
 }
@@ -435,22 +466,26 @@ export function studyWord(word: string, place?: WordPlace): WordStudy {
   const parsed = trustedParse(word, direct);
   const stem = parsed?.stem || word;
   const root = proposeRoot(stem);
+  const unsettled = !direct && !parsed;
   const core = nameCore(direct?.g || parsed?.gloss || "");
   const named = /^[A-Z][A-Za-z'’\-]+$/.test(core);
+  const pinnedRoot = direct?.root ? [...direct.root] : null;
   return {
     word,
-    gloss: direct?.g || parsed?.gloss || "",
+    gloss: direct?.g || parsed?.gloss || (unsettled ? GLOSS_UNSETTLED : ""),
     roman: direct?.r || parsed?.roman || "",
-    note: direct?.n || parsed?.note || "",
+    note: direct?.n || parsed?.note || (unsettled ? "The prefix and ending guess is not sure enough for this form." : ""),
     via: parsed?.via || "",
     prefixes: parsed?.prefixes ?? [],
     stem,
     suffixes: parsed?.suffixes ?? [],
-    root: root.letters,
-    rootKind: named ? "skeleton" : root.kind,
+    root: pinnedRoot ?? root.letters,
+    rootKind: named || pinnedRoot ? "skeleton" : root.kind,
     rootNote: named
       ? `“${core}” is a name. The letters below are how the name is spelled, not a verb root.`
-      : root.note,
+      : pinnedRoot
+        ? "This root is pinned for this verse."
+        : root.note,
     kin: kinOf(consonantsOf(stem).join(""), word),
   };
 }
@@ -458,8 +493,8 @@ export function studyWord(word: string, place?: WordPlace): WordStudy {
 export function glossWord(word: string, place?: WordPlace): WordGloss | null {
   const direct = lexAt(word, place);
   if (direct) return { word, gloss: direct.g, roman: direct.r, note: direct.n };
-  const parsed = bestParse(word);
-  if (!parsed) return null;
+  const parsed = confidentParse(word);
+  if (!parsed) return { word, gloss: GLOSS_UNSETTLED, roman: "", note: "The prefix and ending guess is not sure enough for this form." };
   return { word, gloss: parsed.gloss, roman: parsed.roman, note: parsed.note, via: parsed.via || undefined };
 }
 
