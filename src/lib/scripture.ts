@@ -14,7 +14,7 @@ export type BookFile = {
   chapters: Verse[][];
 };
 
-export type LexEntry = { g: string; r: string; n: string; root?: string };
+export type LexEntry = { g: string; r: string; n: string; root?: string; src?: string };
 
 /** Shown when a prefix or ending guess is not sure enough to print. */
 export const GLOSS_UNSETTLED = "gloss unsettled";
@@ -210,6 +210,7 @@ export type WordStudy = {
   rootKind: "triliteral" | "skeleton";
   rootNote: string;
   kin: { word: string; gloss: string; roman: string }[];
+  source: string;
 };
 
 const LETTER_GLOSS: Record<string, string> = { "ܘ": "and", "ܕ": "of", "ܒ": "in", "ܠ": "to" };
@@ -420,6 +421,7 @@ function applyOverrides() {
       r: pin.r ?? base?.r ?? "",
       n: pin.n ?? base?.n ?? "",
       root: pin.root,
+      src: base?.src,
     };
   }
 }
@@ -487,6 +489,7 @@ export function studyWord(word: string, place?: WordPlace): WordStudy {
         ? "This root is pinned for this verse."
         : root.note,
     kin: kinOf(consonantsOf(stem).join(""), word),
+    source: direct?.src || (direct ? "project gloss" : parsed ? "guessed form" : "no lexicon entry"),
   };
 }
 
