@@ -7,6 +7,7 @@ export type WordToken = {
   sfn?: string;
   p: string;
   g: string;
+  lit?: string;
   ctx?: string;
   say: string;
   tr: string;

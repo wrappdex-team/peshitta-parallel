@@ -399,7 +399,7 @@ function nameCore(gloss: string) {
   return gloss.replace(/^(and|of|in|to|that|his|her|their|your|my|our)\s+/i, "").split(/[,;]/)[0].trim();
 }
 
-export type WordPlace = { book: string; chapter: number; verse: number };
+export type WordPlace = { book: string; chapter: number; verse: number; at?: number };
 
 /**
  * Unvocalized homographs. The lexicon keeps the usual sense.
@@ -456,6 +456,11 @@ const SENSE_AT: Record<string, LexEntry> = {
 
 function lexAt(word: string, place?: WordPlace): LexEntry | undefined {
   if (place) {
+    if (place.at != null) {
+      const atKey = `${place.book}:${place.chapter}:${place.verse}:${place.at}:${word}`;
+      const atPin = EXTRA_SENSE[atKey];
+      if (atPin) return atPin;
+    }
     const key = `${place.book}:${place.chapter}:${place.verse}:${word}`;
     const pinned = SENSE_AT[key] ?? EXTRA_SENSE[key];
     if (pinned) return pinned;

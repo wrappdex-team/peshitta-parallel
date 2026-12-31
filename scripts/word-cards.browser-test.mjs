@@ -121,7 +121,7 @@ test("word cards use the occurrence gloss and the lexicon stays off the home pag
     const word = page.getByRole("dialog", { name: "Word" });
     await word.getByText("Noun · feminine · singular · emphatic").waitFor();
     await word.getByText("word, speech, matter").waitFor();
-    await word.getByText("Source not yet attached.").waitFor();
+    await word.getByText("project").waitFor();
     await word.getByText("Draft, not reviewed by a scholar").waitFor();
     await word.getByText("ܡܠܠ").waitFor();
     await word.getByRole("button", { name: "Show every place this spelling occurs" }).click();

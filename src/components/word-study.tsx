@@ -424,7 +424,7 @@ function InThisVerse({ token }: { token: WordToken }) {
   return (
     <div>
       <p className="mt-5 text-xs tracking-widest text-gold">IN THIS VERSE</p>
-      <p className="mt-2 text-sm">Literal: {token.g}</p>
+      <p className="mt-2 text-sm">Literal: {token.lit ?? token.g}</p>
       {token.ctx && token.ctx !== token.g ? <p className="text-sm">In context: {token.ctx}</p> : null}
       <p className="text-sm">{parseLong(token.p)}</p>
       <div className="mt-2 flex flex-wrap gap-2">
