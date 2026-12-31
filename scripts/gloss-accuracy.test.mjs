@@ -6,6 +6,7 @@ import test from "node:test";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const overrides = JSON.parse(readFileSync(join(root, "src/data/gloss-overrides.json"), "utf8"));
+const lex = JSON.parse(readFileSync(join(root, "src/data/lexicon.json"), "utf8"));
 const scripture = readFileSync(join(root, "src/lib/scripture.ts"), "utf8");
 const sheet = readFileSync(join(root, "src/components/word-study.tsx"), "utf8");
 
@@ -52,6 +53,16 @@ test("sample errors and gender leftovers are pinned to the verse sense", () => {
   assert.equal(gloss("philemon:1:15:ܫܢܝ"), "for a time");
   assert.equal(gloss("philemon:1:23:ܕܥܡܝ"), "with me");
   assert.equal(gloss("galatians:4:1:ܛܠܐ"), "a child");
+});
+
+test("Mark 9:49 sacrifice is the whole word, not a split into sister", () => {
+  assert.equal(lex["ܕܒܚܬܐ"]?.g, "sacrifice");
+  assert.equal(lex["ܒܣܝܡܬܐ"]?.g, "pleasant");
+  assert.equal(lex["ܒܥܠܬܐ"]?.g, "pretext");
+  assert.equal(gloss("mark:9:50:ܗܘܘ"), "be");
+  assert.equal(gloss("mark:9:49:ܒܢܘܪܐ"), "with fire");
+  assert.equal(gloss("2timothy:1:6:ܒܣܝܡ"), "by the laying");
+  assert.match(scripture, /if \(direct\) return \{ word, gloss: direct.g/);
 });
 
 test("a carded sheet uses the card prefixes, lemma root, and card pronunciation", () => {
