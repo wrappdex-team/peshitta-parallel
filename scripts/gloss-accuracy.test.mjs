@@ -28,8 +28,8 @@ test("salt, lamb, village, who, sixty, tongue, sixth, Yonah, and brother are pin
   assert.equal(overrides["mark:9:50:ܡܠܚܐ"].root, "ܡܠܚ");
   assert.equal(gloss("mark:9:49:ܡܠܚܐ"), "salt");
   assert.equal(gloss("luke:14:34:ܡܠܚܐ"), "salt");
-  assert.equal(gloss("john:1:29:ܐܡܪܗ"), "his lamb");
-  assert.equal(gloss("john:1:36:ܐܡܪܗ"), "his lamb");
+  assert.equal(gloss("john:1:29:ܐܡܪܗ"), "the Lamb");
+  assert.equal(gloss("john:1:36:ܐܡܪܗ"), "the Lamb");
   assert.equal(gloss("luke:24:13:ܠܩܪܝܬܐ"), "to the village");
   assert.equal(gloss("mark:5:26:ܐܝܕܐ"), "who");
   assert.equal(gloss("1timothy:5:9:ܐܝܕܐ"), "who");
@@ -63,6 +63,17 @@ test("Mark 9:49 sacrifice is the whole word, not a split into sister", () => {
   assert.equal(gloss("mark:9:49:ܒܢܘܪܐ"), "with fire");
   assert.equal(gloss("2timothy:1:6:ܒܣܝܡ"), "by the laying");
   assert.match(scripture, /if \(direct\) return \{ word, gloss: direct.g/);
+});
+
+test("mixed ܠܗ verses pin each occurrence, not the whole verse", () => {
+  assert.equal(overrides["matthew:14:9:1:ܠܗ"], "to him");
+  assert.equal(overrides["matthew:14:9:9:ܠܗ"], "to her");
+  assert.equal(overrides["matthew:20:21:3:ܠܗ"], "to her");
+  assert.equal(overrides["john:4:17:1:ܠܗ"], "to him");
+  assert.equal(overrides["john:4:17:6:ܠܗ"], "to her");
+  assert.equal(overrides["luke:11:28:9:ܠܗ"], "it");
+  assert.equal(overrides["matthew:14:9:ܠܗ"], undefined);
+  assert.match(scripture, /place\.at/);
 });
 
 test("lexicon glosses are modern English and every entry names its source", () => {

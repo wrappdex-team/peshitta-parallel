@@ -320,7 +320,7 @@ export function VerseView({
                       <button
                         key={i}
                         type="button"
-                        onClick={() => onWord(glossWord(piece.word, place), piece.word, place, token ?? undefined)}
+                        onClick={() => onWord(glossWord(piece.word, { ...place, at }), piece.word, { ...place, at }, token ?? undefined)}
                         className={`rounded-sm border-0 bg-transparent px-0.5 font-syriac hover:bg-gold-soft ${hot ? "text-jesus" : "text-inherit"}`}
                       >
                         {piece.text}
@@ -337,7 +337,7 @@ export function VerseView({
                 const list = syriacWords(verse.sy);
                 return list.map((word, i) => {
                   const token = tokenAt(tokenList, wordsInVerse, i, verseKey);
-                  const hit = glossWord(word, place);
+                  const hit = glossWord(word, { ...place, at: i });
                   const gloss = occurrenceGloss({ word, next: list[i + 1], token, fallback: hit?.gloss });
                   const at = verse.sy.indexOf(word, from);
                   const start = at < 0 ? from : at;
@@ -349,7 +349,7 @@ export function VerseView({
                       type="button"
                       data-word-card=""
                       aria-label={token ? cardAria(token, gloss) : undefined}
-                      onClick={() => onWord(hit, word, place, token ?? undefined)}
+                      onClick={() => onWord(hit, word, { ...place, at: i }, token ?? undefined)}
                       className="inline-flex max-w-full min-h-11 min-w-11 flex-col items-center gap-1 rounded-md border border-line bg-raised px-2.5 py-2 text-center"
                     >
                       <span lang="syr" dir="rtl" className={`block whitespace-nowrap px-1 font-syriac text-xl leading-normal sm:text-2xl ${hot ? "text-jesus" : "text-syriac"}`}>
