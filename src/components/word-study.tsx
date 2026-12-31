@@ -180,19 +180,33 @@ function speakLine(line: Line, rate: number) {
   });
 }
 
-function studyForToken(study: WordStudy, token?: WordToken): WordStudy {
+function studyForToken(study: WordStudy, token?: WordToken, lemma?: Lemma | null): WordStudy {
   if (!token) return study;
   const number = token.p.split(".")[0] === "NUM";
+  const prefixes = token.pre
+    ? [...token.pre].map((sy, index) => ({ sy, gloss: token.prf?.[index] ?? "" }))
+    : [];
+  const suffixes = token.suf ? [{ sy: token.suf, gloss: token.sfn ?? "" }] : [];
+  let stem = token.w;
+  if (token.pre && stem.startsWith(token.pre)) stem = stem.slice(token.pre.length);
+  if (token.suf && stem.endsWith(token.suf)) stem = stem.slice(0, -token.suf.length);
+  const root = lemma?.root ? [...lemma.root] : [];
   return {
     ...study,
     gloss: token.g,
     roman: token.say || study.roman,
     note: token.n || study.note,
-    root: number ? [] : study.root,
-    rootKind: number ? "skeleton" : study.rootKind,
+    prefixes,
+    stem: stem || token.w,
+    suffixes,
+    via: "",
+    root: number ? [] : root,
+    rootKind: "skeleton",
     rootNote: number
       ? "This is a number. The letters are the spelling, not a verb root."
-      : study.rootNote,
+      : root.length
+        ? "The root is the one stored on this word’s lemma."
+        : "No root is stored on this lemma.",
     kin: number ? [] : study.kin,
   };
 }
@@ -209,7 +223,8 @@ export function WordStudySheet({
   word?: { token: WordToken; book: string };
 }) {
   const token = word?.token;
-  const study = studyForToken(rawStudy, token);
+  const [lemma, setLemma] = useState<Lemma | null>(null);
+  const study = studyForToken(rawStudy, token, lemma);
   const pronounced = token?.say || syriacSay(study);
   const reading = hebrewReading(study);
   const lines = linesFor(study, langs).map((line) =>
@@ -227,7 +242,6 @@ export function WordStudySheet({
     });
   }
   const [busy, setBusy] = useState("");
-  const [lemma, setLemma] = useState<Lemma | null>(null);
   const run = useRef(0);
   const cognate = COGNATES[study.root.join("")];
   const chapterReading = readingSessionLive();

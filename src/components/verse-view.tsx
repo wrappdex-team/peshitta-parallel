@@ -26,7 +26,7 @@ import { InfoMark } from "@/components/info-mark";
 
 import type { Annotation, Highlight } from "@/lib/annotations";
 
-registerGlossOverrides(glossOverrides as Record<string, string>);
+registerGlossOverrides(glossOverrides as Record<string, string | { g: string; r?: string; n?: string; root?: string }>);
 
 /** The /names card whose name is marked in this verse (W-129). */
 const NameMark = createContext<NameEntry | null>(null);
